@@ -1,0 +1,76 @@
+name: Deploy su SiteGround
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  # Cartella sul server (relativa alla home SSH). Si puo' sovrascrivere con la
+  # variabile di repository REMOTE_PATH (Settings > Secrets and variables > Actions > Variables).
+  REMOTE_PATH: ${{ vars.REMOTE_PATH || 'www/octoseo.it/public_html/new' }}
+  SITE_URL: ${{ vars.SITE_URL || 'https://octoseo.it/new' }}
+  SFTP_PORT: ${{ vars.SFTP_PORT || '18765' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controllo secrets
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_KEY: ${{ secrets.SFTP_KEY }}
+        run: |
+          missing=0
+          [ -z "$SFTP_HOST" ] && echo "::error::Manca il secret SFTP_HOST" && missing=1
+          [ -z "$SFTP_USER" ] && echo "::error::Manca il secret SFTP_USER" && missing=1
+          [ -z "$SFTP_KEY" ]  && echo "::error::Manca il secret SFTP_KEY"  && missing=1
+          exit $missing
+
+      - name: Preparazione chiave SSH
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_KEY: ${{ secrets.SFTP_KEY }}
+          SFTP_PASSPHRASE: ${{ secrets.SFTP_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SFTP_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SFTP_PASSPHRASE" ]; then
+            # Rimuove la passphrase solo dalla copia temporanea sul runner
+            ssh-keygen -p -P "$SFTP_PASSPHRASE" -N "" -f ~/.ssh/deploy_key >/dev/null \
+              || { echo "::error::SFTP_PASSPHRASE non corretta per la chiave SFTP_KEY"; exit 1; }
+          fi
+          ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1 \
+            || { echo "::error::SFTP_KEY non e' una chiave privata valida (o serve SFTP_PASSPHRASE)"; exit 1; }
+          ssh-keyscan -p "$SFTP_PORT" -H "$SFTP_HOST" >> ~/.ssh/known_hosts 2>/dev/null \
+            || { echo "::error::Server $SFTP_HOST non raggiungibile sulla porta $SFTP_PORT (controlla SFTP_HOST)"; exit 1; }
+
+      - name: Upload file
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+        run: |
+          SSH="ssh -p $SFTP_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes"
+          $SSH "$SFTP_USER@$SFTP_HOST" "mkdir -p '$REMOTE_PATH'" \
+            || { echo "::error::Login SSH fallito: controlla SFTP_USER e che la chiave pubblica sia autorizzata su SiteGround"; exit 1; }
+          # Nessun --delete: i file sul server non vengono mai cancellati automaticamente
+          rsync -rlvz --checksum -e "$SSH" site/ "$SFTP_USER@$SFTP_HOST:$REMOTE_PATH/"
+
+      - name: Verifica online
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/hello.html")
+          echo "HTTP $code per $SITE_URL/hello.html"
+          [ "$code" = "200" ] || echo "::warning::La pagina risponde con HTTP $code (potrebbe essere cache o percorso diverso)"
+
+      - name: Pulizia
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
