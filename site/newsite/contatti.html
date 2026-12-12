@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti · Octoseo</title>
+<meta name="description" content="Contatta Octoseo per una consulenza SEO, GEO o per un nuovo sito web. Analisi preliminare gratuita.">
+<!-- Sito in anteprima: togliere noindex al passaggio sul dominio principale -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1d27">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Contatti · Octoseo">
+<meta property="og:description" content="Contatta Octoseo per una consulenza SEO, GEO o per un nuovo sito web. Analisi preliminare gratuita.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header light">
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="Octoseo, torna alla home"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M15.96 4.6h16.08L43.4 15.96v16.08L32.04 43.4H15.96L4.6 32.04V15.96Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="21.5" cy="21.5" r="8" fill="none" stroke="#e2603f" stroke-width="3.6"/><path d="M27.6 27.6 34 34" stroke="#e2603f" stroke-width="3.6" stroke-linecap="round"/></svg><span class="logo-text">octoseo<small>Visibilità digitale</small></span></a>
+<button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Apri il menu"><span></span><span></span><span></span></button>
+<nav class="nav" id="menu" aria-label="Menu principale">
+<ul>
+<li class="has-sub"><button type="button" aria-expanded="false">Servizi</button><ul class="sub"><li><a href="servizi.html#seo">Consulenza SEO</a></li><li><a href="servizi.html#geo">Consulenza GEO</a></li><li><a href="servizi.html#analisi">Analisi tecnica SEO e GEO</a></li><li><a href="servizi.html#visibilita">Risoluzione problemi di visibilità</a></li><li><a href="servizi.html#tecnica">Risoluzione problemi tecnici</a></li><li><a href="servizi.html#siti">Creazione siti web</a></li><li><a href="servizi.html#ecommerce">Creazione e-commerce</a></li><li><a href="servizi.html#app">Creazione app</a></li><li><a href="servizi.html#assistenza">Risoluzione problemi web</a></li></ul></li>
+<li class="has-sub"><button type="button" aria-expanded="false">Per chi lavoriamo</button><ul class="sub">
+<li><a href="index.html#per-chi">Aziende e PMI</a></li><li><a href="index.html#per-chi">E-commerce</a></li><li><a href="index.html#per-chi">Attività locali e turismo</a></li></ul></li>
+<li><a href="insights/index.html">Insights</a></li>
+<li><a href="chi-siamo.html">Chi siamo</a></li>
+</ul>
+<a class="btn" href="contatti.html">Contattaci <span class="arr">→</span></a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div style="height:var(--header-h);background:var(--ink)"></div>
+<section class="contact" id="contatti">
+<div class="wrap grid">
+<div class="reveal">
+<span class="kicker">Scrivici</span>
+<h2>Raccontaci il tuo <em>progetto</em>.</h2>
+<p class="lead">Compila il modulo: ti rispondiamo entro un giorno lavorativo. La prima analisi del sito è gratuita e senza impegno.</p>
+<div class="contact-info">
+<div><span>Email</span><a href="mailto:info@octoseo.it">info@octoseo.it</a></div>
+</div>
+</div>
+<form class="reveal" data-mailto="info@octoseo.it" novalidate>
+<div class="row">
+<div class="field"><label for="f-nome">Nome *</label><input id="f-nome" name="nome" autocomplete="given-name" required></div>
+<div class="field"><label for="f-cognome">Cognome *</label><input id="f-cognome" name="cognome" autocomplete="family-name" required></div>
+</div>
+<div class="row">
+<div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="f-tel">Telefono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel"></div>
+</div>
+<div class="row">
+<div class="field"><label for="f-azienda">Azienda</label><input id="f-azienda" name="azienda" autocomplete="organization"></div>
+<div class="field"><label for="f-sito">Sito web</label><input id="f-sito" name="sito" type="url" placeholder="https://"></div>
+</div>
+<div class="field"><label for="f-servizio">Servizio di interesse</label><select id="f-servizio" name="servizio"><option value="">Seleziona…</option><option>Consulenza SEO</option><option>Consulenza GEO</option><option>Analisi tecnica SEO e GEO</option><option>Risoluzione problemi di visibilità</option><option>Risoluzione problemi tecnici</option><option>Creazione siti web</option><option>Creazione e-commerce</option><option>Creazione app</option><option>Risoluzione problemi web</option><option>Analisi gratuita del sito</option></select></div>
+<div class="field"><label for="f-msg">Messaggio *</label><textarea id="f-msg" name="messaggio" required></textarea></div>
+<label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto la <a href="privacy.html">privacy policy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label>
+<button class="btn" type="submit">Invia richiesta <span class="arr">→</span></button>
+<p class="form-note" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<a class="logo" href="index.html" aria-label="Octoseo, torna alla home"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M15.96 4.6h16.08L43.4 15.96v16.08L32.04 43.4H15.96L4.6 32.04V15.96Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="21.5" cy="21.5" r="8" fill="none" stroke="#e2603f" stroke-width="3.6"/><path d="M27.6 27.6 34 34" stroke="#e2603f" stroke-width="3.6" stroke-linecap="round"/></svg><span class="logo-text">octoseo<small>Visibilità digitale</small></span></a>
+<p>SEO, GEO e siti web veloci per portare il tuo brand dove conta: nei motori di ricerca e nelle risposte dell'intelligenza artificiale.</p>
+<p><a href="mailto:info@octoseo.it">info@octoseo.it</a></p>
+</div>
+<div><h4>Servizi</h4><ul>
+<li><a href="servizi.html#seo">Consulenza SEO</a></li>
+<li><a href="servizi.html#geo">Consulenza GEO</a></li>
+<li><a href="servizi.html#analisi">Analisi tecnica</a></li>
+<li><a href="servizi.html#siti">Siti web</a></li>
+<li><a href="servizi.html#ecommerce">E-commerce</a></li>
+</ul></div>
+<div><h4>Octoseo</h4><ul>
+<li><a href="chi-siamo.html">Chi siamo</a></li>
+<li><a href="insights/index.html">Insights</a></li>
+<li><a href="contatti.html">Contatti</a></li>
+</ul></div>
+<div><h4>Inizia ora</h4><ul>
+<li><a href="contatti.html">Analisi gratuita del sito</a></li>
+<li><a href="mailto:info@octoseo.it">Scrivici</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom">
+<span>© <span data-year>2026</span> Octoseo · P.IVA da completare</span>
+<a href="privacy.html">Privacy policy</a>
+</div>
+</div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

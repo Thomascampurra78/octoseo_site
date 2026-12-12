@@ -1,0 +1,9 @@
+# Nuovo sito Octoseo
+
+Il sito statico sta in `site/newsite/` e viene pubblicato su https://octoseo.it/new/newsite/ a ogni push su `main`.
+
+- Header, footer, menu e pagine: `build.py`. Articoli Insights: `articles.py`.
+- Dopo una modifica: `python3 tools/newsite/build.py`, poi commit e push.
+- CSS e JS si modificano direttamente in `site/newsite/assets/`.
+- Immagini provvisorie: `site/newsite/assets/img/*.svg` (generate da `build.py`). Per usare foto vere, mettere ad esempio `hero.jpg` nella stessa cartella e cambiare l'estensione nella funzione `img()` o nel nome usato.
+- Le pagine hanno `noindex`: va tolto quando il sito passa sul dominio principale.
