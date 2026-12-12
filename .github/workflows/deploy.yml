@@ -20,7 +20,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Controllo secrets
         env:
@@ -43,13 +43,18 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SFTP_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          if [ -n "$SFTP_PASSPHRASE" ]; then
-            # Rimuove la passphrase solo dalla copia temporanea sul runner
-            ssh-keygen -p -P "$SFTP_PASSPHRASE" -N "" -f ~/.ssh/deploy_key >/dev/null \
-              || { echo "::error::SFTP_PASSPHRASE non corretta per la chiave SFTP_KEY"; exit 1; }
+          if ! grep -q "PRIVATE KEY-----" ~/.ssh/deploy_key; then
+            echo "::error::SFTP_KEY non contiene una chiave privata (servono anche le righe -----BEGIN ... PRIVATE KEY----- e -----END ... PRIVATE KEY-----)"; exit 1
           fi
-          ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1 \
-            || { echo "::error::SFTP_KEY non e' una chiave privata valida (o serve SFTP_PASSPHRASE)"; exit 1; }
+          if ssh-keygen -y -P "" -f ~/.ssh/deploy_key >/dev/null 2>&1; then
+            echo "La chiave non ha passphrase (SFTP_PASSPHRASE ignorata)"
+          elif [ -z "$SFTP_PASSPHRASE" ]; then
+            echo "::error::La chiave SFTP_KEY e' protetta da passphrase: aggiungi il secret SFTP_PASSPHRASE"; exit 1
+          else
+            # Rimuove la passphrase solo dalla copia temporanea sul runner
+            ssh-keygen -p -P "$SFTP_PASSPHRASE" -N "" -f ~/.ssh/deploy_key >/dev/null 2>&1 \
+              || { echo "::error::SFTP_PASSPHRASE non corretta per la chiave SFTP_KEY (oppure la chiave e' incollata in modo incompleto)"; exit 1; }
+          fi
           ssh-keyscan -p "$SFTP_PORT" -H "$SFTP_HOST" >> ~/.ssh/known_hosts 2>/dev/null \
             || { echo "::error::Server $SFTP_HOST non raggiungibile sulla porta $SFTP_PORT (controlla SFTP_HOST)"; exit 1; }
 
