@@ -44,7 +44,7 @@ LOGO_MARK = (
 
 def logo(root):
     return (f'<a class="logo" href="{root}index.html" aria-label="Octoseo, torna alla home">{LOGO_MARK}'
-            '<span class="logo-text">octoseo<small>Visibilità digitale</small></span></a>')
+            '<span class="logo-text">octoseo<small>Visibilità per l’ospitalità</small></span></a>')
 
 
 # ---------------------------------------------------------------- immagini provvisorie
@@ -52,9 +52,9 @@ PLACEHOLDERS = {
     # nome: (colore1, colore2, etichetta)
     "hero": ("#16303f", "#2b7a77", "Hero"),
     "intro": ("#c9a77c", "#2b7a77", "Immagine ampia"),
-    "pmi": ("#25475a", "#8fb3b0", "Aziende e PMI"),
-    "ecommerce": ("#7a3e2c", "#e2a27f", "E-commerce"),
-    "locale": ("#2f5446", "#c9b48a", "Attività locali"),
+    "hotel": ("#25475a", "#8fb3b0", "Hotel"),
+    "resort": ("#7a3e2c", "#e2a27f", "Resort"),
+    "strutture": ("#2f5446", "#c9b48a", "Strutture ricettive"),
     "seo": ("#1d3a4a", "#5fa3a0", "SEO"),
     "geo": ("#3b2f4f", "#e2603f", "GEO"),
     "web": ("#203040", "#d8b38c", "Siti web"),
@@ -136,7 +136,7 @@ def nav(root, current):
 <ul>
 <li class="has-sub"><button type="button" aria-expanded="false">Servizi</button><ul class="sub">{sub}</ul></li>
 <li class="has-sub"><button type="button" aria-expanded="false">Per chi lavoriamo</button><ul class="sub">
-<li><a href="{root}index.html#per-chi">Aziende e PMI</a></li><li><a href="{root}index.html#per-chi">E-commerce</a></li><li><a href="{root}index.html#per-chi">Attività locali e turismo</a></li></ul></li>
+<li><a href="{root}index.html#per-chi">Hotel</a></li><li><a href="{root}index.html#per-chi">Resort</a></li><li><a href="{root}index.html#per-chi">Strutture ricettive</a></li></ul></li>
 <li><a href="{root}insights/index.html"{cur("insights")}>Insights</a></li>
 <li><a href="{root}chi-siamo.html"{cur("chi")}>Chi siamo</a></li>
 </ul>
@@ -184,7 +184,7 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 <div class="footer-grid">
 <div>
 {logo(root)}
-<p>SEO, GEO e siti web veloci per portare il tuo brand dove conta: nei motori di ricerca e nelle risposte dell'intelligenza artificiale.</p>
+<p>SEO, GEO e siti web veloci per hotel e strutture ricettive: portiamo la tua struttura dove gli ospiti la cercano, su Google e nelle risposte dell'intelligenza artificiale.</p>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div>
 <div><h4>Servizi</h4><ul>
@@ -243,7 +243,7 @@ def contact_section(root, heading=True):
 <div class="wrap grid">
 <div class="reveal">
 {h}
-<p class="lead">Compila il modulo: ti rispondiamo entro un giorno lavorativo. La prima analisi del sito è gratuita e senza impegno.</p>
+<p class="lead">Compila il modulo: ti rispondiamo entro un giorno lavorativo. La prima analisi della visibilità della tua struttura è gratuita e senza impegno.</p>
 <div class="contact-info">
 <div><span>Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div>
@@ -276,37 +276,37 @@ def home():
     r = ""
     latest = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)[:3]
     svc_cards = [
-        ("seo", "SEO", "Posizioniamo il tuo sito sulle ricerche che portano clienti, con strategia, contenuti e SEO tecnica.", "seo"),
-        ("geo", "GEO", "Facciamo comparire il tuo brand nelle risposte di ChatGPT, Gemini, Perplexity e nelle AI Overview.", "geo"),
-        ("web", "Siti web veloci", "Siti, e-commerce e app costruiti per caricarsi in un istante ed essere trovati.", "siti"),
+        ("seo", "SEO per hotel", "Posizioniamo la tua struttura sulle ricerche dei viaggiatori, su Google e su Google Maps, per aumentare le prenotazioni dirette.", "seo"),
+        ("geo", "GEO per il turismo", "Facciamo consigliare il tuo hotel da ChatGPT, Gemini, Perplexity e dalle AI Overview quando gli ospiti pianificano un viaggio.", "geo"),
+        ("web", "Siti web per hotel", "Siti veloci ed eleganti, collegati al booking engine e pensati per trasformare le visite in prenotazioni.", "siti"),
     ]
     svc_html = "".join(f'''<article class="card reveal">
 <div class="card-img">{img(r, im, "")}</div>
 <div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="servizi.html#{a}">Scopri di più <span>→</span></a></div>
 </article>''' for im, t, d, a in svc_cards)
     aud = [
-        ("pmi", "Aziende e PMI", "Strategie di visibilità per far crescere contatti e richieste di preventivo."),
-        ("ecommerce", "E-commerce", "Più traffico qualificato sulle schede prodotto e sulle categorie che vendono."),
-        ("locale", "Attività locali e turismo", "Mappa di Google, recensioni e ricerche di prossimità per negozi, studi e strutture."),
+        ("hotel", "Hotel", "Hotel di città, business e boutique: più visibilità sulle ricerche della destinazione e più prenotazioni dirette."),
+        ("resort", "Resort", "Resort e strutture di lusso: raccontiamo esperienze e servizi agli ospiti giusti, in Italia e all'estero."),
+        ("strutture", "Strutture ricettive", "B&amp;B, agriturismi, residence e case vacanza: farsi trovare sulla mappa e ridurre la dipendenza dalle OTA."),
     ]
     aud_html = "".join(f'''<article class="card reveal">
 <div class="card-img">{img(r, im, "")}</div>
 <div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="contatti.html">Parliamone <span>→</span></a></div>
 </article>''' for im, t, d in aud)
     steps = [
-        ("Analisi", "Studiamo sito, mercato, concorrenti e come ti vedono oggi Google e gli assistenti AI."),
-        ("Strategia", "Definiamo obiettivi, priorità e un piano concreto, con tempi e risultati attesi."),
-        ("Ottimizzazione", "Interveniamo su tecnica, contenuti e reputazione, partendo da ciò che rende di più."),
-        ("Misurazione", "Monitoriamo i dati, condividiamo report chiari e miglioriamo continuamente."),
+        ("Analisi", "Studiamo la tua struttura, la destinazione, i competitor e come ti vedono oggi Google e gli assistenti AI."),
+        ("Strategia", "Definiamo obiettivi di visibilità e di prenotazioni dirette, con priorità e tempi chiari."),
+        ("Ottimizzazione", "Interveniamo su sito, contenuti, scheda Google e recensioni, partendo da ciò che rende di più."),
+        ("Misurazione", "Monitoriamo traffico e prenotazioni, condividiamo report chiari e miglioriamo stagione dopo stagione."),
     ]
     steps_html = "".join(f'<div class="step reveal"><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></div>'
                          for i, (t, d) in enumerate(steps, 1))
     body = f'''<section class="hero">
 {img(r, "hero", "", eager=True, cls="hero-bg")}
 <div class="wrap">
-<span class="kicker" style="color:#9fd6d1">SEO · GEO · Siti web</span>
-<h1>Porta il tuo brand <em>dove conta</em>: in cima a Google e nelle risposte dell'AI.</h1>
-<a class="btn" href="servizi.html">Aumenta la tua visibilità <span class="arr">→</span></a>
+<span class="kicker" style="color:#9fd6d1">SEO · GEO · Siti web per hotel</span>
+<h1>Porta il tuo hotel <em>dove gli ospiti</em> lo cercano: su Google e nelle risposte dell'AI.</h1>
+<a class="btn" href="servizi.html">Aumenta le prenotazioni dirette <span class="arr">→</span></a>
 </div>
 <span class="scroll-cue" aria-hidden="true">Scorri</span>
 </section>
@@ -314,11 +314,11 @@ def home():
 <section class="intro">
 <div class="wrap">
 <div class="grid">
-<div class="reveal"><span class="kicker">Visibilità nel digitale</span>
-<h2>Strategie su misura per farti <em>trovare</em>.</h2></div>
+<div class="reveal"><span class="kicker">Visibilità per l'ospitalità</span>
+<h2>Strategie su misura per farti <em>scegliere</em> dagli ospiti.</h2></div>
 <div class="reveal">
-<p class="lead">Octoseo è un'agenzia specializzata in SEO, GEO (Generative Engine Optimization) e creazione di siti web.</p>
-<p>Aiutiamo le aziende a essere trovate quando i clienti cercano: sui motori di ricerca, nelle risposte generate dall'intelligenza artificiale e su siti veloci, solidi e costruiti bene. Ogni progetto parte dall'ascolto e da un'analisi accurata, perché non esistono due attività uguali.</p>
+<p class="lead">Octoseo è un'agenzia specializzata in SEO, GEO (Generative Engine Optimization) e siti web per hotel, resort e strutture ricettive.</p>
+<p>Oggi un viaggio inizia da una ricerca su Google, da Google Maps o da una domanda a un assistente AI. Facciamo in modo che in quel momento compaia la tua struttura, con un sito veloce che trasforma le visite in prenotazioni dirette e riduce la dipendenza dalle OTA. Ogni progetto parte da un'analisi della tua struttura e della tua destinazione, perché non esistono due hotel uguali.</p>
 <a class="link-arrow" href="chi-siamo.html">Chi siamo <span>→</span></a>
 </div>
 </div>
@@ -335,7 +335,7 @@ def home():
 
 <section>
 <div class="wrap">
-<div class="section-head reveal"><div><span class="kicker">Servizi</span><h2>Tutto ciò che serve per essere <em>scelti</em>.</h2></div>
+<div class="section-head reveal"><div><span class="kicker">Servizi</span><h2>Tutto ciò che serve per riempire le <em>camere</em>.</h2></div>
 <a class="btn btn-ghost" href="servizi.html">Tutti i servizi <span class="arr">→</span></a></div>
 <div class="cards">{svc_html}</div>
 </div>
@@ -351,7 +351,7 @@ def home():
 <section class="band">
 <div class="wrap reveal">
 <h2>Siti veloci. Perché la velocità <em>è visibilità</em>.</h2>
-<p>Ogni secondo di attesa costa visite e clienti. Costruiamo siti leggeri, sicuri e ottimizzati per i Core Web Vitals.</p>
+<p>Ogni secondo di attesa costa visite e prenotazioni. Costruiamo siti per hotel leggeri, sicuri e ottimizzati per i Core Web Vitals, anche da smartphone.</p>
 <a class="btn" href="servizi.html#siti">Scopri come lavoriamo <span class="arr">→</span></a>
 </div>
 <div class="speed" aria-hidden="true"></div>
@@ -359,7 +359,7 @@ def home():
 
 <section>
 <div class="wrap">
-<div class="section-head reveal"><div><span class="kicker">Insights</span><h2>Idee e guide per la tua <em>crescita</em> online.</h2></div>
+<div class="section-head reveal"><div><span class="kicker">Insights</span><h2>Idee e guide per far crescere la tua <em>struttura</em>.</h2></div>
 <a class="btn btn-ghost" href="insights/index.html">Tutti gli articoli <span class="arr">→</span></a></div>
 <div class="cards insights-grid">{"".join(post_card(a, r) for a in latest)}</div>
 </div>
@@ -368,9 +368,9 @@ def home():
 {contact_section(r)}'''
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Octoseo",
           "url": "https://octoseo.it/", "email": EMAIL,
-          "description": "Agenzia specializzata in SEO, GEO e creazione di siti web."}
-    return page(title="Octoseo · SEO, GEO e siti web veloci",
-                desc="Octoseo è un'agenzia specializzata in SEO, GEO e creazione di siti web: portiamo il tuo brand dove conta.",
+          "description": "Agenzia specializzata in SEO, GEO e siti web per hotel e strutture ricettive."}
+    return page(title="Octoseo · SEO, GEO e siti web per hotel e strutture ricettive",
+                desc="Octoseo aiuta hotel, resort e strutture ricettive a farsi trovare su Google e nelle risposte dell'AI, con più prenotazioni dirette.",
                 body=body, light=False, jsonld=ld)
 
 
