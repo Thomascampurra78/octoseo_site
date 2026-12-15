@@ -50,7 +50,6 @@ def logo(root):
 # ---------------------------------------------------------------- immagini provvisorie
 PLACEHOLDERS = {
     # nome: (colore1, colore2, etichetta)
-    "intro": ("#c9a77c", "#2b7a77", "Immagine ampia"),
     "hotel": ("#25475a", "#8fb3b0", "Hotel"),
     "resort": ("#7a3e2c", "#e2a27f", "Resort"),
     "strutture": ("#2f5446", "#c9b48a", "Strutture ricettive"),
@@ -324,7 +323,10 @@ def home():
 <a class="link-arrow" href="chi-siamo.html">Chi siamo <span>→</span></a>
 </div>
 </div>
-<div class="wide-img reveal">{img(r, "intro", "")}</div>
+<div class="wide-img reveal"><picture>
+<source type="image/webp" srcset="assets/img/intro-barchetta-1200.webp 1200w, assets/img/intro-barchetta-2400.webp 2400w" sizes="(max-width:1248px) 100vw, 1200px">
+<img src="assets/img/intro-barchetta-2400.jpg" alt="Barchetta di carta fatta con una mappa che galleggia sull'acqua" width="2400" height="1600" loading="lazy" decoding="async" style="object-position:50% 40%">
+</picture></div>
 </div>
 </section>
 
