@@ -213,7 +213,7 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 </ul></div>
 </div>
 <div class="footer-bottom">
-<span>© <span data-year>{year}</span> Octoseo · P.IVA da completare</span>
+<span>© <span data-year>{year}</span> Octoseo · Responsabile: Thomas Campurra</span>
 <a href="{root}privacy.html">Privacy policy</a>
 </div>
 </div>
