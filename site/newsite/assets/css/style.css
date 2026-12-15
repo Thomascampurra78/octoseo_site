@@ -262,15 +262,15 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .wide-img{aspect-ratio:4/3;margin-top:50px}
 }
 
-/* Hero con foto (immagine chiara: velatura più forte a sinistra, la mano resta visibile a destra) */
-.hero-photo .hero-bg{object-position:60% 40%}
+/* Hero con foto (tramonto scuro: velatura leggera, il testo cade sulla collina scura) */
+.hero-photo .hero-bg{object-position:50% 60%}
 .hero-photo::before{background:
-  linear-gradient(180deg,rgba(15,29,39,.55) 0,rgba(15,29,39,0) 160px),
-  linear-gradient(90deg,rgba(15,29,39,.88) 0%,rgba(15,29,39,.62) 42%,rgba(15,29,39,.12) 78%,rgba(15,29,39,0) 100%),
-  linear-gradient(0deg,rgba(15,29,39,.55) 0%,rgba(15,29,39,0) 45%)}
-@media (max-width:860px){
-  .hero-photo .hero-bg{object-position:78% 40%}
-  .hero-photo::before{background:linear-gradient(180deg,rgba(15,29,39,.55) 0%,rgba(15,29,39,.35) 35%,rgba(15,29,39,.85) 100%)}
-}
+  linear-gradient(180deg,rgba(15,29,39,.45) 0,rgba(15,29,39,0) 170px),
+  linear-gradient(90deg,rgba(15,29,39,.55) 0%,rgba(15,29,39,.2) 50%,rgba(15,29,39,0) 80%),
+  linear-gradient(0deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 50%)}
 .hero-photo h1{max-width:min(820px,62vw);font-size:clamp(2.7rem,5.6vw,5.2rem)}
-@media (max-width:860px){.hero-photo h1{max-width:none}}
+@media (max-width:860px){
+  .hero-photo .hero-bg{object-position:68% 50%}
+  .hero-photo::before{background:linear-gradient(180deg,rgba(15,29,39,.45) 0%,rgba(15,29,39,.1) 30%,rgba(0,0,0,.55) 100%)}
+  .hero-photo h1{max-width:none}
+}
