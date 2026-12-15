@@ -5,8 +5,11 @@ Uso:  python3 tools/newsite/build.py
 Header, footer e menu sono definiti una sola volta qui e applicati a tutte le pagine.
 Gli articoli Insights stanno in articles.py.
 """
+import glob
+import hashlib
 import json
 import os
+import shutil
 import sys
 from datetime import date
 from html import escape
@@ -17,6 +20,19 @@ from articles import ARTICLES  # noqa: E402
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "site", "newsite"))
 EMAIL = "info@octoseo.it"
+ASSET = {}  # nome sorgente -> nome con hash (evita la cache di SiteGround)
+
+
+def fingerprint(rel):
+    """Copia assets/<rel> in un file con hash nel nome e restituisce il nuovo percorso."""
+    src = os.path.join(OUT, "assets", rel)
+    base, ext = os.path.splitext(src)
+    for old in glob.glob(f"{base}.*{ext}"):
+        os.remove(old)
+    h = hashlib.md5(open(src, "rb").read()).hexdigest()[:8]
+    shutil.copyfile(src, f"{base}.{h}{ext}")
+    d, b = os.path.split(rel)
+    return f"{d}/{os.path.splitext(b)[0]}.{h}{ext}"
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
         "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
@@ -50,9 +66,6 @@ def logo(root):
 # ---------------------------------------------------------------- immagini provvisorie
 PLACEHOLDERS = {
     # nome: (colore1, colore2, etichetta)
-    "hotel": ("#25475a", "#8fb3b0", "Hotel"),
-    "resort": ("#7a3e2c", "#e2a27f", "Resort"),
-    "strutture": ("#2f5446", "#c9b48a", "Strutture ricettive"),
     "seo": ("#1d3a4a", "#5fa3a0", "SEO"),
     "geo": ("#3b2f4f", "#e2603f", "GEO"),
     "web": ("#203040", "#d8b38c", "Siti web"),
@@ -163,7 +176,7 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{root}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/css/style.css">
+<link rel="stylesheet" href="{root}assets/{ASSET['css']}">
 {ld}</head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -208,7 +221,7 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 </div>
 </div>
 </footer>
-<script src="{root}assets/js/main.js" defer></script>
+<script src="{root}assets/{ASSET['js']}" defer></script>
 </body>
 </html>
 '''
@@ -218,6 +231,13 @@ def img(root, name, alt="", eager=False, w=1600, h=1000, cls=""):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
     return f'<img{c} src="{root}assets/img/{name}.svg" alt="{escape(alt)}" width="{w}" height="{h}" {load}>'
+
+
+def photo(root, name, alt, pos="50% 50%", w=900, h=1350):
+    """Foto vera: webp con fallback jpg, stesso nome base in assets/img/."""
+    return (f'<picture><source type="image/webp" srcset="{root}assets/img/{name}.webp">'
+            f'<img src="{root}assets/img/{name}.jpg" alt="{escape(alt)}" width="{w}" height="{h}" '
+            f'loading="lazy" decoding="async" style="object-position:{pos}"></picture>')
 
 
 def post_card(a, root):
@@ -283,12 +303,12 @@ def home():
 <div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="servizi.html#{a}">Scopri di più <span>→</span></a></div>
 </article>''' for im, t, d, a in svc_cards)
     aud = [
-        ("hotel", "Hotel", "Hotel di città, business e boutique: più visibilità sulle ricerche della destinazione e più prenotazioni dirette."),
-        ("resort", "Resort", "Resort e strutture di lusso: raccontiamo esperienze e servizi agli ospiti giusti, in Italia e all'estero."),
-        ("strutture", "Strutture ricettive", "B&amp;B, agriturismi, residence e case vacanza: farsi trovare sulla mappa e ridurre la dipendenza dalle OTA."),
+        (("per-chi-hotel-campanello", "Campanello della reception di un hotel", "50% 100%"), "Hotel", "Hotel di città, business e boutique: più visibilità sulle ricerche della destinazione e più prenotazioni dirette."),
+        (("per-chi-resort-piscina", "Piscina di un resort con palme", "50% 50%"), "Resort", "Resort e strutture di lusso: raccontiamo esperienze e servizi agli ospiti giusti, in Italia e all'estero."),
+        (("per-chi-strutture-cameriere", "Cameriere con guanti bianchi che serve la colazione", "50% 100%"), "Strutture ricettive", "B&amp;B, agriturismi, residence e case vacanza: farsi trovare sulla mappa e ridurre la dipendenza dalle OTA."),
     ]
     aud_html = "".join(f'''<article class="card reveal">
-<div class="card-img">{img(r, im, "")}</div>
+<div class="card-img">{photo(r, *im)}</div>
 <div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="contatti.html">Parliamone <span>→</span></a></div>
 </article>''' for im, t, d in aud)
     steps = [
@@ -539,6 +559,8 @@ def write(rel, content):
 
 
 def main():
+    ASSET["css"] = fingerprint("css/style.css")
+    ASSET["js"] = fingerprint("js/main.js")
     for name, (c1, c2, label) in PLACEHOLDERS.items():
         write(f"assets/img/{name}.svg", placeholder_svg(name, c1, c2, label))
     write("assets/img/favicon.svg",

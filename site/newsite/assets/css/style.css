@@ -107,7 +107,8 @@ section{padding:110px 0}
 .audience{background:var(--sand)}
 .audience .card{position:relative;background:transparent;color:var(--white);min-height:460px;justify-content:flex-end}
 .audience .card-img{position:absolute;inset:0;aspect-ratio:auto;z-index:0}
-.audience .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(15,29,39,.85));z-index:0}
+.audience .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,29,39,0) 25%,rgba(15,29,39,.6) 55%,rgba(15,29,39,.93) 100%);z-index:0}
+.audience .card-body{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .audience .card-body{position:relative;z-index:1;flex:0}
 .audience .card p{color:rgba(255,255,255,.82)}
 .audience .link-arrow{color:var(--white)}
