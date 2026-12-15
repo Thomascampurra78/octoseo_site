@@ -302,8 +302,8 @@ def home():
                          for i, (t, d) in enumerate(steps, 1))
     body = f'''<section class="hero hero-photo">
 <picture>
-<source type="image/webp" srcset="assets/img/hero-1200.webp?v=2 1200w, assets/img/hero-2400.webp?v=2 2400w" sizes="100vw">
-<img class="hero-bg" src="assets/img/hero-2400.jpg?v=2" alt="" width="2400" height="1694" fetchpriority="high">
+<source type="image/webp" srcset="assets/img/hero-tramonto-1200.webp 1200w, assets/img/hero-tramonto-2400.webp 2400w" sizes="100vw">
+<img class="hero-bg" src="assets/img/hero-tramonto-2400.jpg" alt="" width="2400" height="1694" fetchpriority="high">
 </picture>
 <div class="wrap">
 <span class="kicker" style="color:#9fd6d1">SEO · GEO · Siti web per hotel</span>
