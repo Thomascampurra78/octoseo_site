@@ -324,10 +324,10 @@ def home():
 <h1>Porta il tuo hotel <em>dove gli ospiti</em> lo cercano: su Google e nelle risposte dell'AI.</h1>
 <a class="btn" href="servizi.html">Aumenta le prenotazioni dirette <span class="arr">→</span></a>
 </div>
-<span class="scroll-cue" aria-hidden="true">Scorri</span>
+<a class="scroll-down" href="#intro" aria-label="Scorri alla sezione successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
 </section>
 
-<section class="intro">
+<section class="intro" id="intro">
 <div class="wrap">
 <div class="grid">
 <div class="reveal"><span class="kicker">Visibilità per l'ospitalità</span>

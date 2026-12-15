@@ -81,7 +81,10 @@ section{padding:110px 0}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .hero h1{font-size:clamp(2.7rem,7vw,6rem);max-width:1000px;font-weight:300;margin-bottom:36px}
 .hero .lead{color:rgba(255,255,255,.85);margin-bottom:36px}
-.scroll-cue{position:absolute;right:40px;bottom:40px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.75}
+.scroll-down{position:absolute;left:50%;bottom:28px;width:52px;height:52px;margin-left:-26px;display:grid;place-items:center;color:#fff;border-radius:50%;animation:nudge 2s ease-in-out infinite;opacity:.9;transition:opacity .2s}
+.scroll-down:hover{opacity:1}
+.scroll-down svg{width:42px;height:42px}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 .page-hero{padding:calc(var(--header-h) + 90px) 0 70px;background:var(--ink);color:var(--white)}
 .page-hero h1{font-size:clamp(2.4rem,5.5vw,4.4rem);font-weight:300;max-width:900px}
 .page-hero .lead{color:rgba(255,255,255,.75)}
@@ -258,7 +261,6 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .free,.article-cta{padding:36px 28px}
   .featured .card-body{padding:30px}
   .featured .card-img{min-height:240px}
-  .scroll-cue{display:none}
   .audience .card{min-height:380px}
   .wide-img{aspect-ratio:4/3;margin-top:50px}
 }
