@@ -278,3 +278,5 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .hero-photo h1{max-width:none}
 }
 @media (max-width:420px){.logo-text{font-size:1.45rem}.logo-text small{font-size:.6rem;letter-spacing:.14em}.logo svg{width:38px;height:38px}}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+button[disabled]{opacity:.6;cursor:wait}

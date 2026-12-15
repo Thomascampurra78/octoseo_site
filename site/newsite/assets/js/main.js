@@ -52,23 +52,29 @@
   // Anno nel footer
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Modulo contatti: apre il client email con i dati compilati
-  document.querySelectorAll('form[data-mailto]').forEach(function (form) {
+  // Modulo contatti: invio a contatti.php senza ricaricare la pagina
+  document.querySelectorAll('form[data-ajax]').forEach(function (form) {
+    var t = form.querySelector('input[name="t"]');
+    if (t) t.value = Date.now();
+    var note = form.querySelector('.form-note');
+    var btn = form.querySelector('button[type="submit"]');
+    var q = location.search;
+    if (note && q.indexOf('inviato=1') > -1) note.textContent = 'Grazie! Abbiamo ricevuto la tua richiesta.';
+    if (note && q.indexOf('errore=1') > -1) note.textContent = 'Invio non riuscito: riprova o scrivi a info@octoseo.it.';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      var f = new FormData(form);
-      var lines = [];
-      var labels = { nome: 'Nome', cognome: 'Cognome', email: 'Email', telefono: 'Telefono', azienda: 'Azienda', sito: 'Sito web', servizio: 'Servizio di interesse', messaggio: 'Messaggio' };
-      Object.keys(labels).forEach(function (k) {
-        var v = (f.get(k) || '').toString().trim();
-        if (v) lines.push(labels[k] + ': ' + v);
-      });
-      var subject = 'Richiesta dal sito - ' + ((f.get('servizio') || 'Informazioni').toString());
-      var href = 'mailto:' + form.getAttribute('data-mailto') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      window.location.href = href;
-      var note = form.querySelector('.form-note');
-      if (note) note.textContent = 'Si sta aprendo il tuo programma di posta: invia il messaggio per completare la richiesta.';
+      if (!window.fetch) { form.submit(); return; }
+      btn.disabled = true;
+      note.textContent = 'Invio in corso…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'fetch' } })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          note.textContent = res.message;
+          if (res.ok) { form.reset(); if (t) t.value = Date.now(); }
+        })
+        .catch(function () { note.textContent = 'Invio non riuscito: riprova o scrivi a info@octoseo.it.'; })
+        .then(function () { btn.disabled = false; });
     });
   });
 })();

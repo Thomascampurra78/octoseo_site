@@ -261,7 +261,9 @@ def contact_section(root, heading=True):
 <div><span>Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div>
 </div>
-<form class="reveal" data-mailto="{EMAIL}" novalidate>
+<form class="reveal" action="{root}contatti.php" method="post" data-ajax novalidate>
+<div class="hp" aria-hidden="true"><label for="f-web2">Lascia vuoto</label><input id="f-web2" name="website2" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="t" value="">
 <div class="row">
 <div class="field"><label for="f-nome">Nome *</label><input id="f-nome" name="nome" autocomplete="given-name" required></div>
 <div class="field"><label for="f-cognome">Cognome *</label><input id="f-cognome" name="cognome" autocomplete="family-name" required></div>
@@ -287,7 +289,6 @@ def contact_section(root, heading=True):
 # ---------------------------------------------------------------- pagine
 def home():
     r = ""
-    latest = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)[:3]
     svc_cards = [
         (("servizio-seo-lente", "Mano che regge una lente davanti alle montagne"), "SEO per hotel", "Posizioniamo la tua struttura sulle ricerche dei viaggiatori, su Google e su Google Maps, per aumentare le prenotazioni dirette.", "seo"),
         (("servizio-geo-mano", "Mano robotica blu"), "GEO per il turismo", "Facciamo consigliare il tuo hotel da ChatGPT, Gemini, Perplexity e dalle AI Overview quando gli ospiti pianificano un viaggio.", "geo"),
@@ -374,14 +375,6 @@ def home():
 <a class="btn" href="servizi.html#siti">Scopri come lavoriamo <span class="arr">→</span></a>
 </div>
 <div class="speed" aria-hidden="true"></div>
-</section>
-
-<section>
-<div class="wrap">
-<div class="section-head reveal"><div><span class="kicker">Insights</span><h2>Idee e guide per far crescere la tua <em>struttura</em>.</h2></div>
-<a class="btn btn-ghost" href="insights/index.html">Tutti gli articoli <span class="arr">→</span></a></div>
-<div class="cards insights-grid">{"".join(post_card(a, r) for a in latest)}</div>
-</div>
 </section>
 
 {contact_section(r)}'''
