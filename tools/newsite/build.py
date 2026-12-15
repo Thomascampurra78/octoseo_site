@@ -50,10 +50,8 @@ def read_time(html):
 # ---------------------------------------------------------------- logo
 LOGO_MARK = (
     '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
-    '<path d="M15.96 4.6h16.08L43.4 15.96v16.08L32.04 43.4H15.96L4.6 32.04V15.96Z" '
-    'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'
-    '<circle cx="21.5" cy="21.5" r="8" fill="none" stroke="#e2603f" stroke-width="3.6"/>'
-    '<path d="M27.6 27.6 34 34" stroke="#e2603f" stroke-width="3.6" stroke-linecap="round"/>'
+    '<circle cx="19.5" cy="19.5" r="13" fill="none" stroke="#e2603f" stroke-width="5"/>'
+    '<path d="M29.5 29.5 42 42" stroke="#e2603f" stroke-width="5.5" stroke-linecap="round"/>'
     '</svg>'
 )
 
@@ -170,7 +168,7 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
-<link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/img/favicon-lente.svg" type="image/svg+xml">
 <link rel="preload" href="{root}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/{ASSET['css']}">
@@ -560,9 +558,8 @@ def main():
     ASSET["js"] = fingerprint("js/main.js")
     for name, (c1, c2, label) in PLACEHOLDERS.items():
         write(f"assets/img/{name}.svg", placeholder_svg(name, c1, c2, label))
-    write("assets/img/favicon.svg",
-          LOGO_MARK.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"')
-          .replace('stroke="currentColor"', 'stroke="#0f1d27"', 1))
+    write("assets/img/favicon-lente.svg",
+          LOGO_MARK.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'))
     write("index.html", home())
     write("servizi.html", servizi())
     write("chi-siamo.html", chi_siamo())
