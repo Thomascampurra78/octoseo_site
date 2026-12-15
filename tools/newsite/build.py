@@ -66,9 +66,6 @@ def logo(root):
 # ---------------------------------------------------------------- immagini provvisorie
 PLACEHOLDERS = {
     # nome: (colore1, colore2, etichetta)
-    "seo": ("#1d3a4a", "#5fa3a0", "SEO"),
-    "geo": ("#3b2f4f", "#e2603f", "GEO"),
-    "web": ("#203040", "#d8b38c", "Siti web"),
     "chi-siamo": ("#2b4a55", "#e7c9a8", "Chi siamo"),
     "insight-core": ("#1e3442", "#7fb2c4", "Insight"),
     "insight-geo": ("#352a49", "#e48a6c", "Insight"),
@@ -294,12 +291,12 @@ def home():
     r = ""
     latest = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)[:3]
     svc_cards = [
-        ("seo", "SEO per hotel", "Posizioniamo la tua struttura sulle ricerche dei viaggiatori, su Google e su Google Maps, per aumentare le prenotazioni dirette.", "seo"),
-        ("geo", "GEO per il turismo", "Facciamo consigliare il tuo hotel da ChatGPT, Gemini, Perplexity e dalle AI Overview quando gli ospiti pianificano un viaggio.", "geo"),
-        ("web", "Siti web per hotel", "Siti veloci ed eleganti, collegati al booking engine e pensati per trasformare le visite in prenotazioni.", "siti"),
+        (("servizio-seo-lente", "Mano che regge una lente davanti alle montagne"), "SEO per hotel", "Posizioniamo la tua struttura sulle ricerche dei viaggiatori, su Google e su Google Maps, per aumentare le prenotazioni dirette.", "seo"),
+        (("servizio-geo-mano", "Mano robotica blu"), "GEO per il turismo", "Facciamo consigliare il tuo hotel da ChatGPT, Gemini, Perplexity e dalle AI Overview quando gli ospiti pianificano un viaggio.", "geo"),
+        (("servizio-web-codice", "Codice di un sito web"), "Siti web per hotel", "Siti veloci ed eleganti, collegati al booking engine e pensati per trasformare le visite in prenotazioni.", "siti"),
     ]
     svc_html = "".join(f'''<article class="card reveal">
-<div class="card-img">{img(r, im, "")}</div>
+<div class="card-img">{photo(r, *im, w=1200, h=900)}</div>
 <div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="servizi.html#{a}">Scopri di più <span>→</span></a></div>
 </article>''' for im, t, d, a in svc_cards)
     aud = [
