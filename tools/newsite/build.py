@@ -50,7 +50,6 @@ def logo(root):
 # ---------------------------------------------------------------- immagini provvisorie
 PLACEHOLDERS = {
     # nome: (colore1, colore2, etichetta)
-    "hero": ("#16303f", "#2b7a77", "Hero"),
     "intro": ("#c9a77c", "#2b7a77", "Immagine ampia"),
     "hotel": ("#25475a", "#8fb3b0", "Hotel"),
     "resort": ("#7a3e2c", "#e2a27f", "Resort"),
@@ -301,8 +300,11 @@ def home():
     ]
     steps_html = "".join(f'<div class="step reveal"><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></div>'
                          for i, (t, d) in enumerate(steps, 1))
-    body = f'''<section class="hero">
-{img(r, "hero", "", eager=True, cls="hero-bg")}
+    body = f'''<section class="hero hero-photo">
+<picture>
+<source type="image/webp" srcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w" sizes="100vw">
+<img class="hero-bg" src="assets/img/hero-2400.jpg" alt="" width="2400" height="1600" fetchpriority="high">
+</picture>
 <div class="wrap">
 <span class="kicker" style="color:#9fd6d1">SEO · GEO · Siti web per hotel</span>
 <h1>Porta il tuo hotel <em>dove gli ospiti</em> lo cercano: su Google e nelle risposte dell'AI.</h1>
