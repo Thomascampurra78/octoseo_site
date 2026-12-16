@@ -49,6 +49,24 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Checklist interattive: conta i punti spuntati e mostra un giudizio
+  document.querySelectorAll('[data-checklist]').forEach(function (list) {
+    var sec = list.closest('section');
+    var boxes = list.querySelectorAll('input[type="checkbox"]');
+    var results = JSON.parse(list.getAttribute('data-results') || '[]');
+    var out = sec.querySelector('[data-score]'), verdict = sec.querySelector('[data-verdict]'), bar = sec.querySelector('[data-bar]');
+    function update() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      out.textContent = n;
+      bar.style.width = (n / boxes.length * 100) + '%';
+      var msg = verdict.getAttribute('data-default') || verdict.textContent;
+      verdict.setAttribute('data-default', msg);
+      if (n > 0) results.forEach(function (r) { if (n >= r[0]) msg = r[1]; });
+      verdict.textContent = msg;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', update); });
+  });
+
   // Anno nel footer
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

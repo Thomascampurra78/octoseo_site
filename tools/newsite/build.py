@@ -110,35 +110,19 @@ ICONS = {
     "help": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 }
 
-SERVICES_SEO = [
-    ("seo", "seo", "Consulenza SEO", "Una strategia su misura per posizionare il tuo sito sulle ricerche che contano davvero per il tuo business.",
-     ["Analisi delle parole chiave e dell'intento di ricerca", "Piano editoriale e ottimizzazione dei contenuti", "Monitoraggio e report periodici"]),
-    ("geo", "geo", "Consulenza GEO", "Rendiamo il tuo brand visibile nelle risposte di ChatGPT, Gemini, Claude, Perplexity e nelle AI Overview di Google.",
-     ["Analisi della presenza del brand nelle risposte AI", "Contenuti strutturati per essere citati", "Strategia di reputazione e menzioni"]),
-    ("analisi", "audit", "Analisi tecnica SEO e GEO", "Un audit completo di scansione, indicizzazione, Core Web Vitals, dati strutturati e leggibilità per i crawler AI.",
-     ["Report con priorità di intervento", "Verifica di sitemap, robots e canonical", "Analisi delle prestazioni reali"]),
-    ("visibilita", "fix", "Risoluzione problemi di visibilità", "Individuiamo e correggiamo le cause di cali di traffico, penalizzazioni o pagine che non si posizionano.",
-     ["Diagnosi dopo un aggiornamento di Google", "Recupero di pagine e sezioni perse", "Piano di rilancio"]),
-    ("tecnica", "tech", "Risoluzione problemi tecnici", "Redirect, errori di scansione, canonical, sitemap e migrazioni gestite senza perdere posizioni.",
-     ["Mappe di redirect per migrazioni", "Correzione di errori 404 e catene di redirect", "Supporto agli sviluppatori"]),
+# Pagine servizio (menu Servizi): (nome file senza .html, titolo)
+SERVIZI = [
+    ("consulenza-seo-geo", "Consulenza SEO/GEO"),
+    ("analisi-tecnica-seo-geo", "Analisi tecnica SEO/GEO"),
+    ("risoluzione-problemi-visibilita", "Risoluzione problemi di visibilità"),
+    ("sviluppo-siti-web", "Sviluppo e realizzazione siti web"),
 ]
-SERVICES_WEB = [
-    ("siti", "web", "Creazione siti web", "Siti vetrina e aziendali veloci, curati nel design e costruiti fin dall'inizio per essere trovati.",
-     ["Design su misura e responsive", "Prestazioni ottimizzate", "SEO tecnica integrata"]),
-    ("ecommerce", "shop", "Creazione e-commerce", "Negozi online con catalogo, pagamenti e schede prodotto ottimizzate per la ricerca.",
-     ["Struttura di categorie pensata per la SEO", "Dati strutturati per i prodotti", "Integrazione pagamenti e spedizioni"]),
-    ("app", "app", "Creazione app", "Web app e applicazioni mobile per digitalizzare servizi e processi.",
-     ["Analisi dei requisiti", "Interfacce semplici e veloci", "Sviluppo e pubblicazione"]),
-    ("assistenza", "help", "Risoluzione problemi web", "Interveniamo su siti lenti, errori e malfunzionamenti, anche su piattaforme esistenti.",
-     ["Ottimizzazione della velocità", "Correzione di errori e bug", "Manutenzione e aggiornamenti"]),
-]
-
 
 # ---------------------------------------------------------------- layout
 def nav(root, current):
     def cur(name):
         return ' aria-current="page"' if current == name else ""
-    sub = "".join(f'<li><a href="{root}servizi.html#{a}">{escape(t)}</a></li>' for a, _, t, _, _ in SERVICES_SEO + SERVICES_WEB)
+    sub = "".join(f'<li><a href="{root}{slug}.html"{cur(slug)}>{escape(t)}</a></li>' for slug, t in SERVIZI)
     return f'''<nav class="nav" id="menu" aria-label="Menu principale">
 <ul>
 <li class="has-sub"><button type="button" aria-expanded="false">Servizi</button><ul class="sub">{sub}</ul></li>
@@ -196,11 +180,7 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 <p><a href="https://wa.me/{WHATSAPP.replace("+", "").replace(" ", "")}" target="_blank" rel="noopener">WhatsApp {WHATSAPP}</a></p>
 </div>
 <div><h4>Servizi</h4><ul>
-<li><a href="{root}servizi.html#seo">Consulenza SEO</a></li>
-<li><a href="{root}servizi.html#geo">Consulenza GEO</a></li>
-<li><a href="{root}servizi.html#analisi">Analisi tecnica</a></li>
-<li><a href="{root}servizi.html#siti">Siti web</a></li>
-<li><a href="{root}servizi.html#ecommerce">E-commerce</a></li>
+{"".join(f'<li><a href="{root}{slug}.html">{escape(t)}</a></li>' for slug, t in SERVIZI)}
 </ul></div>
 <div><h4>Octoseo</h4><ul>
 <li><a href="{root}chi-siamo.html">Chi siamo</a></li>
@@ -251,7 +231,7 @@ def post_card(a, root):
 
 
 def contact_section(root, heading=True):
-    opts = "".join(f"<option>{escape(t)}</option>" for _, _, t, _, _ in SERVICES_SEO + SERVICES_WEB)
+    opts = "".join(f"<option>{escape(t)}</option>" for _, t in SERVIZI)
     h = ('<span class="kicker">Contatti</span>\n<h2>I tuoi obiettivi. La nostra <em>competenza</em>. Un piano chiaro.</h2>'
          if heading else '<span class="kicker">Scrivici</span>\n<h2>Raccontaci il tuo <em>progetto</em>.</h2>')
     return f'''<section class="contact" id="contatti">
@@ -293,13 +273,13 @@ def contact_section(root, heading=True):
 def home():
     r = ""
     svc_cards = [
-        (("servizio-seo-lente", "Mano che regge una lente davanti alle montagne"), "SEO per hotel", "Posizioniamo la tua struttura sulle ricerche dei viaggiatori, su Google e su Google Maps, per aumentare le prenotazioni dirette.", "seo"),
-        (("servizio-geo-mano", "Mano robotica blu"), "GEO per il turismo", "Facciamo consigliare il tuo hotel da ChatGPT, Gemini, Perplexity e dalle AI Overview quando gli ospiti pianificano un viaggio.", "geo"),
-        (("servizio-web-codice", "Codice di un sito web"), "Siti web per hotel", "Siti veloci ed eleganti, collegati al booking engine e pensati per trasformare le visite in prenotazioni.", "siti"),
+        (("servizio-seo-lente", "Mano che regge una lente davanti alle montagne"), "SEO per hotel", "Posizioniamo la tua struttura sulle ricerche dei viaggiatori, su Google e su Google Maps, per aumentare le prenotazioni dirette.", "consulenza-seo-geo.html"),
+        (("servizio-geo-mano", "Mano robotica blu"), "GEO per il turismo", "Facciamo consigliare il tuo hotel da ChatGPT, Gemini, Perplexity e dalle AI Overview quando gli ospiti pianificano un viaggio.", "consulenza-seo-geo.html#geo"),
+        (("servizio-web-codice", "Codice di un sito web"), "Siti web per hotel", "Siti veloci ed eleganti, collegati al booking engine e pensati per trasformare le visite in prenotazioni.", "sviluppo-siti-web.html"),
     ]
     svc_html = "".join(f'''<article class="card reveal">
 <div class="card-img">{photo(r, *im, w=1200, h=900)}</div>
-<div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="servizi.html#{a}">Scopri di più <span>→</span></a></div>
+<div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="{a}">Scopri di più <span>→</span></a></div>
 </article>''' for im, t, d, a in svc_cards)
     aud = [
         (("per-chi-hotel-campanello", "Campanello della reception di un hotel", "50% 100%"), "Hotel", "Hotel di città, business e boutique: più visibilità sulle ricerche della destinazione e più prenotazioni dirette."),
@@ -326,7 +306,7 @@ def home():
 <div class="wrap">
 <span class="kicker" style="color:#9fd6d1">SEO · GEO · Siti web per hotel</span>
 <h1>Porta il tuo hotel <em>dove gli ospiti</em> lo cercano: su Google e nelle risposte dell'AI.</h1>
-<a class="btn" href="servizi.html">Aumenta le prenotazioni dirette <span class="arr">→</span></a>
+<a class="btn" href="consulenza-seo-geo.html">Aumenta le prenotazioni dirette <span class="arr">→</span></a>
 </div>
 <a class="scroll-down" href="#intro" aria-label="Scorri alla sezione successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
 </section>
@@ -358,8 +338,7 @@ def home():
 
 <section>
 <div class="wrap">
-<div class="section-head reveal"><div><span class="kicker">Servizi</span><h2>Tutto ciò che serve per riempire le <em>camere</em>.</h2></div>
-<a class="btn btn-ghost" href="servizi.html">Tutti i servizi <span class="arr">→</span></a></div>
+<div class="section-head reveal"><div><span class="kicker">Servizi</span><h2>Tutto ciò che serve per riempire le <em>camere</em>.</h2></div></div>
 <div class="cards">{svc_html}</div>
 </div>
 </section>
@@ -375,7 +354,7 @@ def home():
 <div class="wrap reveal">
 <h2>Siti veloci. Perché la velocità <em>è visibilità</em>.</h2>
 <p>Ogni secondo di attesa costa visite e prenotazioni. Costruiamo siti per hotel leggeri, sicuri e ottimizzati per i Core Web Vitals, anche da smartphone.</p>
-<a class="btn" href="servizi.html#siti">Scopri come lavoriamo <span class="arr">→</span></a>
+<a class="btn" href="sviluppo-siti-web.html">Scopri come lavoriamo <span class="arr">→</span></a>
 </div>
 <div class="speed" aria-hidden="true"></div>
 </section>
@@ -387,36 +366,6 @@ def home():
     return page(title="Octoseo · SEO, GEO e siti web per hotel e strutture ricettive",
                 desc="Octoseo aiuta hotel, resort e strutture ricettive a farsi trovare su Google e nelle risposte dell'AI, con più prenotazioni dirette.",
                 body=body, light=False, jsonld=ld)
-
-
-def svc_block(items):
-    out = []
-    for a, ico, t, d, bullets in items:
-        li = "".join(f"<li>{escape(b)}</li>" for b in bullets)
-        out.append(f'<article class="svc reveal" id="{a}"><div class="ico">{ICONS[ico]}</div><div><h3>{escape(t)}</h3><p>{escape(d)}</p><ul>{li}</ul></div></article>')
-    return "".join(out)
-
-
-def servizi():
-    body = f'''<section class="page-hero">
-<div class="wrap">
-<span class="kicker">Servizi</span>
-<h1>Visibilità su Google, nell'AI e su <em>siti costruiti bene</em>.</h1>
-<p class="lead">Consulenza, analisi e sviluppo: un unico partner per farti trovare dai clienti giusti.</p>
-</div>
-</section>
-<section>
-<div class="wrap">
-<div class="svc-group"><h2 class="reveal">SEO <em>&amp;</em> GEO</h2><div class="svc-list">{svc_block(SERVICES_SEO)}</div></div>
-<div class="svc-group"><h2 class="reveal">Web <em>&amp;</em> sviluppo</h2><div class="svc-list">{svc_block(SERVICES_WEB)}</div></div>
-<div class="free reveal">
-<div><h2>Analisi preliminare gratuita</h2><p>Ti diciamo come ti vedono oggi Google e gli assistenti AI, e da dove partire.</p></div>
-<a class="btn" href="contatti.html">Richiedila ora <span class="arr">→</span></a>
-</div>
-</div>
-</section>'''
-    return page(title="Servizi · Octoseo", desc="Consulenza SEO e GEO, analisi tecnica, creazione di siti web, e-commerce e app.",
-                body=body, current="servizi")
 
 
 def chi_siamo():
@@ -542,6 +491,330 @@ def article(a):
     return page(title=f"{a['title']} · Octoseo", desc=a["excerpt"], body=body, root=r, current="insights", jsonld=ld)
 
 
+# ---------------------------------------------------------------- pagine servizio
+CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+
+
+def service_hero(kicker, title, lead):
+    return f'''<section class="page-hero">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Percorso"><a href="index.html">Home</a> / Servizi</nav>
+<span class="kicker">{kicker}</span>
+<h1>{title}</h1>
+<p class="lead">{lead}</p>
+</div>
+</section>'''
+
+
+def checklist(cid, question, intro, items, results):
+    """Checklist interattiva: l'utente spunta i punti, JS calcola il risultato."""
+    lis = "".join(f'''<li><label><input type="checkbox"><span class="box">{CHECK_ICON}</span><span><strong>{escape(t)}</strong><small>{escape(d)}</small></span></label></li>'''
+                  for t, d in items)
+    data = escape(json.dumps(results, ensure_ascii=False))
+    return f'''<section class="checklist-section" id="{cid}">
+<div class="wrap checklist-grid">
+<div class="reveal checklist-head">
+<span class="kicker">Checklist</span>
+<h2>{question}</h2>
+<p class="lead">{intro}</p>
+<div class="score" aria-live="polite"><div class="score-num"><span data-score>0</span>/{len(items)}</div><p data-verdict>Spunta i punti già presenti sul tuo sito.</p>
+<div class="score-bar"><i data-bar></i></div>
+<a class="btn" href="#contatti">Richiedi un'analisi gratuita <span class="arr">→</span></a></div>
+</div>
+<ul class="checklist reveal" data-checklist data-results="{data}">{lis}</ul>
+</div>
+</section>'''
+
+
+def seo_timeline():
+    """Grafico: le 5 fasi dell'evoluzione della SEO, fino alla GEO."""
+    phases = [
+        ("Gli inizi della SEO", "Anni '90", "Primi motori di ricerca: contano parole chiave ripetute e meta tag."),
+        ("Arriva Google", "Anni 2000", "I link diventano un voto di fiducia: nasce la SEO come disciplina di marketing."),
+        ("Contenuti ed esperienza", "2010–2014", "Google premia contenuti utili e originali e penalizza le scorciatoie."),
+        ("Mobile, semantica e AI", "2015–2019", "Ricerca da smartphone, Google Maps e algoritmi che capiscono il significato."),
+        ("Ricerca conversazionale", "2020–oggi", "AI Overview, ChatGPT e Gemini rispondono direttamente: nasce la GEO."),
+    ]
+    lis = "".join(f'''<li class="reveal"><span class="tl-dot">{i}</span><div class="tl-text"><h3>{t}</h3><span class="tl-period">{p}</span><p>{d}</p></div></li>'''
+                  for i, (t, p, d) in enumerate(phases, 1))
+    return f'''<div class="timeline-wrap">
+<svg class="tl-line" viewBox="0 0 100 220" preserveAspectRatio="none" aria-hidden="true"><polyline points="10,40 30,180 50,40 70,180 90,40"/></svg>
+<ol class="timeline">{lis}</ol>
+</div>'''
+
+
+def sitemap_chart():
+    pages = [("/camere/", ["camera-doppia", "suite-vista-mare"]), ("/offerte/", ["weekend-romantico"]),
+             ("/ristorante/", []), ("/dove-siamo/", [])]
+    out = ['<rect x="250" y="20" width="220" height="56" rx="12" class="sm-root"/><text x="360" y="54" class="sm-root-t">sitemap.xml</text>']
+    xs = [90, 270, 450, 630]
+    for (p, kids), x in zip(pages, xs):
+        out.append(f'<path d="M360 76 V110 H{x} V140" class="sm-line"/>')
+        out.append(f'<rect x="{x - 78}" y="140" width="156" height="46" rx="10" class="sm-node"/><text x="{x}" y="169" class="sm-t">{p}</text>')
+        for j, k in enumerate(kids):
+            y = 220 + j * 62
+            out.append(f'<path d="M{x - 60} 186 V{y + 23} H{x - 46}" class="sm-line"/>')
+            out.append(f'<rect x="{x - 46}" y="{y}" width="156" height="46" rx="10" class="sm-leaf"/><text x="{x + 32}" y="{y + 28}" class="sm-lt">{k}</text>')
+    return f'''<figure class="chart reveal">
+<svg viewBox="0 0 720 360" role="img" aria-label="Schema di una sitemap XML di un hotel: dal file sitemap.xml partono le pagine camere, offerte, ristorante e dove siamo, con le relative sottopagine.">
+{"".join(out)}
+</svg>
+<figcaption>Esempio di struttura: la sitemap elenca a Google tutte le pagine importanti, comprese quelle più profonde come le singole camere e le offerte.</figcaption>
+</figure>'''
+
+
+def rich_result_mock():
+    return '''<figure class="chart reveal">
+<div class="serp">
+<div class="serp-url">www.hotel-esempio.it › camere</div>
+<div class="serp-title">Hotel Esempio ★★★★ · Lago di Garda | Sito ufficiale</div>
+<div class="serp-rich"><span class="stars">★★★★★</span> 4,7 · 812 recensioni · Da 140 € a notte</div>
+<div class="serp-desc">Camere con vista lago, spa e colazione inclusa. Prenota direttamente sul sito al miglior prezzo garantito.</div>
+<div class="serp-faq"><span>È incluso il parcheggio?</span><span>Si accettano animali?</span></div>
+</div>
+<figcaption>Con i dati strutturati Google può mostrare stelle, recensioni, prezzi e domande frequenti direttamente nei risultati.</figcaption>
+</figure>'''
+
+
+def code_block(code, label):
+    return f'<div class="code reveal"><div class="code-bar"><span></span><span></span><span></span><em>{label}</em></div><pre><code>{escape(code)}</code></pre></div>'
+
+
+def steps_block(steps):
+    return "".join(f'<div class="step reveal"><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></div>'
+                   for i, (t, d) in enumerate(steps, 1))
+
+
+def consulenza():
+    items = [
+        ("Il sito compare per il nome della tua struttura", "Cercando il nome dell'hotel su Google, il tuo sito ufficiale è il primo risultato, prima delle OTA."),
+        ("Ti trovi per \"hotel + destinazione\"", "Compari nelle ricerche generiche come \"hotel sul lago di Garda\" o \"resort in Puglia\"."),
+        ("Ogni pagina ha un titolo e una descrizione unici", "Title e meta description scritti per invogliare il clic, non generati in automatico."),
+        ("Esiste una pagina per ogni camera e servizio", "Camere, spa, ristorante, eventi e offerte hanno pagine dedicate e ricche di contenuto."),
+        ("La scheda Google Business è completa", "Foto aggiornate, orari, servizi, link al sito e risposte alle recensioni."),
+        ("Il sito è veloce anche da smartphone", "Si carica in meno di 3 secondi: la maggior parte delle prenotazioni parte da mobile."),
+        ("I contenuti parlano della destinazione", "Guide, eventi ed esperienze nei dintorni attirano viaggiatori in fase di ispirazione."),
+        ("Il sito è disponibile in più lingue", "Versioni tradotte e correttamente segnalate a Google per gli ospiti stranieri."),
+        ("Il brand compare nelle risposte dell'AI", "Chiedendo a ChatGPT o Gemini \"dove dormire a…\", la tua struttura viene citata."),
+        ("Misuri traffico e prenotazioni dal sito", "Google Analytics e Search Console sono configurati e collegati al booking engine."),
+    ]
+    results = [
+        [0, "C'è molto margine di crescita: oggi il tuo sito rischia di essere quasi invisibile."],
+        [4, "Buone basi, ma diversi punti chiave mancano: stai lasciando prenotazioni alle OTA."],
+        [7, "Ottimo lavoro! Con una strategia mirata puoi consolidare e superare i concorrenti."],
+        [10, "Complimenti, il tuo sito è in forma. Possiamo aiutarti a farlo crescere anche nell'AI."],
+    ]
+    steps = [
+        ("Analisi iniziale", "Studiamo sito, posizionamento attuale, concorrenti della destinazione e presenza del brand nelle risposte AI."),
+        ("Studio della strategia", "Definiamo parole chiave, pagine da creare o migliorare, priorità tecniche e obiettivi di prenotazioni dirette."),
+        ("Coordinazione", "Coordiniamo contenuti, interventi tecnici, scheda Google e chi gestisce il sito, con un piano condiviso."),
+        ("Report", "Ogni mese un report chiaro: posizioni, traffico, richieste e prenotazioni, con i prossimi passi."),
+    ]
+    body = f'''{service_hero("Consulenza SEO/GEO", "Fai trovare il tuo hotel <em>prima delle OTA</em>.",
+        "Una strategia SEO e GEO su misura per hotel, resort e strutture ricettive: più visibilità, più prenotazioni dirette, meno commissioni.")}
+<section>
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">Perché è importante</span>
+<h2>Il viaggio inizia da una <em>ricerca</em>.</h2></div>
+<div class="reveal">
+<p class="lead">Prima di prenotare, un ospite cerca su Google, confronta su Maps e sempre più spesso chiede consiglio a un assistente come ChatGPT o Gemini.</p>
+<p>Se in quel momento la tua struttura non compare, la prenotazione va a un concorrente o passa da un portale che trattiene una commissione. La <strong>SEO</strong> lavora perché il tuo sito compaia tra i primi risultati per le ricerche che contano: il nome dell'hotel, la destinazione, il tipo di vacanza. La <strong>GEO</strong> (Generative Engine Optimization) fa in modo che il tuo brand venga citato e consigliato nelle risposte dell'intelligenza artificiale.</p>
+<p>Il risultato è un flusso costante di visite qualificate che non paghi a clic, e una maggiore quota di prenotazioni dirette.</p>
+</div>
+</div>
+</section>
+<section class="chart-section" id="geo">
+<div class="wrap">
+<div class="section-head reveal center-head"><div><span class="kicker">Il pilastro del marketing online</span>
+<h2>Cinque fasi che hanno reso la SEO <em>indispensabile</em>.</h2>
+<p class="lead">In trent'anni la ricerca è cambiata più volte, ma una cosa è rimasta: chi si fa trovare, vende. Oggi la SEO è la base su cui poggiano social, pubblicità, newsletter e recensioni, e con l'arrivo dell'AI si estende alla GEO.</p></div></div>
+{seo_timeline()}
+</div>
+</section>
+{checklist("checklist", "Il tuo sito è visibile nei <em>motori di ricerca</em>?",
+    "Dieci punti per una verifica veloce. Spunta quelli già presenti sul tuo sito e scopri a che punto sei.", items, results)}
+<section>
+<div class="wrap">
+<div class="section-head reveal"><div><span class="kicker">Come procediamo</span><h2>Una strategia SEO in <em>quattro passi</em>.</h2></div></div>
+<div class="steps">{steps_block(steps)}</div>
+</div>
+</section>
+{contact_section("", heading=False)}'''
+    return page(title="Consulenza SEO e GEO per hotel e strutture ricettive · Octoseo",
+                desc="Consulenza SEO e GEO per hotel, resort e strutture ricettive: più visibilità su Google e nelle risposte dell'AI, più prenotazioni dirette.",
+                body=body, current="consulenza-seo-geo")
+
+
+SCHEMA_EXAMPLE = '''<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  "name": "Hotel Esempio",
+  "starRating": { "@type": "Rating", "ratingValue": "4" },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Garda",
+    "addressCountry": "IT"
+  },
+  "priceRange": "140-320 €",
+  "checkinTime": "14:00",
+  "petsAllowed": true,
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.7",
+    "reviewCount": "812"
+  }
+}
+</script>'''
+
+SITEMAP_EXAMPLE = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.hotel-esempio.it/camere/suite-vista-mare/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.hotel-esempio.it/offerte/weekend-romantico/</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+</urlset>'''
+
+
+def analisi_tecnica():
+    items = [
+        ("Il sito usa HTTPS su tutte le pagine", "Certificato valido e nessun contenuto misto: è un requisito di fiducia per Google e per gli ospiti."),
+        ("Esiste una sitemap XML aggiornata", "Elenca tutte le pagine importanti ed è inviata in Google Search Console."),
+        ("Il file robots.txt non blocca pagine utili", "Camere, offerte e pagine di contenuto sono accessibili ai motori di ricerca e ai crawler AI."),
+        ("Ogni pagina ha un solo URL", "Niente versioni duplicate con e senza www, con parametri o con lo slash finale: i canonical sono corretti."),
+        ("Non ci sono errori 404 o catene di redirect", "I vecchi indirizzi portano direttamente alla pagina giusta, con un solo redirect 301."),
+        ("I Core Web Vitals sono nella fascia verde", "LCP, INP e CLS rispettano le soglie di Google, soprattutto da smartphone."),
+        ("Le immagini sono leggere e descritte", "Formati moderni (WebP/AVIF), dimensioni corrette e testo alternativo per ogni foto."),
+        ("Sono presenti i dati strutturati", "Markup Hotel, LocalBusiness, FAQ e Offer implementato e senza errori."),
+        ("Le versioni in lingua sono segnalate con hreflang", "Google mostra a ogni ospite la lingua giusta, senza contenuti duplicati."),
+        ("I contenuti principali non dipendono dal JavaScript", "Testi e link sono leggibili anche dai crawler che non eseguono script, come molti crawler AI."),
+    ]
+    results = [
+        [0, "Il sito ha probabilmente problemi tecnici che ne limitano la visibilità: serve un'analisi approfondita."],
+        [4, "Alcune basi ci sono, ma ci sono punti tecnici importanti da sistemare."],
+        [7, "Buona struttura tecnica: un audit può far emergere gli ultimi colli di bottiglia."],
+        [10, "Ottimo! Il sito è tecnicamente solido. Possiamo verificarlo con dati reali e strumenti professionali."],
+    ]
+    body = f'''{service_hero("Analisi tecnica SEO/GEO", "Le fondamenta che rendono il sito <em>visibile</em>.",
+        "Un audit tecnico completo per verificare che Google e i motori AI possano trovare, leggere e capire ogni pagina della tua struttura.")}
+<section>
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">SEO on page</span>
+<h2>Bei contenuti non bastano, se Google <em>non li legge</em>.</h2></div>
+<div class="reveal">
+<p class="lead">La SEO tecnica on page riguarda tutto ciò che accade dentro il sito: struttura, codice, velocità, indirizzi e segnali per i motori di ricerca.</p>
+<p>È la parte invisibile agli ospiti, ma decisiva: se le pagine sono lente, duplicate, bloccate o difficili da interpretare, anche i testi migliori faticano a posizionarsi. Per un hotel questo significa camere e offerte che non compaiono nei risultati, o che compaiono con informazioni sbagliate.</p>
+<p>Con un'analisi tecnica scansioniamo l'intero sito, incrociamo i dati di Search Console e delle prestazioni reali e ti consegniamo un elenco di interventi ordinati per impatto, pronto da girare a chi gestisce il sito.</p>
+</div>
+</div>
+</section>
+{checklist("checklist", "Il tuo sito è stato correttamente sviluppato per essere <em>visibile</em>?",
+    "Dieci controlli tecnici essenziali. Spunta quelli che sai già verificati sul tuo sito.", items, results)}
+<section>
+<div class="wrap">
+<div class="section-head reveal"><div><span class="kicker">Esempio 1</span><h2>Dati <em>strutturati</em>.</h2></div></div>
+<div class="example">
+<div class="reveal prose-sm">
+<p class="lead">I dati strutturati sono un piccolo blocco di codice, invisibile agli utenti, che descrive in modo esplicito chi sei: un hotel, con un nome, delle stelle, un indirizzo, dei servizi e delle recensioni.</p>
+<p>Google li usa per capire meglio la pagina e può mostrare <strong>risultati arricchiti</strong> con stelle, prezzi e domande frequenti. Anche i motori AI leggono questi dati per rispondere in modo preciso a domande come "hotel con spa e parcheggio a Garda".</p>
+<h3>Perché conta nel turismo</h3>
+<ul>
+<li>Un risultato con stelle e prezzo attira più clic di uno semplice.</li>
+<li>Informazioni come servizi, check-in e animali ammessi arrivano direttamente nelle risposte.</li>
+<li>Rafforzano il legame tra sito ufficiale, scheda Google e recensioni.</li>
+</ul>
+</div>
+<div class="example-visual">{rich_result_mock()}{code_block(SCHEMA_EXAMPLE, "JSON-LD · Hotel")}</div>
+</div>
+</div>
+</section>
+<section style="padding-top:0">
+<div class="wrap">
+<div class="section-head reveal"><div><span class="kicker">Esempio 2</span><h2>Sitemap <em>XML</em>.</h2></div></div>
+<div class="example">
+<div class="reveal prose-sm">
+<p class="lead">La sitemap XML è l'indice del sito pensato per i motori di ricerca: un file che elenca tutte le pagine da conoscere, con la data dell'ultimo aggiornamento.</p>
+<p>Aiuta Google a scoprire rapidamente le pagine nuove o modificate, soprattutto quelle più "profonde" e poco collegate, e segnala quali sono davvero importanti.</p>
+<h3>Perché conta nel turismo</h3>
+<ul>
+<li>Offerte e pacchetti stagionali cambiano spesso: devono essere indicizzati in tempo utile.</li>
+<li>Ogni camera, servizio ed evento ha la sua pagina e può posizionarsi da solo.</li>
+<li>Con siti multilingua la sitemap indica anche le versioni nelle diverse lingue.</li>
+</ul>
+</div>
+<div class="example-visual">{sitemap_chart()}{code_block(SITEMAP_EXAMPLE, "sitemap.xml")}</div>
+</div>
+</div>
+</section>
+{contact_section("", heading=False)}'''
+    return page(title="Analisi tecnica SEO e GEO per siti di hotel · Octoseo",
+                desc="Audit tecnico SEO e GEO per siti di hotel e strutture ricettive: velocità, indicizzazione, dati strutturati, sitemap XML.",
+                body=body, current="analisi-tecnica-seo-geo")
+
+
+def simple_service(slug, kicker, title, lead, intro_h, intro_p, cards, meta_title, meta_desc):
+    cards_html = "".join(f'<div class="value reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in cards)
+    body = f'''{service_hero(kicker, title, lead)}
+<section>
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">Il servizio</span><h2>{intro_h}</h2></div>
+<div class="reveal">{intro_p}</div>
+</div>
+</section>
+<section style="padding-top:0">
+<div class="wrap"><div class="values">{cards_html}</div></div>
+</section>
+{contact_section("", heading=False)}'''
+    return page(title=meta_title, desc=meta_desc, body=body, current=slug)
+
+
+def risoluzione():
+    return simple_service(
+        "risoluzione-problemi-visibilita", "Risoluzione problemi di visibilità",
+        "Traffico in calo? Troviamo la <em>causa</em> e la risolviamo.",
+        "Diagnosi e recupero per siti di hotel che hanno perso posizioni, visite o prenotazioni dirette.",
+        "Quando il sito <em>sparisce</em> da Google.",
+        '''<p class="lead">Un calo improvviso di visite o richieste ha quasi sempre una causa precisa: un aggiornamento di Google, una migrazione, un errore tecnico o la concorrenza.</p>
+<p>Analizziamo i dati di Search Console, la cronologia del sito e i cambiamenti nei risultati di ricerca per capire cosa è successo. Poi definiamo un piano di recupero con interventi ordinati per priorità, e lo seguiamo fino al ritorno della visibilità.</p>''',
+        [("Calo dopo un aggiornamento di Google", "Valutiamo come i nuovi criteri hanno inciso sulle tue pagine e cosa migliorare nei contenuti e nell'esperienza."),
+         ("Problemi dopo un nuovo sito", "Redirect mancanti, pagine perse o indirizzi cambiati: ricostruiamo ciò che si è rotto nella migrazione."),
+         ("Pagine non indicizzate", "Camere o offerte che non compaiono su Google: troviamo il blocco tecnico e lo rimuoviamo."),
+         ("Penalizzazioni e link dannosi", "Verifichiamo azioni manuali e profili di link sospetti, e prepariamo le correzioni necessarie.")],
+        "Risoluzione problemi di visibilità per hotel · Octoseo",
+        "Calo di traffico o di prenotazioni dirette? Diagnosi e recupero della visibilità su Google per hotel e strutture ricettive.")
+
+
+def sviluppo():
+    return simple_service(
+        "sviluppo-siti-web", "Sviluppo e realizzazione siti web",
+        "Siti per hotel <em>veloci</em>, belli e pensati per prenotare.",
+        "Progettiamo e sviluppiamo siti web per hotel, resort e strutture ricettive, ottimizzati per Google e per le prenotazioni dirette.",
+        "Il sito è la tua <em>reception</em> online.",
+        '''<p class="lead">Per molti ospiti il sito ufficiale è il primo contatto con la struttura: deve trasmettere atmosfera, rispondere alle domande e rendere la prenotazione semplice.</p>
+<p>Realizziamo siti su misura, leggeri e sicuri, con la SEO tecnica integrata fin dal primo giorno. Ci occupiamo di design, contenuti, collegamento al booking engine, versioni in lingua e messa online, così come della manutenzione nel tempo.</p>''',
+        [("Design su misura", "Un'immagine coerente con la tua struttura, con foto protagoniste e una navigazione chiara da smartphone."),
+         ("Velocità e prestazioni", "Pagine che si caricano in un istante e superano i Core Web Vitals di Google."),
+         ("Prenotazioni dirette", "Integrazione con il booking engine e chiamate all'azione pensate per ridurre gli abbandoni."),
+         ("SEO e GEO integrate", "Struttura, dati strutturati, sitemap e contenuti pronti per Google e per i motori AI.")],
+        "Sviluppo e realizzazione siti web per hotel · Octoseo",
+        "Siti web per hotel, resort e strutture ricettive: veloci, eleganti, ottimizzati per Google e collegati al booking engine.")
+
+
+def servizi_redirect():
+    return '''<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Servizi · Octoseo</title>
+<meta http-equiv="refresh" content="0; url=consulenza-seo-geo.html">
+<link rel="canonical" href="consulenza-seo-geo.html"></head>
+<body><p>Questa pagina è stata spostata: <a href="consulenza-seo-geo.html">vai ai servizi</a>.</p></body></html>
+'''
+
+
+
 def write(rel, content):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -557,7 +830,11 @@ def main():
     write("assets/img/favicon-lente.svg",
           LOGO_MARK.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'))
     write("index.html", home())
-    write("servizi.html", servizi())
+    write("servizi.html", servizi_redirect())  # vecchio indirizzo: rimanda alla nuova pagina
+    write("consulenza-seo-geo.html", consulenza())
+    write("analisi-tecnica-seo-geo.html", analisi_tecnica())
+    write("risoluzione-problemi-visibilita.html", risoluzione())
+    write("sviluppo-siti-web.html", sviluppo())
     write("chi-siamo.html", chi_siamo())
     write("contatti.html", contatti())
     write("privacy.html", privacy())
