@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /contatti.php
 
-Sitemap: https://octoseo.it/new/newsite/sitemap.xml
+Sitemap: https://octoseo.it/sitemap.xml

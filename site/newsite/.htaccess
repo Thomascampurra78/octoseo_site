@@ -1,7 +1,55 @@
-# Pagina di errore personalizzata (percorso da aggiornare al passaggio sul dominio principale: /404.html)
-ErrorDocument 404 /new/newsite/404.html
+# Octoseo - configurazione Apache (root di octoseo.it)
 
-# Octoseo: le pagine HTML vanno sempre riverificate (così le modifiche si vedono subito);
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# www -> senza www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Vecchie URL del sito WordPress -> nuove pagine
+RewriteRule ^servizi/?$ /consulenza-seo-geo [R=301,L]
+RewriteRule ^portfolio/?$ / [R=301,L]
+RewriteRule ^contatti/$ /contatti [R=301,L]
+RewriteRule ^(news|category/news)/?$ /insights/ [R=301,L]
+RewriteRule ^google-aggiornamento-algoritmo-core/?$ /insights/aggiornamento-algoritmo-core-google [R=301,L]
+RewriteRule ^geo-generative-engine-optimization-guida/?$ /insights/geo-generative-engine-optimization-guida [R=301,L]
+RewriteRule ^core-web-vitals-2025-guida/?$ /insights/core-web-vitals-guida [R=301,L]
+RewriteRule ^eeat-2025-guida/?$ /insights/eeat-autorevolezza-google [R=301,L]
+RewriteRule ^seo-tecnica-10-errori-comuni/?$ /insights/seo-tecnica-errori-comuni [R=301,L]
+RewriteRule ^link-building-2025-strategie/?$ /insights/link-building-strategie [R=301,L]
+RewriteRule ^schema-markup-rich-snippet-guida/?$ /insights/schema-markup-rich-snippet [R=301,L]
+RewriteRule ^seo-locale-2025-guida/?$ /insights/seo-locale-guida [R=301,L]
+RewriteRule ^cms-migliore-seo-2025/?$ /insights/scegliere-cms-seo [R=301,L]
+RewriteRule ^intelligenza-artificiale-seo-contenuti/?$ /insights/geo-generative-engine-optimization-guida [R=301,L]
+RewriteRule ^(feed|comments/feed)/?$ / [R=301,L]
+RewriteRule ^wp-sitemap\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^(sitemap_index|post-sitemap|page-sitemap|category-sitemap)\.xml$ /sitemap.xml [R=301,L]
+
+# URL senza .html: /pagina.html -> /pagina e /cartella/index.html -> /cartella/
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
+RewriteCond %1 !^404$
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# /pagina/ -> /pagina (se esiste pagina.html)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /pagina -> serve pagina.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Le pagine HTML vanno sempre riverificate (le modifiche si vedono subito);
 # CSS e JS hanno l'hash nel nome e possono restare in cache a lungo.
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|php)$">

@@ -1,6 +1,6 @@
 # Nuovo sito Octoseo
 
-Il sito statico sta in `site/newsite/` e viene pubblicato su https://octoseo.it/new/newsite/ a ogni push su `main`.
+Il sito statico sta in `site/newsite/` e viene pubblicato nella root di https://octoseo.it/ a ogni push su `main` (URL senza .html, gestiti da `.htaccess`).
 
 - Header, footer, menu e pagine: `build.py`. Articoli Insights: `articles.py`.
 - Dopo una modifica: `python3 tools/newsite/build.py`, poi commit e push.

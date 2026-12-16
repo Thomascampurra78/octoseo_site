@@ -6,6 +6,7 @@ Header, footer e menu sono definiti una sola volta qui e applicati a tutte le pa
 Gli articoli Insights stanno in articles.py.
 """
 import glob
+import re
 import hashlib
 import json
 import os
@@ -20,9 +21,9 @@ from articles import ARTICLES  # noqa: E402
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "site", "newsite"))
 # Indirizzo pubblico del sito: usato per canonical, sitemap, robots e dati strutturati.
-# Al passaggio sul dominio principale: BASE_URL = "https://octoseo.it/" e INDEXABLE = True.
-BASE_URL = os.environ.get("OCTOSEO_BASE_URL", "https://octoseo.it/new/newsite/")
-INDEXABLE = os.environ.get("OCTOSEO_INDEXABLE", "0") == "1"
+# Il sito è online su https://octoseo.it/ (dal 16/12/2026). Gli URL sono senza ".html" (vedi .htaccess).
+BASE_URL = os.environ.get("OCTOSEO_BASE_URL", "https://octoseo.it/")
+INDEXABLE = os.environ.get("OCTOSEO_INDEXABLE", "1") == "1"
 EMAIL = "info@octoseo.it"
 SITEMAP = []  # pagine scritte da includere nella sitemap
 WHATSAPP = "+39 366 3216046"
@@ -259,7 +260,7 @@ def photo(root, name, alt, pos="50% 50%", w=900, h=1350):
 def post_card(a, root):
     href = f"{root}insights/{a['slug']}.html"
     return f'''<article class="card post-card reveal">
-<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{img(root, a["img"])}</a>
+<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{img(root, a["img"], a["title"])}</a>
 <div class="card-body">
 <div class="meta">{it_date(a["date"])} · {read_time(a["body"])} min</div>
 <h3><a href="{href}">{escape(a["title"])}</a></h3>
@@ -340,7 +341,7 @@ def home():
     body = f'''<section class="hero hero-photo">
 <picture>
 <source type="image/webp" srcset="assets/img/hero-tramonto-1200.webp 1200w, assets/img/hero-tramonto-2400.webp 2400w" sizes="100vw">
-<img class="hero-bg" src="assets/img/hero-tramonto-2400.jpg" alt="" width="2400" height="1694" fetchpriority="high">
+<img class="hero-bg" src="assets/img/hero-tramonto-2400.jpg" alt="Persona che salta su una collina al tramonto" width="2400" height="1694" fetchpriority="high">
 </picture>
 <div class="wrap">
 <span class="kicker" style="color:#9fd6d1">SEO · GEO · Siti web per hotel</span>
@@ -436,7 +437,7 @@ def chi_siamo():
 <p>In questi anni abbiamo maturato una solida esperienza nel <strong>rafforzamento del canale diretto</strong>: strategie, contenuti e interventi tecnici che spostano le prenotazioni dai portali al sito ufficiale, con meno commissioni e un rapporto più diretto con l'ospite.</p>
 <p>Oggi uniamo SEO, GEO e sviluppo di siti veloci in un unico percorso, seguito dall'analisi iniziale fino ai risultati.</p>
 </div>
-<div class="img reveal">{img("", "chi-siamo", "", w=800, h=1000)}</div>
+<div class="img reveal">{img("", "chi-siamo", "Octoseo, visibilità sui motori di ricerca per hotel e strutture ricettive", w=800, h=1000)}</div>
 </div>
 </section>
 <section class="chart-section">
@@ -491,7 +492,7 @@ def insights_index():
     f = arts[0]
     href = f"{f['slug']}.html"
     featured = f'''<article class="featured reveal">
-<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{img(r, f["img"], eager=True)}</a>
+<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{img(r, f["img"], f["title"], eager=True)}</a>
 <div class="card-body post-card"><div class="meta">In evidenza · {it_date(f["date"])}</div>
 <h3><a href="{href}">{escape(f["title"])}</a></h3><p>{escape(f["excerpt"])}</p>
 <a class="link-arrow" href="{href}">Leggi l'articolo <span>→</span></a></div>
@@ -542,7 +543,7 @@ def article(a):
 <p class="meta">{it_date(a["date"])} · {read_time(a["body"])} min di lettura · Octoseo</p>
 </div>
 </section>
-<div class="wrap"><div class="article-cover">{img(r, a["img"], "", eager=True)}</div></div>
+<div class="wrap"><div class="article-cover">{img(r, a["img"], a["title"], eager=True)}</div></div>
 <article class="narrow prose">
 {a["body"].strip()}
 <div class="article-cta">
@@ -617,7 +618,7 @@ def not_found():
 </section>'''
     # i link usano percorsi assoluti: la pagina 404 può essere servita a qualsiasi profondità
     html = page(title="Pagina non trovata | Octoseo", desc="La pagina richiesta non esiste.", body=body, root="{{BASE}}")
-    return html.replace('<link rel="canonical" href="{{URL}}">\n', "").replace('content="noindex, follow"', 'content="noindex"')
+    return html.replace('<link rel="canonical" href="{{URL}}">\n', "").replace('content="noindex, follow"', 'content="noindex"').replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
 
 
 # ---------------------------------------------------------------- pagine servizio
@@ -953,7 +954,7 @@ def servizi_redirect():
 # ---------------------------------------------------------------- pagine "Per chi lavoriamo"
 AUDIENCE = [
     {
-        "slug": "per-hotel", "name": "Hotel", "hero": "hero-hotel-campanello",
+        "slug": "per-hotel", "name": "Hotel", "hero": "hero-hotel-campanello", "hero_alt": "Campanello dorato sul bancone della reception di un hotel",
         "meta_title": "SEO per hotel: più prenotazioni dirette | Octoseo",
         "meta_desc": "SEO e GEO per hotel di città, business e boutique: visibilità su Google, Maps e AI per aumentare le prenotazioni dirette e ridurre le commissioni OTA.",
         "title": "Visibilità e prenotazioni dirette per il tuo <em>hotel</em>.",
@@ -979,7 +980,7 @@ AUDIENCE = [
         "services": ["consulenza-seo-geo", "analisi-tecnica-seo-geo", "sviluppo-siti-web"],
     },
     {
-        "slug": "per-resort", "name": "Resort", "hero": "hero-resort-piscina",
+        "slug": "per-resort", "name": "Resort", "hero": "hero-resort-piscina", "hero_alt": "Piscina di un resort con palme e cielo azzurro",
         "meta_title": "SEO e GEO per resort e villaggi | Octoseo",
         "meta_desc": "SEO e GEO per resort, villaggi e strutture di lusso: visibilità in Italia e all'estero per valorizzare servizi ed esperienze e aumentare le prenotazioni dirette.",
         "title": "Racconta il tuo <em>resort</em> a chi sogna la prossima vacanza.",
@@ -1005,7 +1006,7 @@ AUDIENCE = [
         "services": ["consulenza-seo-geo", "analisi-tecnica-seo-geo", "sviluppo-siti-web"],
     },
     {
-        "slug": "per-strutture-ricettive", "name": "Strutture ricettive", "hero": "hero-strutture-cameriere",
+        "slug": "per-strutture-ricettive", "name": "Strutture ricettive", "hero": "hero-strutture-cameriere", "hero_alt": "Cameriere con guanti bianchi che serve la colazione in camera",
         "meta_title": "SEO per B&B, agriturismi e case vacanza | Octoseo",
         "meta_desc": "SEO per B&B, agriturismi, residence e case vacanza: farsi trovare su Google Maps e nelle ricerche della zona e ridurre la dipendenza dai portali.",
         "title": "Più ospiti per la tua <em>struttura ricettiva</em>.",
@@ -1043,7 +1044,7 @@ def audience_page(a):
     names = dict(SERVIZI)
     links = "".join(f'<a class="btn btn-ghost" href="{s}.html">{escape(names[s])} <span class="arr">→</span></a>' for s in a["services"])
     body = f'''<section class="page-hero photo-hero">
-<picture><source type="image/webp" srcset="assets/img/{a["hero"]}.webp"><img class="hero-bg" src="assets/img/{a["hero"]}.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+<picture><source type="image/webp" srcset="assets/img/{a["hero"]}.webp"><img class="hero-bg" src="assets/img/{a["hero"]}.jpg" alt="{escape(a["hero_alt"])}" width="1920" height="1080" fetchpriority="high"></picture>
 <div class="wrap">
 <nav class="breadcrumb" aria-label="Percorso"><a href="index.html">Home</a> / Per chi lavoriamo</nav>
 <span class="kicker">{a["name"]}</span>
@@ -1072,16 +1073,39 @@ def audience_page(a):
 
 
 
+def clean_path(path):
+    """consulenza-seo-geo.html -> consulenza-seo-geo, insights/index.html -> insights/ (URL senza .html)."""
+    if path.endswith("index.html"):
+        return path[: -len("index.html")]
+    if path.endswith(".html"):
+        return path[: -len(".html")]
+    return path
+
+
 def page_url(rel):
-    if rel.endswith("index.html"):
-        rel = rel[: -len("index.html")]
-    return BASE_URL + rel
+    return BASE_URL + clean_path(rel)
+
+
+def clean_urls(html):
+    """Toglie .html da tutti i link interni (relativi e assoluti verso BASE_URL)."""
+    def fix_rel(m):
+        url = m.group(1)
+        if re.match(r"(https?:|mailto:|tel:|#|data:|//)", url):
+            return m.group(0)
+        m2 = re.match(r"([^#?]*)([#?].*)?$", url)
+        path, sep, rest = m2.group(1), "", m2.group(2) or ""
+        path = clean_path(path)
+        if path == "":
+            path = "./"
+        return f'href="{path}{sep}{rest}"'
+    html = re.sub(r'href="([^"]*)"', fix_rel, html)
+    return re.sub(re.escape(BASE_URL) + r'([\w/.-]*?)(?:index)?\.html', lambda m: BASE_URL + clean_path(m.group(0)[len(BASE_URL):]), html)
 
 
 def write(rel, content, sitemap=None):
     """sitemap: priorità (0-1) per includere la pagina in sitemap.xml."""
     if rel.endswith(".html"):
-        content = content.replace("{{URL}}", page_url(rel)).replace("{{BASE}}", BASE_URL)
+        content = clean_urls(content.replace("{{URL}}", page_url(rel)).replace("{{BASE}}", BASE_URL))
     if sitemap is not None:
         SITEMAP.append((page_url(rel), sitemap))
     path = os.path.join(OUT, rel)
@@ -1098,7 +1122,6 @@ def main():
     write("assets/img/favicon-lente.svg",
           LOGO_MARK.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'))
     write("index.html", home(), sitemap=1.0)
-    write("servizi.html", servizi_redirect())  # vecchio indirizzo: rimanda alla nuova pagina
     write("consulenza-seo-geo.html", consulenza(), sitemap=0.9)
     write("analisi-tecnica-seo-geo.html", analisi_tecnica(), sitemap=0.9)
     write("risoluzione-problemi-visibilita.html", risoluzione(), sitemap=0.8)

@@ -16,7 +16,7 @@ function rispondi(bool $ok, string $msg, bool $ajax): void {
         http_response_code($ok ? 200 : 400);
         echo json_encode(['ok' => $ok, 'message' => $msg], JSON_UNESCAPED_UNICODE);
     } else {
-        header('Location: contatti.html?' . ($ok ? 'inviato=1' : 'errore=1'), true, 303);
+        header('Location: contatti?' . ($ok ? 'inviato=1' : 'errore=1'), true, 303);
     }
     exit;
 }
@@ -28,7 +28,7 @@ function campo(string $k, int $max = 200): string {
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    header('Location: contatti.html', true, 303);
+    header('Location: contatti', true, 303);
     exit;
 }
 
