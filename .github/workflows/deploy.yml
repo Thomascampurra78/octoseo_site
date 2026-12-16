@@ -86,7 +86,8 @@ jobs:
           for path in / /consulenza-seo-geo /insights/ /sitemap.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path?verifica=$GITHUB_RUN_ID")
             echo "HTTP $code per $SITE_URL$path"
-            if [ "$code" = "200" ]; then echo "::notice::OK $code $SITE_URL$path"; else echo "::warning::$SITE_URL$path risponde con HTTP $code"; fi
+            # 202 = verifica anti-bot di SiteGround verso i server di GitHub: la pagina e' online
+            if [ "$code" = "200" ] || [ "$code" = "202" ]; then echo "OK $code"; else echo "::warning::$SITE_URL$path risponde con HTTP $code"; fi
           done
 
       - name: Pulizia
