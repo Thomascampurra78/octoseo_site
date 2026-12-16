@@ -310,6 +310,21 @@ def contact_section(root, heading=True):
 
 
 # ---------------------------------------------------------------- pagine
+CLIENTI = [('cliente-punta-campanella', 'Punta Campanella Resort & Spa', 407, 90), ('cliente-hotel-castle-roma', 'Hotel Castle Roma', 510, 132), ('cliente-residence-principe', 'Residence Principe', 237, 120), ('cliente-cardilli-roma', 'Cardilli Luxury Rooms Roma', 333, 120), ('cliente-residence-mercurio', 'Residence Mercurio', 324, 120), ('cliente-quality-in-rome', 'Quality in Rome', 430, 90)]
+
+
+def clienti_section():
+    li = "".join(f'''<li class="logo-card"><picture><source type="image/webp" srcset="assets/img/clienti/{n}.webp"><img src="assets/img/clienti/{n}.png" alt="Logo {escape(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture></li>'''
+                 for n, alt, w, h in CLIENTI)
+    return f'''<section class="clienti" id="clienti">
+<div class="wrap">
+<div class="section-head reveal center-head"><div><span class="kicker">Ci hanno scelto</span>
+<h2>Hotel e strutture che crescono <em>con noi</em>.</h2></div></div>
+<ul class="logo-grid reveal">{li}</ul>
+</div>
+</section>'''
+
+
 def home():
     r = ""
     svc_cards = [
@@ -375,6 +390,8 @@ def home():
 <div class="cards">{aud_html}</div>
 </div>
 </section>
+
+{clienti_section()}
 
 <section>
 <div class="wrap">
