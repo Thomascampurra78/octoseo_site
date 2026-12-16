@@ -19,7 +19,12 @@ sys.path.insert(0, HERE)
 from articles import ARTICLES  # noqa: E402
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "site", "newsite"))
+# Indirizzo pubblico del sito: usato per canonical, sitemap, robots e dati strutturati.
+# Al passaggio sul dominio principale: BASE_URL = "https://octoseo.it/" e INDEXABLE = True.
+BASE_URL = os.environ.get("OCTOSEO_BASE_URL", "https://octoseo.it/new/newsite/")
+INDEXABLE = os.environ.get("OCTOSEO_INDEXABLE", "0") == "1"
 EMAIL = "info@octoseo.it"
+SITEMAP = []  # pagine scritte da includere nella sitemap
 WHATSAPP = "+39 366 3216046"
 ASSET = {}  # nome sorgente -> nome con hash (evita la cache di SiteGround)
 
@@ -135,10 +140,40 @@ def nav(root, current):
 </nav>'''
 
 
-def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
+ORG = {"@type": ["Organization", "ProfessionalService"], "@id": "{{BASE}}#org", "name": "Octoseo",
+       "url": "{{BASE}}", "logo": "{{BASE}}assets/img/logo.svg", "email": EMAIL, "telephone": "+39 366 3216046",
+       "founder": {"@type": "Person", "name": "Thomas Campurra"},
+       "description": "Consulenza SEO e GEO e siti web per hotel, resort e strutture ricettive.",
+       "areaServed": {"@type": "Country", "name": "Italia"},
+       "knowsAbout": ["SEO", "Generative Engine Optimization", "SEO per hotel", "Prenotazioni dirette", "Sviluppo siti web"]}
+WEBSITE = {"@type": "WebSite", "@id": "{{BASE}}#website", "url": "{{BASE}}", "name": "Octoseo",
+           "inLanguage": "it-IT", "publisher": {"@id": "{{BASE}}#org"}}
+
+
+def service_node(name, desc, audience="Hotel, resort e strutture ricettive"):
+    return {"@type": "Service", "@id": "{{URL}}#service", "name": name, "description": desc,
+            "serviceType": name, "provider": {"@id": "{{BASE}}#org"}, "areaServed": {"@type": "Country", "name": "Italia"},
+            "audience": {"@type": "BusinessAudience", "audienceType": audience}}
+
+
+def page(*, title, desc, body, root="", current="", light=True, jsonld=None, crumbs=None, page_type="WebPage"):
+    """crumbs: lista di (nome, percorso relativo alla root del sito) dopo la Home; l'ultimo è la pagina stessa."""
     header_cls = "site-header light" if light else "site-header"
-    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>\n' if jsonld else ""
+    graph = [ORG, WEBSITE, {"@type": page_type, "@id": "{{URL}}#webpage", "url": "{{URL}}", "name": title,
+                           "description": desc, "inLanguage": "it-IT", "isPartOf": {"@id": "{{BASE}}#website"},
+                           "publisher": {"@id": "{{BASE}}#org"}}]
+    if crumbs:
+        items = [("Home", "")] + crumbs
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": "{{BASE}}" + u} for i, (n, u) in enumerate(items, 1)]})
+    if jsonld:
+        graph += jsonld if isinstance(jsonld, list) else [jsonld]
+    for node in graph:
+        node.pop("@context", None)
+    ld = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>\n'
     year = date.today().year
+    ROBOTS_META = ('<meta name="robots" content="index, follow, max-image-preview:large">' if INDEXABLE else
+                   '<!-- Sito in anteprima: con INDEXABLE = True in build.py diventa indicizzabile -->\n<meta name="robots" content="noindex, follow">')
     return f'''<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -146,13 +181,15 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<!-- Sito in anteprima: togliere noindex al passaggio sul dominio principale -->
-<meta name="robots" content="noindex, nofollow">
+{ROBOTS_META}
+<link rel="canonical" href="{{{{URL}}}}">
 <meta name="theme-color" content="#0f1d27">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{{{{URL}}}}">
+<meta property="og:site_name" content="Octoseo">
 <link rel="icon" href="{root}assets/img/favicon-lente.svg" type="image/svg+xml">
 <link rel="preload" href="{root}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -362,12 +399,9 @@ def home():
 </section>
 
 {contact_section(r)}'''
-    ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Octoseo",
-          "url": "https://octoseo.it/", "email": EMAIL,
-          "description": "Agenzia specializzata in SEO, GEO e siti web per hotel e strutture ricettive."}
-    return page(title="Octoseo · SEO, GEO e siti web per hotel e strutture ricettive",
-                desc="Octoseo aiuta hotel, resort e strutture ricettive a farsi trovare su Google e nelle risposte dell'AI, con più prenotazioni dirette.",
-                body=body, light=False, jsonld=ld)
+    return page(title="SEO e GEO per hotel e strutture ricettive | Octoseo",
+                desc="Octoseo aiuta hotel, resort e strutture ricettive a farsi trovare su Google e nelle risposte dell'AI: più prenotazioni dirette, meno commissioni.",
+                body=body, light=False)
 
 
 def chi_siamo():
@@ -426,14 +460,17 @@ def chi_siamo():
 </div>
 <div class="speed" aria-hidden="true"></div>
 </section>'''
-    return page(title="Chi siamo · Octoseo", desc="Octoseo: oltre vent'anni di esperienza nella visibilità sui motori di ricerca per hotel e strutture ricettive e nel rafforzamento delle prenotazioni dirette.", body=body, current="chi")
+    return page(title="Chi siamo: 20 anni di SEO per il turismo | Octoseo",
+                desc="Oltre vent'anni di esperienza nella visibilità sui motori di ricerca per hotel e strutture ricettive e nel rafforzamento delle prenotazioni dirette.",
+                body=body, current="chi", crumbs=[("Chi siamo", "chi-siamo.html")], page_type="AboutPage")
 
 
 def contatti():
     body = f'''<div style="height:var(--header-h);background:var(--ink)"></div>
 {contact_section("", heading=False)}'''
-    return page(title="Contatti · Octoseo", desc="Contatta Octoseo per una consulenza SEO, GEO o per un nuovo sito web. Analisi preliminare gratuita.",
-                body=body, current="contatti")
+    return page(title="Contatti e analisi SEO gratuita | Octoseo",
+                desc="Contatta Octoseo per una consulenza SEO e GEO o un nuovo sito per il tuo hotel. Prima analisi della visibilità gratuita e senza impegno.",
+                body=body, current="contatti", crumbs=[("Contatti", "contatti.html")], page_type="ContactPage")
 
 
 def privacy():
@@ -444,7 +481,8 @@ def privacy():
 <p>Il sito non utilizza cookie di profilazione né strumenti di tracciamento. I font sono ospitati direttamente sul server, senza collegamenti a servizi esterni.</p>
 <p>I dati inviati tramite il modulo di contatto vengono usati solo per rispondere alla richiesta. Per informazioni: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div></section>'''
-    return page(title="Privacy policy · Octoseo", desc="Informativa privacy di Octoseo.", body=body)
+    return page(title="Privacy policy | Octoseo", desc="Informativa sul trattamento dei dati personali del sito Octoseo.",
+                body=body, crumbs=[("Privacy policy", "privacy.html")])
 
 
 def insights_index():
@@ -472,8 +510,25 @@ def insights_index():
 <div class="cards insights-grid">{cards}</div>
 </div>
 </section>'''
-    return page(title="Insights · Octoseo", desc="Articoli e guide su SEO, GEO, Core Web Vitals, link building e siti web.",
-                body=body, root=r, current="insights")
+    items = [{"@type": "ListItem", "position": i, "url": f"{{{{BASE}}}}insights/{a['slug']}.html", "name": a["title"]}
+             for i, a in enumerate(arts, 1)]
+    return page(title="Insights: guide SEO e GEO | Octoseo",
+                desc="Articoli e guide pratiche su SEO, GEO, Core Web Vitals, dati strutturati e siti web, per farsi trovare su Google e nelle risposte dell'AI.",
+                body=body, root=r, current="insights", crumbs=[("Insights", "insights/")], page_type="CollectionPage",
+                jsonld={"@type": "ItemList", "itemListElement": items})
+
+
+# Title più corti (max ~60 caratteri) per gli articoli con titolo lungo
+SEO_TITLES = {
+    "aggiornamento-algoritmo-core-google": "Core update di Google: come proteggere il sito",
+    "core-web-vitals-guida": "Core Web Vitals: guida pratica",
+    "eeat-autorevolezza-google": "E-E-A-T: costruire autorevolezza per Google",
+    "geo-generative-engine-optimization-guida": "GEO: apparire nelle risposte di ChatGPT e Google",
+    "link-building-strategie": "Link building: le strategie che funzionano",
+    "schema-markup-rich-snippet": "Schema markup: come ottenere i rich snippet",
+    "seo-locale-guida": "SEO locale: farsi trovare nelle ricerche vicine",
+    "seo-tecnica-errori-comuni": "SEO tecnica: 10 errori che frenano il sito",
+}
 
 
 def article(a):
@@ -502,10 +557,67 @@ def article(a):
 <div class="cards insights-grid">{rel}</div>
 </div>
 </section>'''
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"],
-          "datePublished": a["date"], "author": {"@type": "Organization", "name": "Octoseo"},
-          "publisher": {"@type": "Organization", "name": "Octoseo"}, "description": a["excerpt"]}
-    return page(title=f"{a['title']} · Octoseo", desc=a["excerpt"], body=body, root=r, current="insights", jsonld=ld)
+    ld = {"@type": "BlogPosting", "@id": "{{URL}}#article", "headline": a["title"], "description": a["excerpt"],
+          "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "it-IT",
+          "mainEntityOfPage": {"@id": "{{URL}}#webpage"}, "author": {"@id": "{{BASE}}#org"}, "publisher": {"@id": "{{BASE}}#org"}}
+    return page(title=f"{SEO_TITLES.get(a['slug'], a['title'])} | Octoseo", desc=a["excerpt"], body=body, root=r, current="insights",
+                crumbs=[("Insights", "insights/"), (a["title"], f"insights/{a['slug']}.html")], jsonld=ld)
+
+
+# ---------------------------------------------------------------- FAQ
+FAQ_CONSULENZA = [
+    ("Che differenza c'è tra SEO e GEO?",
+     "La SEO lavora per posizionare il sito tra i primi risultati di Google e degli altri motori di ricerca. La GEO (Generative Engine Optimization) fa in modo che la tua struttura venga citata e consigliata nelle risposte degli assistenti di intelligenza artificiale come ChatGPT, Gemini, Perplexity e nelle AI Overview di Google. Le due attività condividono le basi, ma la GEO richiede contenuti strutturati per essere estratti e citati."),
+    ("In quanto tempo si vedono i risultati della SEO per un hotel?",
+     "I primi miglioramenti arrivano di solito in 2-3 mesi, soprattutto sulle ricerche legate al nome della struttura e sugli interventi tecnici. Per le ricerche più competitive, come \"hotel + destinazione\", servono in genere dai 6 ai 12 mesi di lavoro costante. Per questo conviene iniziare con anticipo rispetto all'alta stagione."),
+    ("La SEO può davvero ridurre le commissioni pagate alle OTA?",
+     "Sì. Quando il sito ufficiale compare sopra i portali per il nome dell'hotel e per le ricerche principali, una parte degli ospiti prenota direttamente. Ogni prenotazione spostata dal portale al sito è una commissione risparmiata, oltre a un contatto diretto con l'ospite che potrai fidelizzare."),
+    ("Serve rifare il sito per iniziare una consulenza SEO/GEO?",
+     "Non necessariamente. Partiamo sempre da un'analisi del sito esistente: spesso bastano interventi mirati su contenuti, struttura e aspetti tecnici. Consigliamo un nuovo sito solo quando la piattaforma attuale impedisce di ottenere risultati, per esempio perché è troppo lenta o non permette di modificare elementi essenziali."),
+    ("Come misurate i risultati della consulenza?",
+     "Ogni mese condividiamo un report chiaro con posizionamenti, traffico organico, richieste e prenotazioni arrivate dal sito, insieme alla presenza del brand nelle risposte dell'AI. Usiamo Google Search Console, Google Analytics e i dati del booking engine, così vedi l'impatto reale sul fatturato diretto."),
+]
+FAQ_ANALISI = [
+    ("Cosa comprende un'analisi tecnica SEO/GEO?",
+     "Scansioniamo l'intero sito e verifichiamo indicizzazione, struttura degli URL, redirect, canonical, sitemap XML, robots.txt, velocità e Core Web Vitals, dati strutturati, versioni in lingua e leggibilità dei contenuti per i crawler di Google e dei motori AI. Il risultato è un report con le priorità di intervento."),
+    ("Quanto tempo richiede l'analisi tecnica?",
+     "Per il sito di un hotel o di una struttura ricettiva servono in genere da una a due settimane, a seconda del numero di pagine e delle lingue. Al termine presentiamo i risultati in una call e consegniamo il documento con tutti gli interventi."),
+    ("Chi realizza gli interventi indicati nell'analisi?",
+     "Puoi girare il report al tuo sviluppatore o alla web agency che gestisce il sito: ogni punto è spiegato in modo operativo. In alternativa possiamo occuparcene noi, in parte o del tutto, coordinandoci con chi gestisce il booking engine."),
+    ("Perché i dati strutturati sono così importanti per un hotel?",
+     "Perché descrivono in modo esplicito a Google e ai motori AI chi sei: tipologia di struttura, stelle, indirizzo, servizi, prezzi e recensioni. Possono generare risultati arricchiti più visibili e aiutano gli assistenti AI a rispondere correttamente a domande come \"hotel con spa e parcheggio a…\"."),
+    ("Ogni quanto conviene ripetere un'analisi tecnica?",
+     "Consigliamo un controllo completo almeno una volta l'anno e sempre dopo eventi importanti: un nuovo sito, un cambio di booking engine, una migrazione di dominio o un calo improvviso del traffico. Nel frattempo un monitoraggio periodico intercetta subito eventuali errori."),
+]
+
+
+def faq_block(items, title="Domande <em>frequenti</em>."):
+    det = "".join(f'''<details class="faq-item"><summary><span>{escape(q)}</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>{escape(a)}</p></div></details>'''
+                  for q, a in items)
+    return f'''<section class="faq-section" id="faq">
+<div class="wrap faq-grid">
+<div class="reveal"><span class="kicker">FAQ</span><h2>{title}</h2>
+<p class="lead">Non trovi la risposta che cerchi? <a href="#contatti">Scrivici</a>, ti rispondiamo entro un giorno lavorativo.</p></div>
+<div class="faq-list reveal">{det}</div>
+</div>
+</section>'''
+
+
+def faq_ld(items):
+    return {"@type": "FAQPage", "@id": "{{URL}}#faq", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+def not_found():
+    body = '''<section class="page-hero" style="min-height:70vh;display:flex;align-items:center">
+<div class="wrap"><span class="kicker">Errore 404</span>
+<h1>Questa pagina <em>non esiste</em>.</h1>
+<p class="lead">Forse l'indirizzo è cambiato. Torna alla home o scopri i nostri servizi.</p>
+<p style="margin-top:30px"><a class="btn" href="{{BASE}}">Torna alla home <span class="arr">→</span></a></p></div>
+</section>'''
+    # i link usano percorsi assoluti: la pagina 404 può essere servita a qualsiasi profondità
+    html = page(title="Pagina non trovata | Octoseo", desc="La pagina richiesta non esiste.", body=body, root="{{BASE}}")
+    return html.replace('<link rel="canonical" href="{{URL}}">\n', "").replace('content="noindex, follow"', 'content="noindex"')
 
 
 # ---------------------------------------------------------------- pagine servizio
@@ -656,10 +768,12 @@ def consulenza():
 <div class="steps">{steps_block(steps)}</div>
 </div>
 </section>
+{faq_block(FAQ_CONSULENZA)}
 {contact_section("", heading=False)}'''
-    return page(title="Consulenza SEO e GEO per hotel e strutture ricettive · Octoseo",
+    return page(title="Consulenza SEO e GEO per hotel | Octoseo",
                 desc="Consulenza SEO e GEO per hotel, resort e strutture ricettive: più visibilità su Google e nelle risposte dell'AI, più prenotazioni dirette.",
-                body=body, current="consulenza-seo-geo")
+                body=body, current="consulenza-seo-geo", crumbs=[("Consulenza SEO/GEO", "consulenza-seo-geo.html")],
+                jsonld=[service_node("Consulenza SEO e GEO per hotel", "Strategia SEO e GEO per aumentare visibilità e prenotazioni dirette di hotel e strutture ricettive."), faq_ld(FAQ_CONSULENZA)])
 
 
 SCHEMA_EXAMPLE = '''<script type="application/ld+json">
@@ -767,10 +881,12 @@ def analisi_tecnica():
 </div>
 </div>
 </section>
+{faq_block(FAQ_ANALISI)}
 {contact_section("", heading=False)}'''
-    return page(title="Analisi tecnica SEO e GEO per siti di hotel · Octoseo",
-                desc="Audit tecnico SEO e GEO per siti di hotel e strutture ricettive: velocità, indicizzazione, dati strutturati, sitemap XML.",
-                body=body, current="analisi-tecnica-seo-geo")
+    return page(title="Analisi tecnica SEO e GEO per siti di hotel | Octoseo",
+                desc="Audit tecnico SEO e GEO per siti di hotel e strutture ricettive: velocità, indicizzazione, dati strutturati, sitemap XML e Core Web Vitals.",
+                body=body, current="analisi-tecnica-seo-geo", crumbs=[("Analisi tecnica SEO/GEO", "analisi-tecnica-seo-geo.html")],
+                jsonld=[service_node("Analisi tecnica SEO e GEO", "Audit tecnico on page di siti per hotel e strutture ricettive."), faq_ld(FAQ_ANALISI)])
 
 
 def simple_service(slug, kicker, title, lead, intro_h, intro_p, cards, meta_title, meta_desc):
@@ -786,7 +902,9 @@ def simple_service(slug, kicker, title, lead, intro_h, intro_p, cards, meta_titl
 <div class="wrap"><div class="values">{cards_html}</div></div>
 </section>
 {contact_section("", heading=False)}'''
-    return page(title=meta_title, desc=meta_desc, body=body, current=slug)
+    name = dict(SERVIZI)[slug]
+    return page(title=meta_title, desc=meta_desc, body=body, current=slug, crumbs=[(name, f"{slug}.html")],
+                jsonld=service_node(name, meta_desc))
 
 
 def risoluzione():
@@ -801,7 +919,7 @@ def risoluzione():
          ("Problemi dopo un nuovo sito", "Redirect mancanti, pagine perse o indirizzi cambiati: ricostruiamo ciò che si è rotto nella migrazione."),
          ("Pagine non indicizzate", "Camere o offerte che non compaiono su Google: troviamo il blocco tecnico e lo rimuoviamo."),
          ("Penalizzazioni e link dannosi", "Verifichiamo azioni manuali e profili di link sospetti, e prepariamo le correzioni necessarie.")],
-        "Risoluzione problemi di visibilità per hotel · Octoseo",
+        "Recupero visibilità su Google per hotel | Octoseo",
         "Calo di traffico o di prenotazioni dirette? Diagnosi e recupero della visibilità su Google per hotel e strutture ricettive.")
 
 
@@ -817,7 +935,7 @@ def sviluppo():
          ("Velocità e prestazioni", "Pagine che si caricano in un istante e superano i Core Web Vitals di Google."),
          ("Prenotazioni dirette", "Integrazione con il booking engine e chiamate all'azione pensate per ridurre gli abbandoni."),
          ("SEO e GEO integrate", "Struttura, dati strutturati, sitemap e contenuti pronti per Google e per i motori AI.")],
-        "Sviluppo e realizzazione siti web per hotel · Octoseo",
+        "Siti web per hotel veloci e ottimizzati SEO | Octoseo",
         "Siti web per hotel, resort e strutture ricettive: veloci, eleganti, ottimizzati per Google e collegati al booking engine.")
 
 
@@ -826,7 +944,7 @@ def servizi_redirect():
 <html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>Servizi · Octoseo</title>
 <meta http-equiv="refresh" content="0; url=consulenza-seo-geo.html">
-<link rel="canonical" href="consulenza-seo-geo.html"></head>
+<link rel="canonical" href="{{BASE}}consulenza-seo-geo.html"></head>
 <body><p>Questa pagina è stata spostata: <a href="consulenza-seo-geo.html">vai ai servizi</a>.</p></body></html>
 '''
 
@@ -836,6 +954,8 @@ def servizi_redirect():
 AUDIENCE = [
     {
         "slug": "per-hotel", "name": "Hotel", "hero": "hero-hotel-campanello",
+        "meta_title": "SEO per hotel: più prenotazioni dirette | Octoseo",
+        "meta_desc": "SEO e GEO per hotel di città, business e boutique: visibilità su Google, Maps e AI per aumentare le prenotazioni dirette e ridurre le commissioni OTA.",
         "title": "Visibilità e prenotazioni dirette per il tuo <em>hotel</em>.",
         "lead": "Hotel di città, business, boutique e family: strategie SEO e GEO per farti trovare dagli ospiti giusti, prima delle OTA.",
         "intro_h": "Ogni notte venduta dal sito è una <em>commissione</em> in meno.",
@@ -860,6 +980,8 @@ AUDIENCE = [
     },
     {
         "slug": "per-resort", "name": "Resort", "hero": "hero-resort-piscina",
+        "meta_title": "SEO e GEO per resort e villaggi | Octoseo",
+        "meta_desc": "SEO e GEO per resort, villaggi e strutture di lusso: visibilità in Italia e all'estero per valorizzare servizi ed esperienze e aumentare le prenotazioni dirette.",
         "title": "Racconta il tuo <em>resort</em> a chi sogna la prossima vacanza.",
         "lead": "Resort, villaggi e strutture di lusso: visibilità in Italia e all'estero per esperienze, servizi e soggiorni di più notti.",
         "intro_h": "Chi sceglie un resort cerca un'<em>esperienza</em>, non solo una camera.",
@@ -884,6 +1006,8 @@ AUDIENCE = [
     },
     {
         "slug": "per-strutture-ricettive", "name": "Strutture ricettive", "hero": "hero-strutture-cameriere",
+        "meta_title": "SEO per B&B, agriturismi e case vacanza | Octoseo",
+        "meta_desc": "SEO per B&B, agriturismi, residence e case vacanza: farsi trovare su Google Maps e nelle ricerche della zona e ridurre la dipendenza dai portali.",
         "title": "Più ospiti per la tua <em>struttura ricettiva</em>.",
         "lead": "B&B, agriturismi, residence, case vacanza e affittacamere: farsi trovare sulla mappa e ridurre la dipendenza dai portali.",
         "intro_h": "Piccola struttura, <em>grande</em> visibilità.",
@@ -942,13 +1066,24 @@ def audience_page(a):
 </div>
 </section>
 {contact_section("", heading=False)}'''
-    plain = a["name"]
-    return page(title=f"SEO e GEO per {plain.lower()} · Octoseo",
-                desc=a["lead"], body=body, current=a["slug"])
+    return page(title=a["meta_title"], desc=a["meta_desc"], body=body, current=a["slug"],
+                crumbs=[(a["name"], f"{a['slug']}.html")],
+                jsonld=service_node(f"SEO e GEO per {a['name'].lower()}", a["meta_desc"], audience=a["name"]))
 
 
 
-def write(rel, content):
+def page_url(rel):
+    if rel.endswith("index.html"):
+        rel = rel[: -len("index.html")]
+    return BASE_URL + rel
+
+
+def write(rel, content, sitemap=None):
+    """sitemap: priorità (0-1) per includere la pagina in sitemap.xml."""
+    if rel.endswith(".html"):
+        content = content.replace("{{URL}}", page_url(rel)).replace("{{BASE}}", BASE_URL)
+    if sitemap is not None:
+        SITEMAP.append((page_url(rel), sitemap))
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
@@ -962,20 +1097,28 @@ def main():
         write(f"assets/img/{name}.svg", placeholder_svg(name, c1, c2, label))
     write("assets/img/favicon-lente.svg",
           LOGO_MARK.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'))
-    write("index.html", home())
+    write("index.html", home(), sitemap=1.0)
     write("servizi.html", servizi_redirect())  # vecchio indirizzo: rimanda alla nuova pagina
-    write("consulenza-seo-geo.html", consulenza())
-    write("analisi-tecnica-seo-geo.html", analisi_tecnica())
-    write("risoluzione-problemi-visibilita.html", risoluzione())
-    write("sviluppo-siti-web.html", sviluppo())
+    write("consulenza-seo-geo.html", consulenza(), sitemap=0.9)
+    write("analisi-tecnica-seo-geo.html", analisi_tecnica(), sitemap=0.9)
+    write("risoluzione-problemi-visibilita.html", risoluzione(), sitemap=0.8)
+    write("sviluppo-siti-web.html", sviluppo(), sitemap=0.8)
     for a in AUDIENCE:
-        write(f"{a['slug']}.html", audience_page(a))
-    write("chi-siamo.html", chi_siamo())
-    write("contatti.html", contatti())
-    write("privacy.html", privacy())
-    write("insights/index.html", insights_index())
+        write(f"{a['slug']}.html", audience_page(a), sitemap=0.8)
+    write("chi-siamo.html", chi_siamo(), sitemap=0.6)
+    write("contatti.html", contatti(), sitemap=0.6)
+    write("privacy.html", privacy(), sitemap=0.2)
+    write("insights/index.html", insights_index(), sitemap=0.7)
     for a in ARTICLES:
-        write(f"insights/{a['slug']}.html", article(a))
+        write(f"insights/{a['slug']}.html", article(a), sitemap=0.6)
+    write("404.html", not_found())
+    today = date.today().isoformat()
+    urls = "".join(f"  <url>\n    <loc>{escape(u)}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>{pr:.1f}</priority>\n  </url>\n"
+                   for u, pr in SITEMAP)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    # robots.txt: vale solo nella root del dominio (al passaggio su octoseo.it). Niente Disallow:
+    # durante l'anteprima l'esclusione da Google è gestita dal meta noindex.
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /contatti.php\n\nSitemap: {BASE_URL}sitemap.xml\n")
     print("Sito generato in", OUT)
 
 

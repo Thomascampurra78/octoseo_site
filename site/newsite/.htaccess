@@ -1,3 +1,6 @@
+# Pagina di errore personalizzata (percorso da aggiornare al passaggio sul dominio principale: /404.html)
+ErrorDocument 404 /new/newsite/404.html
+
 # Octoseo: le pagine HTML vanno sempre riverificate (così le modifiche si vedono subito);
 # CSS e JS hanno l'hash nel nome e possono restare in cache a lungo.
 <IfModule mod_headers.c>
