@@ -127,7 +127,7 @@ def nav(root, current):
 <ul>
 <li class="has-sub"><button type="button" aria-expanded="false">Servizi</button><ul class="sub">{sub}</ul></li>
 <li class="has-sub"><button type="button" aria-expanded="false">Per chi lavoriamo</button><ul class="sub">
-<li><a href="{root}index.html#per-chi">Hotel</a></li><li><a href="{root}index.html#per-chi">Resort</a></li><li><a href="{root}index.html#per-chi">Strutture ricettive</a></li></ul></li>
+<li><a href="{root}per-hotel.html"{cur("per-hotel")}>Hotel</a></li><li><a href="{root}per-resort.html"{cur("per-resort")}>Resort</a></li><li><a href="{root}per-strutture-ricettive.html"{cur("per-strutture-ricettive")}>Strutture ricettive</a></li></ul></li>
 <li><a href="{root}insights/index.html"{cur("insights")}>Insights</a></li>
 <li><a href="{root}chi-siamo.html"{cur("chi")}>Chi siamo</a></li>
 </ul>
@@ -187,9 +187,11 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None):
 <li><a href="{root}insights/index.html">Insights</a></li>
 <li><a href="{root}contatti.html">Contatti</a></li>
 </ul></div>
-<div><h4>Inizia ora</h4><ul>
+<div><h4>Per chi lavoriamo</h4><ul>
+<li><a href="{root}per-hotel.html">Hotel</a></li>
+<li><a href="{root}per-resort.html">Resort</a></li>
+<li><a href="{root}per-strutture-ricettive.html">Strutture ricettive</a></li>
 <li><a href="{root}contatti.html">Analisi gratuita del sito</a></li>
-<li><a href="mailto:{EMAIL}">Scrivici</a></li>
 </ul></div>
 </div>
 <div class="footer-bottom">
@@ -282,14 +284,14 @@ def home():
 <div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="{a}">Scopri di più <span>→</span></a></div>
 </article>''' for im, t, d, a in svc_cards)
     aud = [
-        (("per-chi-hotel-campanello", "Campanello della reception di un hotel", "50% 100%"), "Hotel", "Hotel di città, business e boutique: più visibilità sulle ricerche della destinazione e più prenotazioni dirette."),
-        (("per-chi-resort-piscina", "Piscina di un resort con palme", "50% 50%"), "Resort", "Resort e strutture di lusso: raccontiamo esperienze e servizi agli ospiti giusti, in Italia e all'estero."),
-        (("per-chi-strutture-cameriere", "Cameriere con guanti bianchi che serve la colazione", "50% 100%"), "Strutture ricettive", "B&amp;B, agriturismi, residence e case vacanza: farsi trovare sulla mappa e ridurre la dipendenza dalle OTA."),
+        (("per-chi-hotel-campanello", "Campanello della reception di un hotel", "50% 100%"), "Hotel", "per-hotel.html", "Hotel di città, business e boutique: più visibilità sulle ricerche della destinazione e più prenotazioni dirette."),
+        (("per-chi-resort-piscina", "Piscina di un resort con palme", "50% 50%"), "Resort", "per-resort.html", "Resort e strutture di lusso: raccontiamo esperienze e servizi agli ospiti giusti, in Italia e all'estero."),
+        (("per-chi-strutture-cameriere", "Cameriere con guanti bianchi che serve la colazione", "50% 100%"), "Strutture ricettive", "per-strutture-ricettive.html", "B&amp;B, agriturismi, residence e case vacanza: farsi trovare sulla mappa e ridurre la dipendenza dalle OTA."),
     ]
     aud_html = "".join(f'''<article class="card reveal">
 <div class="card-img">{photo(r, *im)}</div>
-<div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="contatti.html">Parliamone <span>→</span></a></div>
-</article>''' for im, t, d in aud)
+<div class="card-body"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="{href}">Scopri di più <span>→</span></a></div>
+</article>''' for im, t, href, d in aud)
     steps = [
         ("Analisi", "Studiamo la tua struttura, la destinazione, i competitor e come ti vedono oggi Google e gli assistenti AI."),
         ("Strategia", "Definiamo obiettivi di visibilità e di prenotazioni dirette, con priorità e tempi chiari."),
@@ -370,46 +372,61 @@ def home():
 
 def chi_siamo():
     values = [
-        ("Trasparenza", "Obiettivi chiari, report comprensibili e nessuna promessa impossibile. Sai sempre cosa facciamo e perché."),
-        ("Dati prima delle opinioni", "Ogni scelta parte dall'analisi: Search Console, comportamento degli utenti, concorrenza e risposte dei motori AI."),
-        ("Velocità", "Crediamo che un sito veloce sia la base di tutto: per gli utenti, per Google e per le conversioni."),
-        ("Aggiornamento continuo", "La ricerca cambia ogni mese. Studiamo, testiamo e condividiamo ciò che impariamo negli Insights."),
+        ("Specializzati nel turismo", "Lavoriamo solo con hotel, resort e strutture ricettive: conosciamo stagionalità, portali, booking engine e il modo in cui gli ospiti scelgono."),
+        ("Il canale diretto al centro", "Ogni attività ha un obiettivo concreto: più prenotazioni dal sito ufficiale e meno commissioni pagate agli intermediari."),
+        ("Trasparenza e dati", "Obiettivi chiari, report comprensibili e nessuna promessa impossibile. Sai sempre cosa facciamo, perché e con quali risultati."),
+        ("Sempre aggiornati", "Dalla SEO classica alla GEO: seguiamo ogni cambiamento di Google e dei motori AI, e lo trasformiamo in vantaggio per la tua struttura."),
     ]
     vals = "".join(f'<div class="value reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in values)
+    direct = [
+        ("Sito ufficiale in primo piano", "Il tuo sito deve comparire prima dei portali quando l'ospite cerca il nome della struttura."),
+        ("Booking engine senza ostacoli", "Un percorso di prenotazione semplice, veloce da smartphone e misurato in ogni passaggio."),
+        ("Contenuti che convincono", "Camere, servizi e destinazione raccontati in modo da rispondere ai dubbi prima della prenotazione."),
+        ("Fiducia e reputazione", "Recensioni, scheda Google e informazioni coerenti che rassicurano l'ospite a scegliere te."),
+    ]
+    direct_html = "".join(f'<div class="step reveal"><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(direct, 1))
     body = f'''<section class="page-hero">
 <div class="wrap">
 <span class="kicker">Chi siamo</span>
-<h1>Portiamo il tuo brand <em>dove conta</em>.</h1>
-<p class="lead">Un team specializzato in visibilità digitale: SEO, GEO e sviluppo web.</p>
+<h1>Vent'anni di visibilità per <em>l'ospitalità</em>.</h1>
+<p class="lead">Octoseo aiuta hotel, resort e strutture ricettive a farsi trovare sui motori di ricerca e a far crescere le prenotazioni dirette.</p>
 </div>
 </section>
 <section>
 <div class="wrap split">
 <div class="reveal">
-<span class="kicker">La nostra storia</span>
-<h2>Nati per rendere le aziende <em>visibili</em>.</h2>
-<p class="lead">Octoseo nasce con un'idea semplice: un'azienda vale quanto la sua capacità di farsi trovare.</p>
-<p>Oggi i clienti cercano su Google, chiedono consiglio agli assistenti di intelligenza artificiale e scelgono in pochi secondi. Per questo uniamo competenze SEO, la nuova disciplina della GEO e lo sviluppo di siti veloci in un unico percorso, seguito dall'inizio alla fine.</p>
-<p>Lavoriamo con aziende, e-commerce e attività locali che vogliono crescere online in modo misurabile e duraturo.</p>
+<span class="kicker">La nostra esperienza</span>
+<h2>Il turismo è il nostro <em>settore</em>.</h2>
+<p class="lead">Da oltre vent'anni ci occupiamo di visibilità sui motori di ricerca per hotel e strutture ricettive.</p>
+<p>Abbiamo visto cambiare tutto: l'arrivo di Google, la crescita dei grandi portali di prenotazione, il passaggio allo smartphone, Google Maps e oggi gli assistenti di intelligenza artificiale. In ogni fase il nostro lavoro è rimasto lo stesso: fare in modo che una struttura venga trovata da chi sta cercando dove dormire.</p>
+<p>In questi anni abbiamo maturato una solida esperienza nel <strong>rafforzamento del canale diretto</strong>: strategie, contenuti e interventi tecnici che spostano le prenotazioni dai portali al sito ufficiale, con meno commissioni e un rapporto più diretto con l'ospite.</p>
+<p>Oggi uniamo SEO, GEO e sviluppo di siti veloci in un unico percorso, seguito dall'analisi iniziale fino ai risultati.</p>
 </div>
 <div class="img reveal">{img("", "chi-siamo", "", w=800, h=1000)}</div>
 </div>
 </section>
-<section style="padding-top:0">
+<section class="chart-section">
 <div class="wrap">
-<div class="section-head reveal"><div><span class="kicker">I nostri valori</span><h2>Come <em>lavoriamo</em>.</h2></div></div>
+<div class="section-head reveal"><div><span class="kicker">Il canale diretto</span><h2>Più prenotazioni dal tuo <em>sito</em>.</h2>
+<p class="lead" style="margin-top:18px">Ogni prenotazione diretta vale di più: niente commissioni, dati dell'ospite tuoi e la possibilità di farlo tornare. Ecco su cosa lavoriamo.</p></div></div>
+<div class="steps">{direct_html}</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="section-head reveal"><div><span class="kicker">Come lavoriamo</span><h2>I nostri <em>principi</em>.</h2></div></div>
 <div class="values">{vals}</div>
 </div>
 </section>
 <section class="band">
 <div class="wrap reveal">
-<h2>Pronto a farti <em>trovare</em>?</h2>
-<p>Inizia con un'analisi preliminare gratuita del tuo sito.</p>
+<h2>Pronto a farti <em>scegliere</em> dagli ospiti?</h2>
+<p>Inizia con un'analisi preliminare gratuita della visibilità della tua struttura.</p>
 <a class="btn" href="contatti.html">Contattaci <span class="arr">→</span></a>
 </div>
 <div class="speed" aria-hidden="true"></div>
 </section>'''
-    return page(title="Chi siamo · Octoseo", desc="Octoseo: agenzia specializzata in SEO, GEO e siti web veloci.", body=body, current="chi")
+    return page(title="Chi siamo · Octoseo", desc="Octoseo: oltre vent'anni di esperienza nella visibilità sui motori di ricerca per hotel e strutture ricettive e nel rafforzamento delle prenotazioni dirette.", body=body, current="chi")
 
 
 def contatti():
@@ -815,6 +832,122 @@ def servizi_redirect():
 
 
 
+# ---------------------------------------------------------------- pagine "Per chi lavoriamo"
+AUDIENCE = [
+    {
+        "slug": "per-hotel", "name": "Hotel", "hero": "hero-hotel-campanello",
+        "title": "Visibilità e prenotazioni dirette per il tuo <em>hotel</em>.",
+        "lead": "Hotel di città, business, boutique e family: strategie SEO e GEO per farti trovare dagli ospiti giusti, prima delle OTA.",
+        "intro_h": "Ogni notte venduta dal sito è una <em>commissione</em> in meno.",
+        "intro": """<p class="lead">Per un hotel la concorrenza non è solo la struttura accanto: sono soprattutto i grandi portali, che si posizionano sopra il sito ufficiale anche per il nome dell'hotel.</p>
+<p>Chi viaggia per lavoro cerca vicinanza a centri congressi, stazioni e aziende; chi viaggia per piacere cerca posizione, servizi e atmosfera. Lavoriamo su entrambe le ricerche, su Google, su Google Maps e nelle risposte degli assistenti AI, perché il tuo sito sia la prima scelta e la prenotazione arrivi direttamente a te.</p>
+<p>Il risultato è una quota maggiore di prenotazioni dirette, un rapporto più diretto con l'ospite e meno dipendenza dalle commissioni.</p>""",
+        "check_q": "Cosa valutare per il tuo <em>hotel</em>",
+        "check_intro": "I punti che più incidono sulla visibilità di un hotel. Spunta quelli già curati e scopri dove intervenire.",
+        "items": [
+            ("Il sito ufficiale è primo per il nome dell'hotel", "Cercando il nome della struttura, il tuo sito compare prima di Booking, Expedia e degli altri portali."),
+            ("Compari per \"hotel + città o zona\"", "Sei visibile nelle ricerche generiche come \"hotel centro Milano\" o \"hotel vicino alla stazione\"."),
+            ("La scheda Google Business è curata", "Categoria corretta, foto recenti, servizi, orari della reception e link diretto al booking."),
+            ("Le recensioni ricevono una risposta", "Rispondi con costanza a Google, TripAdvisor e portali: incide su posizionamento e scelta."),
+            ("Ogni tipologia di camera ha la sua pagina", "Singola, doppia, suite: pagine con foto, servizi e testi originali, non solo una galleria."),
+            ("Hai pagine per il viaggio d'affari", "Sale meeting, Wi-Fi, parcheggio, distanza da fiere e aziende: contenuti per chi viaggia per lavoro."),
+            ("Il booking engine è veloce e integrato", "La prenotazione avviene senza passaggi inutili e si traccia in Analytics."),
+            ("Il sito è tradotto per i mercati esteri", "Versioni in lingua con hreflang corretto per gli ospiti internazionali."),
+            ("Racconti la destinazione", "Eventi, attrazioni e consigli nei dintorni portano visite da chi sta ancora scegliendo dove andare."),
+            ("L'hotel viene citato dagli assistenti AI", "Chiedendo a ChatGPT o Gemini \"dove dormire a…\", la tua struttura compare tra i consigli."),
+        ],
+        "services": ["consulenza-seo-geo", "analisi-tecnica-seo-geo", "sviluppo-siti-web"],
+    },
+    {
+        "slug": "per-resort", "name": "Resort", "hero": "hero-resort-piscina",
+        "title": "Racconta il tuo <em>resort</em> a chi sogna la prossima vacanza.",
+        "lead": "Resort, villaggi e strutture di lusso: visibilità in Italia e all'estero per esperienze, servizi e soggiorni di più notti.",
+        "intro_h": "Chi sceglie un resort cerca un'<em>esperienza</em>, non solo una camera.",
+        "intro": """<p class="lead">Il cliente di un resort prenota con largo anticipo, spesso dall'estero, e confronta a lungo: spa, piscine, ristoranti, attività, spiagge e servizi per famiglie o coppie.</p>
+<p>Per questo la visibilità di un resort si costruisce sulle ricerche di ispirazione ("resort con spa in Toscana", "villaggio per famiglie in Sardegna") oltre che su quelle di marca. Lavoriamo su contenuti, struttura del sito e presenza internazionale perché il tuo resort venga trovato e consigliato, anche dagli assistenti AI che sempre più viaggiatori usano per pianificare.</p>
+<p>L'obiettivo è attirare ospiti di qualità, aumentare i soggiorni prenotati direttamente e valorizzare i servizi che rendono unica la struttura.</p>""",
+        "check_q": "Cosa valutare per il tuo <em>resort</em>",
+        "check_intro": "I punti chiave per la visibilità di un resort. Spunta quelli già curati e scopri dove intervenire.",
+        "items": [
+            ("Ogni servizio ha una pagina dedicata", "Spa, piscine, ristoranti, kids club, sport: pagine ricche che si posizionano anche da sole."),
+            ("Compari nelle ricerche di ispirazione", "\"Resort con spa\", \"resort sul mare\", \"villaggio per famiglie\" nella tua destinazione."),
+            ("Il sito è curato in più lingue", "Versioni per i mercati principali, scritte per quel pubblico e non solo tradotte."),
+            ("Foto e video sono protagonisti e leggeri", "Immagini emozionali ma ottimizzate, per non rallentare il sito da smartphone."),
+            ("Le offerte stagionali sono indicizzate in tempo", "Pacchetti ed early booking pubblicati con anticipo e presenti nella sitemap."),
+            ("Esistono contenuti per target diversi", "Pagine pensate per coppie, famiglie, wellness, sport o eventi e matrimoni."),
+            ("I dati strutturati descrivono il resort", "Markup Resort o Hotel con servizi, valutazioni, prezzi e domande frequenti."),
+            ("La reputazione online è gestita", "Recensioni monitorate e risposte su Google e sui portali di riferimento."),
+            ("Sei presente su media e portali di viaggio", "Articoli, guide e menzioni su siti autorevoli rafforzano il brand per Google e per l'AI."),
+            ("Misuri le prenotazioni per mercato", "Sai da quali paesi e canali arrivano le prenotazioni dirette dal sito."),
+        ],
+        "services": ["consulenza-seo-geo", "analisi-tecnica-seo-geo", "sviluppo-siti-web"],
+    },
+    {
+        "slug": "per-strutture-ricettive", "name": "Strutture ricettive", "hero": "hero-strutture-cameriere",
+        "title": "Più ospiti per la tua <em>struttura ricettiva</em>.",
+        "lead": "B&B, agriturismi, residence, case vacanza e affittacamere: farsi trovare sulla mappa e ridurre la dipendenza dai portali.",
+        "intro_h": "Piccola struttura, <em>grande</em> visibilità.",
+        "intro": """<p class="lead">Per una struttura ricettiva indipendente i portali sono spesso l'unico canale di vendita, con commissioni che pesano su ogni prenotazione.</p>
+<p>La buona notizia è che le ricerche locali premiano chi è curato e coerente: una scheda Google completa, recensioni gestite bene e un sito semplice ma veloce possono fare molto. Lavoriamo su queste basi, con un budget proporzionato, per farti comparire su Google Maps, nelle ricerche della zona e nelle risposte degli assistenti AI.</p>
+<p>Così aumentano le richieste e le prenotazioni dirette, e gli ospiti che ti hanno già scelto possono tornare senza passare da un intermediario.</p>""",
+        "check_q": "Cosa valutare per la tua <em>struttura</em>",
+        "check_intro": "I punti essenziali per B&B, agriturismi, residence e case vacanza. Spunta quelli già curati.",
+        "items": [
+            ("Hai un sito ufficiale, non solo i portali", "Un sito tuo, anche semplice, è la base per le prenotazioni dirette."),
+            ("La scheda Google Business è completa", "Categoria giusta, foto reali, servizi, posizione precisa e link al sito."),
+            ("Compari su Google Maps nella tua zona", "Sei visibile quando qualcuno cerca \"B&B a…\" o \"agriturismo vicino a…\"."),
+            ("Le recensioni sono tante e recenti", "Chiedi una recensione a ogni ospite e rispondi sempre, anche alle critiche."),
+            ("Nome, indirizzo e telefono sono identici ovunque", "Gli stessi dati su sito, Google, portali e social rafforzano la fiducia."),
+            ("Il sito si usa bene da smartphone", "Pagine veloci, numero cliccabile, WhatsApp e mappa sempre a portata di mano."),
+            ("Puoi ricevere prenotazioni dirette", "Un booking engine, un modulo o un contatto immediato per prenotare senza portali."),
+            ("Racconti cosa rende unica la struttura", "Colazione, prodotti tipici, animali ammessi, esperienze in zona: i dettagli che fanno scegliere."),
+            ("Sei presente nelle guide locali", "Pro loco, consorzi turistici e portali della zona portano link e visibilità."),
+            ("Gli assistenti AI conoscono la tua struttura", "Informazioni chiare e coerenti online aiutano ChatGPT e Gemini a consigliarti."),
+        ],
+        "services": ["consulenza-seo-geo", "risoluzione-problemi-visibilita", "sviluppo-siti-web"],
+    },
+]
+AUDIENCE_RESULTS = [
+    [0, "C'è molto margine: oggi la tua struttura rischia di lasciare gran parte delle prenotazioni ai portali."],
+    [4, "Buone basi, ma alcuni punti importanti mancano: con pochi interventi mirati puoi crescere."],
+    [7, "Ottimo lavoro! Una strategia SEO e GEO può consolidare i risultati e superare i concorrenti."],
+    [10, "Complimenti, sei già molto avanti. Possiamo aiutarti a misurare e far crescere ancora le prenotazioni dirette."],
+]
+
+
+def audience_page(a):
+    names = dict(SERVIZI)
+    links = "".join(f'<a class="btn btn-ghost" href="{s}.html">{escape(names[s])} <span class="arr">→</span></a>' for s in a["services"])
+    body = f'''<section class="page-hero photo-hero">
+<picture><source type="image/webp" srcset="assets/img/{a["hero"]}.webp"><img class="hero-bg" src="assets/img/{a["hero"]}.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Percorso"><a href="index.html">Home</a> / Per chi lavoriamo</nav>
+<span class="kicker">{a["name"]}</span>
+<h1>{a["title"]}</h1>
+<p class="lead">{a["lead"]}</p>
+</div>
+</section>
+<section>
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">Per {a["name"].lower()}</span><h2>{a["intro_h"]}</h2></div>
+<div class="reveal">{a["intro"]}</div>
+</div>
+</section>
+{checklist("punti", a["check_q"], a["check_intro"], a["items"], AUDIENCE_RESULTS)}
+<section>
+<div class="wrap center">
+<span class="kicker reveal">I servizi più adatti</span>
+<h2 class="reveal" style="font-size:clamp(2rem,3.8vw,3rem)">Da dove <em>partire</em>.</h2>
+<div class="btn-row reveal">{links}</div>
+</div>
+</section>
+{contact_section("", heading=False)}'''
+    plain = a["name"]
+    return page(title=f"SEO e GEO per {plain.lower()} · Octoseo",
+                desc=a["lead"], body=body, current=a["slug"])
+
+
+
 def write(rel, content):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -835,6 +968,8 @@ def main():
     write("analisi-tecnica-seo-geo.html", analisi_tecnica())
     write("risoluzione-problemi-visibilita.html", risoluzione())
     write("sviluppo-siti-web.html", sviluppo())
+    for a in AUDIENCE:
+        write(f"{a['slug']}.html", audience_page(a))
     write("chi-siamo.html", chi_siamo())
     write("contatti.html", contatti())
     write("privacy.html", privacy())

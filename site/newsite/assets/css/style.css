@@ -373,3 +373,9 @@ button[disabled]{opacity:.6;cursor:wait}
 .code pre{margin:0;padding:20px 22px;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe3e1}
 @media (max-width:1020px){.split-text,.checklist-grid,.example{grid-template-columns:1fr;gap:40px}.checklist-head{position:static}}
 @media (max-width:640px){.chart{padding:18px}.checklist label{padding:16px}}
+/* Hero con foto per le pagine interne */
+.photo-hero{position:relative;overflow:hidden;padding-top:calc(var(--header-h) + 150px);padding-bottom:110px;z-index:0}
+.photo-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.photo-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,29,39,.88) 0%,rgba(15,29,39,.6) 55%,rgba(15,29,39,.3) 100%)}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.split h2{font-size:clamp(2rem,3.8vw,3.1rem)}
