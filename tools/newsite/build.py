@@ -57,8 +57,8 @@ def read_time(html):
 # ---------------------------------------------------------------- logo
 LOGO_MARK = (
     '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
-    '<circle cx="19.5" cy="19.5" r="13" fill="none" stroke="#e2603f" stroke-width="5"/>'
-    '<path d="M29.5 29.5 42 42" stroke="#e2603f" stroke-width="5.5" stroke-linecap="round"/>'
+    '<circle cx="19.5" cy="19.5" r="13" fill="none" stroke="#2557e8" stroke-width="5"/>'
+    '<path d="M29.5 29.5 42 42" stroke="#2557e8" stroke-width="5.5" stroke-linecap="round"/>'
     '</svg>'
 )
 
@@ -320,7 +320,7 @@ def clienti_section():
 <div class="wrap">
 <div class="section-head reveal center-head"><div><span class="kicker">Ci hanno scelto</span>
 <h2>Hotel e strutture che crescono <em>con noi</em>.</h2></div></div>
-<ul class="logo-grid reveal">{li}</ul>
+<div class="marquee reveal"><ul class="marquee-track">{li}{li.replace('<li class="logo-card">', '<li class="logo-card" aria-hidden="true">').replace(' alt="Logo ', ' alt="" data-alt="')}</ul></div>
 </div>
 </section>'''
 
@@ -354,14 +354,16 @@ def home():
     steps_html = "".join(f'<div class="step reveal"><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></div>'
                          for i, (t, d) in enumerate(steps, 1))
     body = f'''<section class="hero hero-photo">
-<picture>
-<source type="image/webp" srcset="assets/img/hero-tramonto-1200.webp 1200w, assets/img/hero-tramonto-2400.webp 2400w" sizes="100vw">
-<img class="hero-bg" src="assets/img/hero-tramonto-2400.jpg" alt="Persona che salta su una collina al tramonto" width="2400" height="1694" fetchpriority="high">
-</picture>
 <div class="wrap">
-<span class="kicker" style="color:#9fd6d1">SEO · GEO · Siti web per hotel</span>
+<div>
+<span class="kicker">SEO · GEO · Siti web per hotel</span>
 <h1>Porta il tuo hotel <em>dove gli ospiti</em> lo cercano: su Google e nelle risposte dell'AI.</h1>
 <a class="btn" href="consulenza-seo-geo.html">Aumenta le prenotazioni dirette <span class="arr">→</span></a>
+</div>
+<div class="hero-media"><picture>
+<source type="image/webp" srcset="assets/img/hero-tramonto-1200.webp 1200w, assets/img/hero-tramonto-2400.webp 2400w" sizes="100vw">
+<img class="hero-bg" src="assets/img/hero-tramonto-2400.jpg" alt="Persona che salta su una collina al tramonto" width="2400" height="1694" fetchpriority="high">
+</picture></div>
 </div>
 <a class="scroll-down" href="#intro" aria-label="Scorri alla sezione successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
 </section>
@@ -1123,6 +1125,7 @@ def write(rel, content, sitemap=None):
     """sitemap: priorità (0-1) per includere la pagina in sitemap.xml."""
     if rel.endswith(".html"):
         content = clean_urls(content.replace("{{URL}}", page_url(rel)).replace("{{BASE}}", BASE_URL))
+        content = re.sub(r"\.(</em>)?</h([12])>", r'\1<span class="sq" aria-hidden="true"></span></h\2>', content)
     if sitemap is not None:
         SITEMAP.append((page_url(rel), sitemap))
     path = os.path.join(OUT, rel)
