@@ -191,7 +191,9 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None, cru
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{{{{URL}}}}">
 <meta property="og:site_name" content="Octoseo">
-<link rel="icon" href="{root}assets/img/favicon-lente.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/img/favicon-octoseo-blu.svg" type="image/svg+xml">
+<link rel="icon" href="{root}favicon-blu.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon-blu.png">
 <link rel="preload" href="{root}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/{ASSET['css']}">
@@ -1139,7 +1141,7 @@ def main():
     ASSET["js"] = fingerprint("js/main.js")
     for name, (c1, c2, label) in PLACEHOLDERS.items():
         write(f"assets/img/{name}.svg", placeholder_svg(name, c1, c2, label))
-    write("assets/img/favicon-lente.svg",
+    write("assets/img/favicon-octoseo-blu.svg",
           LOGO_MARK.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'))
     write("index.html", home(), sitemap=1.0)
     write("consulenza-seo-geo.html", consulenza(), sitemap=0.9)
