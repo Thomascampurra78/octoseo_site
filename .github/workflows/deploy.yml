@@ -12,8 +12,10 @@ concurrency:
 env:
   # Cartella sul server (relativa alla home SSH). Si puo' sovrascrivere con la
   # variabile di repository REMOTE_PATH (Settings > Secrets and variables > Actions > Variables).
-  REMOTE_PATH: ${{ vars.REMOTE_PATH || 'www/octoseo.it/public_html/new' }}
-  SITE_URL: ${{ vars.SITE_URL || 'https://octoseo.it/new' }}
+  REMOTE_PATH: ${{ vars.REMOTE_PATH || 'www/octoseo.it/public_html' }}
+  SITE_URL: ${{ vars.SITE_URL || 'https://octoseo.it' }}
+  # Cartella del repository pubblicata nella root del sito
+  SOURCE_DIR: site/newsite
   SFTP_PORT: ${{ vars.SFTP_PORT || '18765' }}
 
 jobs:
@@ -58,6 +60,15 @@ jobs:
           ssh-keyscan -p "$SFTP_PORT" -H "$SFTP_HOST" >> ~/.ssh/known_hosts 2>/dev/null \
             || { echo "::error::Server $SFTP_HOST non raggiungibile sulla porta $SFTP_PORT (controlla SFTP_HOST)"; exit 1; }
 
+      - name: Archivia il vecchio WordPress (solo la prima volta)
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+        run: |
+          SSH="ssh -p $SFTP_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes"
+          # Se nella root c'e' ancora WordPress viene spostato (non cancellato) fuori dal sito, con backup del database
+          $SSH "$SFTP_USER@$SFTP_HOST" bash -s -- "$REMOTE_PATH" < .github/scripts/archivia-wordpress.sh
+
       - name: Upload file
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
@@ -67,14 +78,17 @@ jobs:
           $SSH "$SFTP_USER@$SFTP_HOST" "mkdir -p '$REMOTE_PATH'" \
             || { echo "::error::Login SSH fallito: controlla SFTP_USER e che la chiave pubblica sia autorizzata su SiteGround"; exit 1; }
           # Nessun --delete: i file sul server non vengono mai cancellati automaticamente
-          rsync -rlvz --checksum -e "$SSH" site/ "$SFTP_USER@$SFTP_HOST:$REMOTE_PATH/"
+          rsync -rlvz --checksum -e "$SSH" "$SOURCE_DIR/" "$SFTP_USER@$SFTP_HOST:$REMOTE_PATH/"
 
       - name: Verifica online
         run: |
           sleep 5
-          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/hello.html")
-          echo "HTTP $code per $SITE_URL/hello.html"
-          [ "$code" = "200" ] || echo "::warning::La pagina risponde con HTTP $code (potrebbe essere cache o percorso diverso)"
+          for path in / /consulenza-seo-geo /insights/ /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path?verifica=$GITHUB_RUN_ID")
+            echo "HTTP $code per $SITE_URL$path"
+            # 202 = verifica anti-bot di SiteGround verso i server di GitHub: la pagina e' online
+            if [ "$code" = "200" ] || [ "$code" = "202" ]; then echo "OK $code"; else echo "::warning::$SITE_URL$path risponde con HTTP $code"; fi
+          done
 
       - name: Pulizia
         if: always()

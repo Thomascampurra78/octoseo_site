@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /contatti.php
+
+Sitemap: https://octoseo.it/sitemap.xml
