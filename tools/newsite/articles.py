@@ -1,238 +1,312 @@
-# Articoli della sezione Insights (testi riscritti, in HTML semplice).
-# Per aggiungere un articolo: copia un blocco, cambia slug/titolo/data/testo e rilancia build.py.
+# Articoli della sezione Insights (HTML semplice).
+# Per aggiungere un articolo: copia un blocco, cambia i campi e rilancia build.py.
+#
+# Campi:
+#   slug        indirizzo (insights/<slug>)
+#   title       H1 (sotto i 50 caratteri)
+#   dek         sottotitolo sotto l'H1
+#   seo_title   <title> (senza " | Octoseo", aggiunto in automatico)
+#   desc        meta description (~150 caratteri)
+#   date        data di pubblicazione (AAAA-MM-GG)
+#   category    etichetta mostrata sopra il titolo
+#   photo       foto in assets/img/ (nome senza estensione, esistono .webp e .jpg), w/h = dimensioni
+#   excerpt     testo breve per le card
+#   body        corpo dell'articolo: h2/h3, link interni con "../pagina.html"
+#   faq         lista di (domanda, risposta): diventa il box FAQ + dato strutturato FAQPage
+# Autore di tutti gli articoli: AUTHOR in build.py (Thomas Campurra).
 
 ARTICLES = [
 {
-"slug": "aggiornamento-algoritmo-core-google",
-"title": "Google aggiorna l'algoritmo core: come proteggere il tuo sito",
-"date": "2025-05-28",
-"img": "insight-core",
-"excerpt": "Gli aggiornamenti core cambiano il modo in cui Google valuta le pagine. Ecco cosa succede davvero e come rendere il sito più solido a ogni rilascio.",
+"slug": "sito-hotel-brand-reputation",
+"title": "Sito per hotel ben fatto: la forza del brand",
+"dek": "Non solo per la ricerca online, ma soprattutto per il brand: perché la reputazione della struttura, oggi anche agli occhi dell'intelligenza artificiale, parte dal sito ufficiale.",
+"seo_title": "Sito per hotel ben fatto: ricerca online e brand",
+"desc": "Un sito per hotel ben fatto non serve solo a farsi trovare: costruisce la brand reputation, anche per l'AI, e rafforza le ricerche sui servizi dell'hotel.",
+"date": "2026-12-17",
+"category": "Brand e reputazione",
+"photo": "hero-hotel-campanello", "w": 1920, "h": 1080,
+"photo_alt": "Campanello sul bancone della reception di un hotel",
+"excerpt": "Il sito ufficiale non è solo uno strumento per posizionarsi su Google: è la base della reputazione del brand, che oggi conta anche per le risposte dell'AI.",
 "body": """
-<p>Più volte l'anno Google rilascia un <strong>aggiornamento core</strong>: una revisione profonda dei sistemi che decidono quali pagine mostrare per prime. Non si tratta di penalizzazioni mirate, ma di una nuova taratura di ciò che Google considera "il risultato più utile". Per alcuni siti significa crescita, per altri un calo improvviso di traffico.</p>
-<h2>Cosa cambia con un core update</h2>
-<p>Un core update non colpisce un singolo errore tecnico. Rivaluta il sito nel suo insieme: qualità dei contenuti, coerenza con l'intento di ricerca, esperienza utente e affidabilità del brand. Se il traffico scende, di solito non c'è nulla di "rotto": semplicemente altri contenuti sono stati giudicati più utili dei tuoi.</p>
-<h2>Come capire se sei stato colpito</h2>
+<p>Quando si parla del sito di un hotel, la conversazione finisce quasi sempre sulle stesse domande: "Siamo primi su Google?", "Quante prenotazioni porta?". Sono domande giuste, ma guardano solo metà del quadro. Un <strong>sito per hotel ben fatto</strong> non è soltanto uno strumento per la ricerca online: è il punto da cui nasce, e su cui si regge, la reputazione del brand. E oggi la reputazione non la valutano più solo le persone, ma anche gli algoritmi e gli assistenti di intelligenza artificiale che consigliano dove dormire.</p>
+
+<h2>Brand reputation: perché conta anche per una struttura ricettiva</h2>
+<p>Per molto tempo si è pensato che il "brand" fosse una faccenda da grandi catene. In realtà anche un boutique hotel di venti camere, un resort familiare o un agriturismo hanno un brand: è l'insieme di ciò che gli ospiti si aspettano quando sentono il loro nome. La posizione, lo stile dell'accoglienza, la colazione, la vista dalla camera, il modo in cui lo staff risolve un problema.</p>
+<p>Questa percezione si forma ovunque: nelle recensioni, sui portali di prenotazione, sui social, negli articoli dei blog di viaggio, nel passaparola. Il rischio è che, senza un punto di riferimento ufficiale, siano gli altri a raccontare la tua struttura al posto tuo. Il sito ufficiale serve proprio a questo: essere la <strong>fonte autorevole</strong> che dice chi sei, cosa offri e per chi.</p>
+<h3>La reputazione vista dall'intelligenza artificiale</h3>
+<p>Sempre più viaggiatori chiedono a ChatGPT, Gemini, Perplexity o alle AI Overview di Google "un hotel tranquillo con spa sul lago" o "un resort per famiglie con piscina vicino al mare". Questi sistemi non mostrano dieci link: sintetizzano una risposta e citano pochi nomi. Per sceglierli si basano su ciò che il web dice di una struttura: contenuti del sito ufficiale, recensioni, menzioni su fonti terze, coerenza delle informazioni.</p>
+<p>Se il tuo brand è descritto in modo chiaro e coerente ovunque, l'AI ha elementi solidi per considerarti una risposta affidabile. Se invece le informazioni sono frammentate, contraddittorie o assenti dal sito, il modello tende a preferire chi è più facile da "capire". È il terreno della <a href="../consulenza-seo-geo.html">GEO, la Generative Engine Optimization</a>, che affianca la SEO tradizionale.</p>
+<p>Anche le recensioni giocano un ruolo decisivo. Non conta solo il voto medio, ma ciò che gli ospiti raccontano: "colazione eccellente", "staff gentilissimo", "a due passi dal centro". Queste frasi ricorrenti diventano, per l'AI, la descrizione sintetica della struttura. Rispondere con cura, valorizzare sul sito i punti di forza che emergono dalle recensioni e correggere ciò che non funziona significa lavorare direttamente sulla reputazione che gli algoritmi leggeranno.</p>
+
+<h2>Il brand rafforza la ricerca sulle caratteristiche dell'hotel</h2>
+<p>C'è un effetto meno evidente, ma molto concreto: un brand forte aiuta il sito anche nelle ricerche che non contengono il nome dell'hotel. Pensiamo a query come "hotel con parcheggio in centro a Verona", "hotel pet friendly Dolomiti" o "resort con spa in Toscana". Google e i motori AI ragionano per <strong>entità</strong> e associazioni: se il nome della tua struttura compare spesso, sul sito e fuori, insieme a certe caratteristiche, quel legame si consolida.</p>
+<p>In pratica, più il tuo brand viene associato in modo esplicito a "spa", "vista lago", "family", "centro storico" o "cicloturismo", più diventa naturale per gli algoritmi proporlo quando qualcuno cerca proprio quelle caratteristiche. Per questo il sito deve:</p>
 <ul>
-<li>Confronta in Search Console le due settimane prima e dopo la data del rilascio.</li>
-<li>Isola le pagine e le query che hanno perso più clic e posizioni.</li>
-<li>Osserva chi ti ha superato: che tipo di contenuto offre, con quale profondità e formato?</li>
+<li>dedicare pagine vere ai punti di forza (camere, servizi, esperienze, territorio), non semplici elenchi di icone;</li>
+<li>usare le stesse parole che usano gli ospiti quando cercano e quando scrivono recensioni;</li>
+<li>descrivere la struttura con <a href="dati-strutturati-json-ld.html">dati strutturati</a> che dichiarano tipologia, servizi, posizione e contatti;</li>
+<li>mantenere coerenti nome, indirizzo e telefono su sito, Google Business Profile e portali.</li>
 </ul>
-<h2>Le azioni che funzionano davvero</h2>
-<h3>1. Rivedi i contenuti con occhio critico</h3>
-<p>Chiediti se ogni pagina risponde in modo completo e originale alla domanda dell'utente. Accorpa articoli sovrapposti, aggiorna quelli datati, elimina le pagine sottili che non portano valore.</p>
-<h3>2. Rafforza i segnali di esperienza e autorevolezza</h3>
-<p>Autori riconoscibili, esempi concreti, dati proprietari, recensioni reali: sono tutti elementi che aiutano Google (e le persone) a fidarsi di te.</p>
-<h3>3. Cura l'esperienza sulla pagina</h3>
-<p>Velocità, pulizia grafica, assenza di pop-up invasivi e una struttura facile da leggere fanno parte della qualità percepita.</p>
-<blockquote>Non esiste una "correzione rapida" dopo un core update: esiste un sito che diventa, nel tempo, la risposta migliore.</blockquote>
-<h2>Quanto tempo serve per recuperare</h2>
-<p>I miglioramenti vengono spesso riconosciuti con l'aggiornamento successivo, quindi parliamo di mesi. Per questo conviene lavorare in modo continuativo, non solo quando il traffico cala.</p>
-"""},
-{
-"slug": "geo-generative-engine-optimization-guida",
-"title": "GEO: come apparire nelle risposte AI di Google, ChatGPT e Perplexity",
-"date": "2025-05-20",
-"img": "insight-geo",
-"excerpt": "La Generative Engine Optimization è la nuova frontiera della visibilità: farsi citare dagli assistenti AI quando i clienti cercano risposte.",
-"body": """
-<p>Sempre più persone non cercano più solo su Google: chiedono direttamente a <strong>ChatGPT, Gemini, Claude, Perplexity</strong> o leggono le AI Overview in cima ai risultati. Queste risposte sintetizzano informazioni da varie fonti e, spesso, citano solo pochi brand. Essere tra quelli è l'obiettivo della <strong>GEO</strong>, la Generative Engine Optimization.</p>
-<h2>SEO e GEO: differenze e punti in comune</h2>
-<p>La SEO lavora per posizionare una pagina in una lista di risultati. La GEO lavora perché il tuo brand e i tuoi contenuti vengano <em>scelti e citati</em> da un modello linguistico. Le basi sono comuni: contenuti chiari, autorevoli e tecnicamente accessibili. Cambia il modo in cui l'informazione viene "consumata".</p>
-<h2>Cosa guardano i motori generativi</h2>
-<ul>
-<li><strong>Chiarezza:</strong> risposte dirette, definizioni precise, dati verificabili.</li>
-<li><strong>Struttura:</strong> titoli descrittivi, elenchi, tabelle e FAQ facili da estrarre.</li>
-<li><strong>Autorevolezza:</strong> menzioni del brand su fonti terze affidabili, recensioni, citazioni.</li>
-<li><strong>Accessibilità tecnica:</strong> pagine leggibili dai crawler AI, senza contenuti nascosti dietro JavaScript pesante.</li>
-</ul>
-<h2>Da dove iniziare</h2>
-<h3>Mappa le domande dei tuoi clienti</h3>
-<p>Raccogli le domande reali che arrivano a commerciali e assistenza: sono esattamente quelle che le persone pongono agli assistenti AI.</p>
-<h3>Scrivi per essere citato</h3>
-<p>Apri ogni sezione con una risposta sintetica, poi approfondisci. Inserisci numeri, esempi e il nome del brand in modo naturale.</p>
-<h3>Lavora sulla reputazione fuori dal sito</h3>
-<p>I modelli imparano anche da ciò che il web dice di te. Articoli, interviste, directory di settore e recensioni costruiscono la tua presenza nelle risposte.</p>
-<blockquote>Nella ricerca generativa non vince chi ha più pagine, ma chi è la fonte più chiara e affidabile.</blockquote>
-<h2>Come misurare i risultati</h2>
-<p>Monitora periodicamente le risposte degli assistenti alle domande chiave del tuo settore, il traffico di referral da strumenti AI e le ricerche di brand. Sono indicatori ancora giovani, ma già molto utili per orientare la strategia.</p>
-"""},
-{
-"slug": "core-web-vitals-guida",
-"title": "Core Web Vitals: la guida pratica all'ottimizzazione",
-"date": "2025-05-12",
-"img": "insight-speed",
-"excerpt": "LCP, INP e CLS misurano velocità, reattività e stabilità di una pagina. Cosa significano e come migliorarli senza rifare il sito.",
-"body": """
-<p>I <strong>Core Web Vitals</strong> sono le metriche con cui Google misura l'esperienza reale degli utenti sulle tue pagine. Non sono l'unico fattore di posizionamento, ma a parità di contenuti fanno la differenza, e soprattutto incidono su conversioni e abbandoni.</p>
-<h2>Le tre metriche</h2>
-<ul>
-<li><strong>LCP (Largest Contentful Paint):</strong> quanto tempo serve a mostrare l'elemento principale della pagina. Obiettivo: sotto i 2,5 secondi.</li>
-<li><strong>INP (Interaction to Next Paint):</strong> quanto la pagina risponde rapidamente a clic e tocchi. Obiettivo: sotto i 200 millisecondi.</li>
-<li><strong>CLS (Cumulative Layout Shift):</strong> quanto gli elementi "saltano" durante il caricamento. Obiettivo: sotto 0,1.</li>
-</ul>
-<h2>Migliorare l'LCP</h2>
-<p>Comprimi e ridimensiona le immagini, usa formati moderni come WebP o AVIF, precarica l'immagine principale e riduci i tempi di risposta del server con cache e hosting adeguato.</p>
-<h2>Migliorare l'INP</h2>
-<p>Il nemico è il JavaScript in eccesso: plugin inutili, script di terze parti, librerie caricate su tutte le pagine. Rimuovi ciò che non serve e rimanda il caricamento di ciò che non è essenziale.</p>
-<h2>Migliorare il CLS</h2>
-<p>Indica sempre larghezza e altezza di immagini e video, riserva lo spazio per banner e pubblicità, carica i font in modo da evitare spostamenti del testo.</p>
-<blockquote>Un sito veloce non è un dettaglio tecnico: è il primo segnale di qualità che un utente percepisce.</blockquote>
-<h2>Dati di laboratorio e dati reali</h2>
-<p>Strumenti come PageSpeed Insights mostrano sia test simulati sia dati raccolti dagli utenti reali. Sono questi ultimi a contare per Google: per questo conviene monitorarli nel tempo in Search Console, nel report dedicato.</p>
-"""},
-{
-"slug": "eeat-autorevolezza-google",
-"title": "E-E-A-T: come costruire autorevolezza agli occhi di Google",
-"date": "2025-05-05",
-"img": "insight-trust",
-"excerpt": "Esperienza, competenza, autorevolezza e affidabilità: i quattro criteri di qualità di Google spiegati in modo pratico.",
-"body": """
-<p>E-E-A-T sta per <strong>Experience, Expertise, Authoritativeness, Trustworthiness</strong>: esperienza, competenza, autorevolezza e affidabilità. Non è un punteggio tecnico, ma il quadro con cui Google descrive i contenuti di qualità. Ed è particolarmente importante per i temi che incidono su salute, soldi e sicurezza delle persone.</p>
-<h2>I quattro pilastri</h2>
-<h3>Esperienza</h3>
-<p>Chi scrive ha provato davvero ciò di cui parla? Foto originali, casi reali e dettagli che solo chi ha esperienza diretta conosce fanno la differenza.</p>
-<h3>Competenza</h3>
-<p>Le informazioni sono corrette, aggiornate e approfondite? Indica chi è l'autore e quali sono le sue qualifiche.</p>
-<h3>Autorevolezza</h3>
-<p>Il sito e il brand sono riconosciuti come punto di riferimento? Menzioni, link da siti di settore e presenza in pubblicazioni contano.</p>
-<h3>Affidabilità</h3>
-<p>È il pilastro centrale: dati aziendali chiari, contatti visibili, policy trasparenti, sito sicuro e recensioni autentiche.</p>
-<h2>Azioni concrete per il tuo sito</h2>
-<ul>
-<li>Crea pagine autore con biografia e competenze.</li>
-<li>Completa la pagina "Chi siamo" con storia, persone e dati aziendali.</li>
-<li>Cita fonti e aggiorna regolarmente i contenuti, indicando la data.</li>
-<li>Raccogli e mostra recensioni verificabili.</li>
-<li>Usa i dati strutturati per Organizzazione, Autore e Articolo.</li>
-</ul>
-<blockquote>La fiducia non si dichiara: si dimostra, pagina dopo pagina.</blockquote>
-"""},
-{
-"slug": "seo-tecnica-errori-comuni",
-"title": "SEO tecnica: i 10 errori più comuni che frenano il posizionamento",
-"date": "2025-04-28",
-"img": "insight-tech",
-"excerpt": "Catene di redirect, contenuti duplicati, sitemap sbagliate: gli errori tecnici più frequenti e come correggerli.",
-"body": """
-<p>Puoi avere i contenuti migliori del tuo settore, ma se Google fatica a scansionarli e interpretarli, non arriveranno mai in prima pagina. Ecco gli errori tecnici che incontriamo più spesso nelle nostre analisi.</p>
+<p>Le ricerche di brand ("nome hotel + città") sono anche un segnale: indicano che le persone ti conoscono e ti cercano. Quando crescono, di solito crescono anche le prenotazioni dirette, perché chi cerca il tuo nome è già a metà strada dalla scelta.</p>
+
+<h2>Una strategia vincente parte dal sito ufficiale</h2>
+<p>Molti hotel investono budget importanti in campagne, OTA e social, ma lasciano il sito com'è: lento, poco curato, con testi generici uguali a quelli di mille altre strutture. È come arredare la hall con cura e lasciare la porta d'ingresso rotta. Tutto il traffico generato altrove, prima o poi, passa dal sito: l'ospite che ti ha visto su Instagram o su un portale va a controllare chi sei davvero.</p>
+<h3>Cosa significa "ben fatto"</h3>
+<p>Un sito per hotel ben fatto mette insieme quattro aspetti, che lavorano tutti a favore del brand:</p>
 <ol>
-<li><strong>Catene e loop di redirect:</strong> ogni passaggio in più spreca tempo di scansione e disperde valore. Punta sempre alla destinazione finale.</li>
-<li><strong>Contenuti duplicati:</strong> versioni con e senza www, parametri URL, pagine filtro. Usa redirect e tag canonical coerenti.</li>
-<li><strong>Pagine importanti bloccate:</strong> un robots.txt o un noindex dimenticato dopo un rilascio può far sparire intere sezioni.</li>
-<li><strong>Sitemap non aggiornata:</strong> deve contenere solo URL validi e indicizzabili.</li>
-<li><strong>Core Web Vitals scarsi:</strong> lentezza e instabilità peggiorano esperienza e visibilità.</li>
-<li><strong>Link interni deboli:</strong> pagine orfane o raggiungibili solo dopo molti clic vengono considerate poco importanti.</li>
-<li><strong>Errori 404 e soft 404:</strong> link rotti interni e pagine vuote che rispondono 200.</li>
-<li><strong>Title e meta description duplicati:</strong> ogni pagina deve avere un titolo unico e descrittivo.</li>
-<li><strong>Dati strutturati errati:</strong> markup incompleto o non coerente con il contenuto visibile.</li>
-<li><strong>Migrazioni senza piano:</strong> cambiare dominio o struttura senza una mappa di redirect è una delle cause più frequenti di crolli di traffico.</li>
+<li><strong>Identità chiara:</strong> testi originali che raccontano cosa rende unica la struttura, foto vere, un tono di voce riconoscibile.</li>
+<li><strong>Basi tecniche solide:</strong> title, canonical, sitemap, struttura dei titoli e indicizzazione corretta, le <a href="seo-basics-fondamenta.html">fondamenta della SEO</a> che permettono ai motori di leggere il sito senza ostacoli.</li>
+<li><strong>Velocità ed esperienza:</strong> pagine rapide e stabili anche da smartphone, misurate dai <a href="core-web-vitals-importanza.html">Core Web Vitals</a>. Un sito lento comunica trascuratezza, anche se la struttura è impeccabile.</li>
+<li><strong>Percorso verso la prenotazione:</strong> booking engine ben integrato, contatti visibili, informazioni pratiche facili da trovare.</li>
 </ol>
-<h2>Come scoprire se il tuo sito ha questi problemi</h2>
-<p>Un audit tecnico combina i dati di Search Console, una scansione completa del sito e l'analisi dei log del server. Il risultato è un elenco di interventi ordinati per impatto e difficoltà, così da partire da ciò che rende di più.</p>
-<blockquote>La SEO tecnica è il fondamento: invisibile quando funziona, devastante quando manca.</blockquote>
-"""},
+<p>Se la piattaforma attuale non permette di lavorare su questi punti, conviene valutare un <a href="../sviluppo-siti-web.html">nuovo sito sviluppato pensando a SEO e GEO</a> fin dall'inizio, invece di rincorrere i limiti di un tema preconfezionato.</p>
+<h3>Dal sito al resto del web</h3>
+<p>Una volta che il sito ufficiale è solido, diventa il riferimento per tutto il resto: le schede su Google, i profili sui portali, le collaborazioni con blog e testate locali, le risposte alle recensioni. Ogni menzione esterna coerente rafforza il brand, e ogni volta che qualcuno cerca il tuo nome trova una "casa" ufficiale all'altezza delle aspettative.</p>
+<blockquote>Il sito ufficiale è l'unico canale in cui il brand dell'hotel parla in prima persona: tutto il resto è un'eco.</blockquote>
+
+<h2>Da dove iniziare</h2>
+<p>Il primo passo è capire com'è percepita oggi la tua struttura, da Google e dall'AI. Un'<a href="../analisi-tecnica-seo-geo.html">analisi tecnica SEO/GEO</a> verifica se il sito è leggibile e indicizzato correttamente, quali caratteristiche vengono associate al brand e dove le informazioni sono incoerenti. Da lì si costruisce un piano: prima le basi, poi i contenuti sui punti di forza, infine la presenza del brand fuori dal sito.</p>
+<p>Ogni tipologia di struttura ha le sue priorità: un <a href="../per-hotel.html">hotel</a> in città punterà su posizione e servizi business, un <a href="../per-resort.html">resort</a> su esperienze e benessere, le altre <a href="../per-strutture-ricettive.html">strutture ricettive</a> su autenticità e territorio. In tutti i casi, però, il punto di partenza è lo stesso: un sito ufficiale che rappresenti il brand meglio di chiunque altro.</p>
+""",
+"faq": [
+    ("Perché il sito ufficiale è importante per la brand reputation di un hotel?",
+     "Perché è l'unica fonte che la struttura controlla direttamente. Google, gli assistenti AI e gli ospiti lo usano come riferimento per verificare chi sei, cosa offri e se le informazioni trovate altrove sono affidabili."),
+    ("Come influisce il brand sulle risposte di ChatGPT e delle AI Overview?",
+     "Gli assistenti AI citano le strutture che il web descrive in modo chiaro e coerente: contenuti del sito, recensioni e menzioni su fonti terze. Un brand riconoscibile e ben documentato ha più probabilità di essere consigliato."),
+    ("Il brand aiuta anche le ricerche senza il nome dell'hotel?",
+     "Sì. Quando il nome della struttura è associato con costanza a caratteristiche come spa, vista lago o pet friendly, Google e i motori AI tendono a proporla anche per ricerche generiche su quelle caratteristiche."),
+    ("Serve rifare il sito per lavorare sul brand?",
+     "Non sempre. Spesso si parte da un'analisi e da interventi su contenuti e aspetti tecnici. Un nuovo sito conviene quando la piattaforma attuale è lenta o non permette di curare testi, struttura e dati strutturati."),
+],
+},
 {
-"slug": "link-building-strategie",
-"title": "Link building: le strategie che funzionano ancora",
-"date": "2025-04-20",
-"img": "insight-links",
-"excerpt": "I link restano un segnale importante, ma il modo di ottenerli è cambiato. Digital PR, contenuti citabili e collaborazioni di qualità.",
+"slug": "core-web-vitals-importanza",
+"title": "Core Web Vitals e la loro importanza",
+"dek": "Una breve panoramica su LCP, INP e CLS, perché stanno diventando sempre più importanti e perché un audit tecnico specifico è il modo più rapido per risolvere le criticità.",
+"seo_title": "Core Web Vitals: cosa sono e perché contano",
+"desc": "Cosa sono i Core Web Vitals (LCP, INP, CLS), perché contano sempre di più per SEO e conversioni e come un audit tecnico aiuta a risolvere le criticità.",
+"date": "2026-12-03",
+"category": "Performance",
+"photo": "servizio-web-codice", "w": 1200, "h": 900,
+"photo_alt": "Schermo con codice di un sito web",
+"excerpt": "LCP, INP e CLS misurano l'esperienza reale degli utenti. Ecco perché pesano sempre di più e come un audit tecnico individua le cause dei problemi.",
 "body": """
-<p>I link da altri siti restano uno dei segnali con cui Google valuta l'autorevolezza di una pagina. Ma le tecniche di qualche anno fa (scambi, directory a pioggia, articoli comprati in blocco) oggi sono inutili o dannose. Cosa funziona davvero?</p>
-<h2>1. Digital PR</h2>
-<p>Notizie, dati e storie interessanti per giornalisti e blogger di settore. Una ricerca originale o un'indagine sul tuo mercato può generare decine di citazioni spontanee.</p>
-<h2>2. Contenuti che meritano un link</h2>
-<p>Guide definitive, strumenti gratuiti, calcolatori, infografiche e glossari: risorse che altri siti citano perché utili ai loro lettori.</p>
-<h2>3. Guest post selezionati</h2>
-<p>Pochi articoli su siti realmente seguiti dal tuo pubblico valgono più di cento pubblicazioni su blog sconosciuti. Conta la pertinenza, non il volume.</p>
-<h2>4. Piattaforme di richiesta esperti</h2>
-<p>Servizi che mettono in contatto giornalisti e professionisti: rispondere con contributi competenti porta menzioni su testate autorevoli.</p>
-<h2>5. Link dalle relazioni reali</h2>
-<p>Fornitori, partner, associazioni di categoria, eventi e sponsorizzazioni: spesso i link più facili da ottenere sono quelli che già ti spettano.</p>
-<blockquote>Un buon link è quello che porterebbe visite anche se Google non esistesse.</blockquote>
-<h2>Cosa evitare</h2>
+<p>Un sito può avere testi curati e foto splendide, ma se si carica lentamente, se i pulsanti rispondono in ritardo o se gli elementi "saltano" mentre lo si sfoglia, l'utente se ne accorge subito. E se ne accorge anche Google. I <strong>Core Web Vitals</strong> sono le metriche con cui Google misura proprio questo: la qualità dell'esperienza reale di chi visita le tue pagine.</p>
+
+<h2>Cosa sono i Core Web Vitals</h2>
+<p>Sono tre indicatori, scelti da Google per rappresentare tre aspetti dell'esperienza: caricamento, reattività e stabilità visiva. Ognuno ha una soglia di riferimento, valutata sul 75° percentile delle visite reali: significa che almeno tre visite su quattro devono rispettarla.</p>
+<h3>LCP: la velocità percepita</h3>
+<p>Il <strong>Largest Contentful Paint</strong> misura il tempo necessario per mostrare l'elemento più grande visibile all'apertura della pagina, spesso l'immagine principale o il titolo. È buono se resta sotto i <strong>2,5 secondi</strong>. Per un hotel, dove la prima schermata è quasi sempre una grande foto, è la metrica più critica.</p>
+<h3>INP: la reattività</h3>
+<p>L'<strong>Interaction to Next Paint</strong> ha sostituito nel 2024 il vecchio FID e misura quanto la pagina risponde rapidamente a clic, tocchi e digitazione durante tutta la visita. L'obiettivo è stare sotto i <strong>200 millisecondi</strong>. Calendari di prenotazione, slider e script di terze parti sono i sospettati più frequenti quando l'INP peggiora.</p>
+<h3>CLS: la stabilità visiva</h3>
+<p>Il <strong>Cumulative Layout Shift</strong> misura quanto gli elementi si spostano in modo inatteso durante il caricamento. Il valore deve restare sotto <strong>0,1</strong>. Chi ha provato a toccare "Prenota" e si è ritrovato su un altro link perché è comparso un banner sa bene di cosa parliamo.</p>
+
+<h2>Perché stanno diventando sempre più importanti</h2>
+<p>I Core Web Vitals fanno parte dei segnali di esperienza sulla pagina che Google considera nei suoi sistemi di posizionamento. Non sono il fattore più importante, la pertinenza dei contenuti resta centrale, ma a parità di qualità fanno la differenza. E i motivi per cui il loro peso cresce sono diversi.</p>
 <ul>
-<li>Pacchetti di link a basso costo.</li>
-<li>Reti di siti creati solo per vendere link.</li>
-<li>Anchor text sempre identici e ottimizzati.</li>
+<li><strong>Navigazione sempre più mobile:</strong> la maggior parte delle ricerche di viaggio avviene da smartphone, spesso con connessioni instabili. Un sito pesante su mobile perde visitatori prima ancora di mostrarsi.</li>
+<li><strong>Concorrenza sui contenuti:</strong> quando molti siti offrono informazioni simili, l'esperienza tecnica diventa un elemento distintivo.</li>
+<li><strong>Conversioni:</strong> ogni secondo in più di attesa aumenta gli abbandoni. Per una struttura ricettiva significa meno richieste e meno <a href="../consulenza-seo-geo.html">prenotazioni dirette</a>, a favore dei portali.</li>
+<li><strong>Crawler e motori AI:</strong> pagine leggere e ben costruite sono più facili da scansionare e interpretare, anche per i sistemi che generano risposte con l'intelligenza artificiale.</li>
 </ul>
-"""},
+<p>C'è poi un aspetto di percezione: un sito veloce trasmette cura e affidabilità. È un segnale che rafforza il <a href="sito-hotel-brand-reputation.html">brand della struttura</a>, prima ancora che l'ospite legga una riga.</p>
+<blockquote>Un sito veloce non è un dettaglio tecnico: è la prima impressione che l'ospite riceve dalla tua struttura.</blockquote>
+
+<h2>Dati di laboratorio e dati reali</h2>
+<p>Quando si analizzano i Core Web Vitals bisogna distinguere due tipi di dati. Gli strumenti come Lighthouse simulano il caricamento in condizioni controllate: sono utili per fare diagnosi, ma non rappresentano gli utenti veri. I <strong>dati sul campo</strong>, raccolti dal Chrome User Experience Report e mostrati in PageSpeed Insights e nel report dedicato di Google Search Console, misurano invece le visite reali degli ultimi 28 giorni. Sono questi a contare per Google.</p>
+<p>Capita spesso che un sito ottenga un punteggio alto in laboratorio e risulti comunque "da migliorare" sul campo, o il contrario. Per questo un numero preso da solo non basta: serve leggere i dati nel loro insieme.</p>
+
+<h2>L'importanza di un audit tecnico specifico</h2>
+<p>Il punteggio di PageSpeed dice <em>che</em> c'è un problema, ma raramente dice <em>perché</em> e soprattutto <em>da dove</em> partire. Le cause di un LCP lento o di un INP alto possono essere molte: hosting e tempi di risposta del server, immagini non ottimizzate, font caricati male, plugin superflui, script di chat, mappe e tracciamenti che si accumulano negli anni.</p>
+<p>Un <a href="../analisi-tecnica-seo-geo.html">audit tecnico specifico</a> serve a passare dal sintomo alla causa. In concreto:</p>
+<ol>
+<li>analizza i dati reali per tipologia di pagina (home, camere, offerte, blog) e per dispositivo;</li>
+<li>individua le risorse che bloccano il caricamento e gli script che rallentano le interazioni;</li>
+<li>verifica il server, la cache e la configurazione di immagini e font;</li>
+<li>ordina gli interventi per impatto e difficoltà, così da ottenere i miglioramenti più grandi con il minimo sforzo.</li>
+</ol>
+<h3>Un esempio tipico: la home di un hotel</h3>
+<p>Prendiamo una situazione che incontriamo spesso. La home si apre con uno slider di cinque foto ad alta risoluzione, ciascuna da diversi megabyte. Sopra compare il banner dei cookie, sotto il modulo di ricerca disponibilità del booking engine, in un angolo la chat. Ogni elemento, preso da solo, sembra innocuo. Insieme producono un LCP oltre i quattro secondi da smartphone, un CLS alto perché il modulo di prenotazione si carica in ritardo e spinge giù il contenuto, e un INP peggiorato dagli script della chat.</p>
+<p>L'audit permette di capire quanto pesa ciascun elemento e di intervenire con precisione: una sola foto principale ottimizzata e precaricata, spazio riservato per il modulo, chat caricata solo dopo la prima interazione. Spesso bastano pochi interventi ben scelti per portare le metriche in zona verde.</p>
+<p>Molti problemi si risolvono con interventi mirati: comprimere e ridimensionare le immagini, servirle in WebP o AVIF, riservare lo spazio per gli elementi dinamici, rimandare gli script non essenziali. Altre volte il limite è strutturale, per esempio un tema pesante o un page builder che genera codice in eccesso. In quel caso conviene valutare con lucidità se <a href="../risoluzione-problemi-visibilita.html">intervenire sul sito esistente</a> o <a href="../sviluppo-siti-web.html">svilupparne uno nuovo</a>, leggero e costruito per la velocità.</p>
+
+<h2>Misurare nel tempo</h2>
+<p>I Core Web Vitals non si sistemano una volta per tutte. Un nuovo plugin, una galleria fotografica, un widget di recensioni possono peggiorare le metriche senza che nessuno se ne accorga. Il consiglio è monitorare il report di Search Console con regolarità e ricontrollare dopo ogni modifica importante. Insieme alle <a href="seo-basics-fondamenta.html">basi della SEO on site</a>, la velocità è una delle fondamenta su cui costruire tutta la visibilità del sito.</p>
+""",
+"faq": [
+    ("Quali sono i valori ideali dei Core Web Vitals?",
+     "LCP sotto 2,5 secondi, INP sotto 200 millisecondi e CLS sotto 0,1, misurati sul 75° percentile delle visite reali, sia da mobile sia da desktop."),
+    ("I Core Web Vitals influenzano davvero il posizionamento su Google?",
+     "Sì, fanno parte dei segnali di esperienza sulla pagina usati da Google. Non sostituiscono la qualità dei contenuti, ma a parità di pertinenza possono fare la differenza, e incidono molto su abbandoni e conversioni."),
+    ("Dove posso controllare i Core Web Vitals del mio sito?",
+     "In Google Search Console, nel report Core Web Vitals, e in PageSpeed Insights, che mostra sia i dati reali degli utenti sia un test di laboratorio con i suggerimenti tecnici."),
+    ("Perché il punteggio di PageSpeed è alto ma Search Console segnala problemi?",
+     "Perché PageSpeed mostra anche un test simulato, mentre Search Console usa i dati delle visite reali degli ultimi 28 giorni. Dispositivi lenti, connessioni mobili e pagine diverse dalla home possono peggiorare i dati reali."),
+],
+},
 {
-"slug": "schema-markup-rich-snippet",
-"title": "Schema markup: come ottenere i rich snippet su Google",
-"date": "2025-04-12",
-"img": "insight-schema",
-"excerpt": "I dati strutturati aiutano Google a capire le tue pagine e possono arricchire i risultati con stelle, FAQ, prezzi e altro.",
+"slug": "seo-basics-fondamenta",
+"title": "SEO Basics: le fondamenta",
+"dek": "Title, canonical, robots.txt, sitemap e struttura dei titoli: gli aspetti di base della SEO on site sono le fondamenta su cui si costruisce tutta la visibilità.",
+"seo_title": "SEO Basics: le fondamenta della SEO on site",
+"desc": "Title, meta description, canonical, robots.txt, sitemap XML e titoli H1-H2: perché gli aspetti basic della SEO on site sono le fondamenta della visibilità.",
+"date": "2026-11-19",
+"category": "SEO on site",
+"photo": "servizio-seo-lente", "w": 1200, "h": 900,
+"photo_alt": "Lente d'ingrandimento appoggiata su un documento",
+"excerpt": "Title, canonical, robots.txt e sitemap: gli elementi di base della SEO on site sono le fondamenta senza cui nessuna strategia regge.",
 "body": """
-<p>I <strong>dati strutturati</strong> (schema markup) sono un vocabolario standard che descrive in modo esplicito cosa c'è in una pagina: un prodotto con il suo prezzo, un articolo con autore e data, un'attività con indirizzo e orari. Google li usa per capire meglio i contenuti e, quando lo ritiene utile, per mostrare <strong>rich snippet</strong> nei risultati.</p>
-<h2>Perché conviene usarli</h2>
+<p>Nella SEO si parla spesso di strategie avanzate, intelligenza artificiale, contenuti evoluti. Tutto giusto, ma c'è un dettaglio che viene dimenticato con sorprendente frequenza: senza <strong>basi on site</strong> solide, nessuna di queste strategie regge. Title, canonical, robots.txt e sitemap sono come le fondamenta di un edificio: non si vedono, ma decidono quanto in alto si può costruire.</p>
+<p>Nelle analisi che svolgiamo sui siti di hotel e strutture ricettive, una buona parte dei problemi di visibilità nasce proprio da qui: pagine escluse dall'indice per errore, title duplicati, versioni del sito in concorrenza tra loro. Vediamo gli elementi principali e perché contano.</p>
+
+<h2>Il title e la meta description</h2>
+<p>Il <strong>tag title</strong> è il titolo della pagina che compare nei risultati di ricerca ed è uno dei segnali più importanti per far capire a Google di cosa parla una pagina. Deve essere unico per ogni pagina, descrittivo e contenere le parole con cui le persone cercano, restando intorno ai 50-60 caratteri per non essere troncato.</p>
+<p>La <strong>meta description</strong> non influisce direttamente sul posizionamento, ma è il testo che convince a cliccare. Una descrizione chiara, che riassume il valore della pagina in circa 150 caratteri, migliora il tasso di clic. Se manca, Google la costruisce da solo prendendo frammenti dalla pagina, non sempre i migliori.</p>
+
+<h2>La struttura dei titoli: H1 e H2</h2>
+<p>Ogni pagina dovrebbe avere un solo <strong>H1</strong>, che dichiara l'argomento principale, e una serie di <strong>H2</strong> (ed eventualmente H3) che lo suddividono in sezioni logiche. Questa gerarchia aiuta i lettori a orientarsi e aiuta i motori di ricerca, e i sistemi di intelligenza artificiale, a estrarre le informazioni giuste. Un errore comune è usare i tag di titolo solo per ragioni grafiche, ritrovandosi con pagine senza H1 o con dieci H1 diversi.</p>
+<p>Pensiamo alla pagina delle camere di un hotel. Un H1 come "Camere e suite con vista lago" chiarisce subito l'argomento; gli H2 possono descrivere le singole tipologie, "Camera doppia superior", "Junior suite con terrazza", "Servizi inclusi". Chi legge trova subito ciò che cerca, e un motore di ricerca capisce che la pagina risponde a ricerche su camere, suite e vista lago. Lo stesso principio vale per la home, le offerte e le pagine dei servizi: un titolo principale chiaro, sezioni ordinate, nessun salto di livello senza motivo.</p>
+
+<h2>Il canonical: una sola versione per ogni contenuto</h2>
+<p>Lo stesso contenuto può essere raggiungibile da indirizzi diversi: con e senza "www", con e senza barra finale, con parametri di tracciamento o di prenotazione nell'URL. Per Google sono pagine distinte, che si fanno concorrenza tra loro e disperdono i segnali di qualità.</p>
+<p>Il tag <strong>canonical</strong> indica quale versione è quella ufficiale da indicizzare. Insieme a redirect 301 coerenti (per esempio da http a https e dalla versione con www a quella senza), garantisce che tutto il valore si concentri su un unico indirizzo. Per i siti di hotel con più lingue, il canonical va gestito insieme ai tag <strong>hreflang</strong>, che collegano tra loro le versioni tradotte della stessa pagina.</p>
+
+<h2>Robots.txt: le regole per i crawler</h2>
+<p>Il file <strong>robots.txt</strong>, nella radice del dominio, dice ai crawler quali aree del sito possono scansionare. È uno strumento potente e proprio per questo pericoloso: una sola riga sbagliata può bloccare l'intero sito. Succede più spesso di quanto si pensi, per esempio quando un sito in sviluppo va online con le regole di blocco ancora attive.</p>
+<p>Va ricordato anche che il robots.txt regola la scansione, non l'indicizzazione: per escludere una pagina dai risultati si usa il meta tag robots con "noindex". Oggi il file serve anche a gestire i crawler dei sistemi di intelligenza artificiale, decidendo in modo consapevole chi può leggere i contenuti del sito. Bloccarli senza saperlo significa rinunciare a comparire nelle risposte generate dall'AI, un tema centrale per la <a href="../consulenza-seo-geo.html">strategia SEO e GEO</a>.</p>
+
+<h2>La sitemap XML: la mappa per i motori</h2>
+<p>La <strong>sitemap XML</strong> è l'elenco delle pagine che vuoi far conoscere ai motori di ricerca. Non garantisce l'indicizzazione, ma aiuta Google a scoprire le pagine e a capire quali sono aggiornate. Deve contenere solo URL canonici, raggiungibili e indicizzabili: niente redirect, niente pagine in errore, niente pagine con "noindex". Va indicata nel robots.txt e inviata in Google Search Console, dove è possibile verificare quante pagine vengono effettivamente indicizzate.</p>
+<blockquote>Prima di chiedere a Google di posizionare un sito, bisogna assicurarsi che possa leggerlo senza ostacoli.</blockquote>
+
+<h2>Gli altri elementi di base</h2>
+<p>Oltre ai quattro pilastri, ci sono altri aspetti che fanno parte delle fondamenta:</p>
 <ul>
-<li>Risultati più visibili e informativi, che attirano più clic.</li>
-<li>Informazioni più chiare anche per i motori di ricerca basati su AI.</li>
-<li>Maggiore coerenza tra il sito e le schede di Google.</li>
+<li><strong>URL puliti e parlanti</strong>, brevi e descrittivi, senza codici incomprensibili;</li>
+<li><strong>HTTPS</strong> attivo su tutto il sito, senza contenuti misti;</li>
+<li><strong>testi alternativi (alt)</strong> per le immagini, utili per l'accessibilità e per la ricerca per immagini;</li>
+<li><strong>link interni</strong> che collegano le pagine tra loro e guidano utenti e crawler verso i contenuti importanti;</li>
+<li><strong>codici di stato corretti</strong>: pagine eliminate con un 404 o un 301 verso una pagina pertinente, mai lasciate a metà;</li>
+<li><strong><a href="dati-strutturati-json-ld.html">dati strutturati</a></strong> che descrivono in modo esplicito l'attività, la struttura e i contenuti.</li>
 </ul>
-<h2>I tipi più utili</h2>
-<h3>Organization e LocalBusiness</h3>
-<p>Nome, logo, contatti, indirizzo e profili social del brand.</p>
-<h3>Product e Offer</h3>
-<p>Prezzo, disponibilità e recensioni per gli e-commerce.</p>
-<h3>Article</h3>
-<p>Titolo, autore, data di pubblicazione e aggiornamento per blog e news.</p>
-<h3>FAQ e HowTo</h3>
-<p>Domande e risposte o procedure passo-passo, utili anche per la ricerca generativa.</p>
-<h2>Come implementarli</h2>
-<p>Il formato consigliato è <strong>JSON-LD</strong>, un blocco di codice inserito nella pagina che non modifica la grafica. Dopo l'implementazione verifica il markup con lo strumento di test dei risultati multimediali e controlla i report dedicati in Search Console.</p>
-<blockquote>Il markup deve sempre descrivere ciò che l'utente vede: niente dati inventati o nascosti.</blockquote>
-"""},
+<p>A questi si aggiunge la velocità: le <a href="core-web-vitals-importanza.html">metriche dei Core Web Vitals</a> completano il quadro delle basi tecniche.</p>
+
+<h2>Perché le basi vengono prima di tutto</h2>
+<p>Si potrebbe pensare che si tratti di dettagli, risolvibili in un pomeriggio. In parte è vero: molti interventi sono semplici. Il problema è accorgersene. Gli errori di base non danno segnali evidenti: il sito funziona, le pagine si vedono, ma la visibilità resta bassa senza un motivo apparente. Per questo il punto di partenza di ogni progetto è un'<a href="../analisi-tecnica-seo-geo.html">analisi tecnica completa</a>, che controlla questi elementi pagina per pagina.</p>
+<p>Quando le fondamenta sono a posto, ogni investimento successivo rende di più: i contenuti vengono indicizzati prima, le pagine si posizionano meglio, il <a href="sito-hotel-brand-reputation.html">brand della struttura</a> si rafforza. Se invece il sito ha problemi strutturali difficili da correggere, è il momento di considerare la <a href="../risoluzione-problemi-visibilita.html">risoluzione mirata dei problemi di visibilità</a> o un <a href="../sviluppo-siti-web.html">nuovo sito</a> costruito correttamente fin dall'inizio.</p>
+""",
+"faq": [
+    ("Quali sono gli elementi base della SEO on site?",
+     "Title e meta description, struttura dei titoli H1-H2, tag canonical, file robots.txt, sitemap XML, URL puliti, HTTPS, testi alternativi delle immagini, link interni e dati strutturati."),
+    ("Quanto deve essere lungo il title di una pagina?",
+     "Indicativamente tra 50 e 60 caratteri, in modo che non venga troncato nei risultati di ricerca. Deve essere unico per ogni pagina e descrivere chiaramente il contenuto."),
+    ("Il robots.txt serve a togliere una pagina da Google?",
+     "No. Il robots.txt regola la scansione, non l'indicizzazione. Per escludere una pagina dai risultati di ricerca si usa il meta tag robots con il valore noindex, lasciando la pagina scansionabile."),
+    ("Ogni quanto va aggiornata la sitemap XML?",
+     "Ogni volta che si aggiungono, eliminano o spostano pagine. La soluzione migliore è una sitemap generata in automatico, che contenga solo URL canonici e indicizzabili."),
+],
+},
 {
-"slug": "seo-locale-guida",
-"title": "SEO locale: come farsi trovare nelle ricerche vicino a te",
-"date": "2025-04-05",
-"img": "insight-local",
-"excerpt": "Gran parte delle ricerche ha un intento locale. Scheda Google, recensioni e pagine dedicate per conquistare la mappa.",
+"slug": "dati-strutturati-json-ld",
+"title": "Dati strutturati JSON-LD: perché contano",
+"dek": "I dati strutturati in formato JSON-LD descrivono il sito in un linguaggio che motori di ricerca, bot e intelligenza artificiale leggono senza ambiguità.",
+"seo_title": "Dati strutturati JSON-LD: perché sono importanti",
+"desc": "Cosa sono i dati strutturati in formato JSON-LD, perché bot e motori AI li leggono facilmente e come usarli per hotel e strutture ricettive.",
+"date": "2026-11-05",
+"category": "Dati strutturati",
+"photo": "servizio-geo-mano", "w": 1200, "h": 900,
+"photo_alt": "Mano che interagisce con uno schermo digitale",
+"excerpt": "Il JSON-LD descrive il sito in un linguaggio che Google, i bot e l'intelligenza artificiale leggono senza ambiguità. Ecco perché è importante e come usarlo.",
 "body": """
-<p>"Vicino a me", "aperto ora", il nome di una città: una parte enorme delle ricerche ha un <strong>intento locale</strong>. Per negozi, studi professionali, ristoranti e strutture ricettive, comparire nella mappa di Google e nei primi risultati della zona significa ricevere telefonate e visite.</p>
-<h2>I tre fattori principali</h2>
+<p>Quando una persona visita la pagina di un hotel, capisce in pochi secondi che si tratta di una struttura ricettiva, dove si trova, quante stelle ha e come contattarla. Per un software non è così scontato: deve dedurre tutte queste informazioni da testo, immagini e codice. I <strong>dati strutturati</strong> eliminano questa incertezza, perché descrivono il contenuto della pagina in un formato pensato apposta per le macchine.</p>
+
+<h2>Cosa sono i dati strutturati</h2>
+<p>I dati strutturati sono informazioni organizzate secondo un vocabolario condiviso, <strong>Schema.org</strong>, creato e sostenuto dai principali motori di ricerca. Il vocabolario definisce tipi di entità (organizzazione, hotel, articolo, evento, prodotto, domanda frequente) e le loro proprietà (nome, indirizzo, telefono, servizi, autore, data di pubblicazione).</p>
+<p>In questo modo, invece di sperare che un motore di ricerca capisca da solo che "Via Roma 12" è l'indirizzo della struttura, lo dichiari in modo esplicito: questo è un hotel, questo è il suo indirizzo, questi sono i suoi servizi.</p>
+
+<h2>Perché il formato JSON-LD</h2>
+<p>Esistono tre formati per inserire i dati strutturati: Microdata, RDFa e <strong>JSON-LD</strong>. I primi due "annotano" l'HTML della pagina, mescolando le informazioni per le macchine con il codice grafico. Il JSON-LD, invece, è un blocco separato, inserito in un tag <code>script</code>, che contiene tutte le informazioni in modo ordinato.</p>
+<p>È il formato consigliato da Google, e i vantaggi sono concreti:</p>
 <ul>
-<li><strong>Pertinenza:</strong> quanto la tua attività corrisponde a ciò che l'utente cerca.</li>
-<li><strong>Distanza:</strong> quanto sei vicino al luogo della ricerca.</li>
-<li><strong>Notorietà:</strong> quanto sei conosciuto, online e offline.</li>
+<li><strong>è indipendente dal design:</strong> si può cambiare la grafica del sito senza rompere i dati strutturati;</li>
+<li><strong>è facile da mantenere:</strong> tutte le informazioni stanno in un solo punto e si possono generare in automatico;</li>
+<li><strong>è leggibile senza ambiguità:</strong> chiavi e valori sono espliciti, senza bisogno di interpretare il layout;</li>
+<li><strong>collega le entità tra loro:</strong> con gli identificativi si può dire che un articolo è pubblicato da un'organizzazione, scritto da una persona e appartiene a un certo sito.</li>
 </ul>
-<h2>Il profilo dell'attività su Google</h2>
-<p>È il punto di partenza. Scegli la categoria principale corretta, completa orari, servizi, attributi e descrizione, carica foto reali e aggiornale spesso. Usa i post per comunicare novità e offerte.</p>
-<h2>Recensioni</h2>
-<p>Numero, qualità e frequenza delle recensioni incidono sia sul posizionamento sia sulla scelta del cliente. Chiedile con costanza e rispondi sempre, anche a quelle negative.</p>
-<h2>Il sito</h2>
-<p>Crea pagine dedicate per ogni sede o area servita, con contenuti specifici e non duplicati. Mantieni nome, indirizzo e telefono identici ovunque e aggiungi i dati strutturati LocalBusiness.</p>
-<h2>Citazioni locali</h2>
-<p>Directory di settore, portali cittadini, associazioni e giornali locali rafforzano la presenza nella zona.</p>
-<blockquote>Nella SEO locale vince chi è più completo, più coerente e più recensito.</blockquote>
-"""},
+
+<h2>Bot e intelligenza artificiale li leggono facilmente</h2>
+<p>Il web è letto ogni giorno da migliaia di bot: i crawler dei motori di ricerca, gli strumenti che generano anteprime per social e app di messaggistica, i sistemi che alimentano le risposte degli assistenti di intelligenza artificiale. Tutti devono estrarre informazioni affidabili da pagine costruite in modi molto diversi.</p>
+<p>Un blocco JSON-LD offre a questi sistemi una "scheda riassuntiva" già pronta: dati puliti, strutturati e coerenti con il contenuto visibile. Per i motori generativi, che sintetizzano risposte a partire da molte fonti, avere fatti chiari su chi sei, dove ti trovi e cosa offri riduce il rischio di errori e aumenta la probabilità di essere citati correttamente. È uno dei tasselli della <a href="../consulenza-seo-geo.html">GEO, l'ottimizzazione per i motori generativi</a>.</p>
+<blockquote>I dati strutturati non sostituiscono i contenuti: li rendono comprensibili alle macchine senza margine di interpretazione.</blockquote>
+
+<h2>Un esempio pratico</h2>
+<p>Ecco come potrebbe apparire, in forma semplificata, il blocco JSON-LD nella home di un hotel:</p>
+<pre class="code-sample"><code>&lt;script type="application/ld+json"&gt;
 {
-"slug": "scegliere-cms-seo",
-"title": "Come scegliere il CMS giusto per la SEO",
-"date": "2025-03-28",
-"img": "insight-cms",
-"excerpt": "WordPress, Shopify, Webflow o un sito statico? Pro e contro delle piattaforme più diffuse dal punto di vista della visibilità.",
-"body": """
-<p>La piattaforma su cui costruisci il sito influenza velocità, flessibilità e facilità di gestione della SEO. Non esiste il CMS perfetto in assoluto: esiste quello giusto per il tuo progetto, il tuo budget e il tuo team.</p>
-<h2>WordPress</h2>
-<p>Il più diffuso. Flessibile, ricco di plugin e con un ecosistema enorme. Il rovescio della medaglia: senza manutenzione tende ad appesantirsi e richiede attenzione a sicurezza e aggiornamenti.</p>
-<h2>Shopify</h2>
-<p>Ottimo per l'e-commerce, con hosting e sicurezza gestiti. Alcuni vincoli su struttura degli URL e personalizzazioni avanzate, ma per la maggior parte dei negozi è una scelta solida.</p>
-<h2>Webflow</h2>
-<p>Pensato per designer, produce codice pulito e siti veloci. Meno adatto a cataloghi molto grandi o logiche complesse.</p>
-<h2>Siti statici e framework moderni</h2>
-<p>HTML, CSS e JavaScript puri, oppure framework come Next.js: massima velocità, sicurezza e controllo totale sul codice. Richiedono competenze tecniche per le modifiche, ma garantiscono prestazioni difficili da ottenere altrimenti.</p>
-<h2>Cosa valutare prima di scegliere</h2>
-<ul>
-<li>Controllo su URL, title, meta tag, canonical e redirect.</li>
-<li>Prestazioni e Core Web Vitals di partenza.</li>
-<li>Gestione dei dati strutturati e delle sitemap.</li>
-<li>Facilità di aggiornamento dei contenuti per il tuo team.</li>
-<li>Costi di manutenzione nel tempo.</li>
-</ul>
-<blockquote>Il CMS migliore per la SEO è quello che ti permette di pubblicare contenuti eccellenti su un sito veloce, senza ostacoli.</blockquote>
-"""},
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  "name": "Hotel Belvedere",
+  "url": "https://www.hotelbelvedere.it/",
+  "telephone": "+39 0123 456789",
+  "starRating": { "@type": "Rating", "ratingValue": "4" },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Via Roma 12",
+    "addressLocality": "Riva del Garda",
+    "addressCountry": "IT"
+  },
+  "checkinTime": "14:00",
+  "checkoutTime": "11:00",
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Spa", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Parcheggio", "value": true }
+  ]
+}
+&lt;/script&gt;</code></pre>
+<p>Anche senza conoscere il codice, si legge con facilità: tipo di struttura, nome, contatti, stelle, indirizzo, orari e servizi. È esattamente questa chiarezza a renderlo prezioso. Un crawler non deve cercare l'indirizzo nel footer o indovinare se "spa" è un servizio o il nome di una sala: trova tutto dichiarato, con proprietà definite da un vocabolario standard. Su un sito reale il blocco si completa con coordinate geografiche, immagini, fascia di prezzo, lingue parlate e collegamenti ai profili ufficiali.</p>
+
+<h2>Rich results e comprensione delle entità</h2>
+<p>Su Google, i dati strutturati possono generare i <strong>risultati arricchiti</strong>: stelle delle recensioni, breadcrumb, informazioni sugli eventi, dettagli degli articoli. Sono risultati più visibili, che attirano più clic. Va detto con onestà che Google decide quando mostrarli e che negli ultimi anni ha ridotto alcune tipologie, per esempio le FAQ, ormai mostrate solo per pochi siti istituzionali.</p>
+<p>Ma i rich results sono solo la parte visibile. Il valore più grande è nella <strong>comprensione delle entità</strong>: i dati strutturati aiutano Google a collegare il sito al <a href="sito-hotel-brand-reputation.html">brand della struttura</a>, alla sua scheda Business, ai profili social e alle menzioni esterne. È così che si costruisce un'identità digitale solida, riconoscibile sia dai motori di ricerca sia dall'AI.</p>
+
+<h2>Quali dati strutturati servono a un hotel</h2>
+<p>Per una struttura ricettiva i tipi più utili sono:</p>
+<ol>
+<li><strong>Hotel o LodgingBusiness</strong> (o i tipi più specifici come Resort e BedAndBreakfast), con nome, indirizzo, coordinate, contatti, stelle, orari di check-in e check-out e servizi offerti;</li>
+<li><strong>Organization</strong> e <strong>WebSite</strong>, per dichiarare il brand, il logo e i profili ufficiali;</li>
+<li><strong>BreadcrumbList</strong>, per descrivere la struttura delle pagine;</li>
+<li><strong>Offer</strong> ed <strong>Event</strong> per offerte speciali ed eventi organizzati in struttura;</li>
+<li><strong>BlogPosting</strong> e <strong>FAQPage</strong> per articoli e domande frequenti, come in questa stessa pagina.</li>
+</ol>
+<p>Ogni tipologia, che si tratti di un <a href="../per-hotel.html">hotel</a>, di un <a href="../per-resort.html">resort</a> o di altre strutture ricettive, ha le sue proprietà specifiche, e conviene usare il tipo più preciso disponibile.</p>
+
+<h2>Gli errori da evitare</h2>
+<p>I dati strutturati devono rispecchiare ciò che l'utente vede nella pagina: dichiarare recensioni, prezzi o servizi che non compaiono nel contenuto è contrario alle linee guida di Google e può portare a un'azione manuale. Altri errori frequenti sono i dati duplicati generati da più plugin, le proprietà obbligatorie mancanti e le informazioni non aggiornate, come un numero di telefono cambiato.</p>
+<p>Per verificare il lavoro si usano il <strong>Test dei risultati avanzati</strong> di Google e lo <strong>Schema Markup Validator</strong>, oltre ai report di Search Console. I dati strutturati sono una delle <a href="seo-basics-fondamenta.html">fondamenta della SEO on site</a> e vengono controllati in ogni <a href="../analisi-tecnica-seo-geo.html">analisi tecnica SEO/GEO</a>: un intervento relativamente semplice, ma con un impatto duraturo sulla visibilità.</p>
+""",
+"faq": [
+    ("Cosa sono i dati strutturati JSON-LD?",
+     "Sono informazioni sulla pagina scritte secondo il vocabolario Schema.org e inserite in un blocco di codice JSON-LD. Descrivono in modo esplicito entità come hotel, organizzazioni, articoli e FAQ, così che motori di ricerca e AI le comprendano senza ambiguità."),
+    ("Perché Google consiglia il formato JSON-LD?",
+     "Perché è separato dall'HTML della pagina, è facile da implementare e mantenere e non si rompe quando cambia la grafica del sito. Inoltre permette di collegare tra loro le entità tramite identificativi."),
+    ("I dati strutturati migliorano il posizionamento?",
+     "Non sono un fattore di posizionamento diretto, ma aiutano Google e i motori AI a capire meglio i contenuti e possono generare risultati arricchiti, più visibili e cliccati."),
+    ("Come si verificano i dati strutturati di un sito?",
+     "Con il Test dei risultati avanzati di Google, lo Schema Markup Validator di Schema.org e i report sui miglioramenti in Google Search Console, che segnalano errori e avvisi."),
+],
+},
 ]
+
+# Vecchi articoli sostituiti il 20/12/2026: slug -> destinazione del redirect 301 (vedi .htaccess)
+OLD_SLUGS = {
+    "aggiornamento-algoritmo-core-google": "insights/",
+    "geo-generative-engine-optimization-guida": "insights/sito-hotel-brand-reputation",
+    "core-web-vitals-guida": "insights/core-web-vitals-importanza",
+    "eeat-autorevolezza-google": "insights/sito-hotel-brand-reputation",
+    "seo-tecnica-errori-comuni": "insights/seo-basics-fondamenta",
+    "link-building-strategie": "insights/",
+    "schema-markup-rich-snippet": "insights/dati-strutturati-json-ld",
+    "seo-locale-guida": "insights/",
+    "scegliere-cms-seo": "insights/",
+}

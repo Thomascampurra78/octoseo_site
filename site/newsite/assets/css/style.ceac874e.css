@@ -549,3 +549,61 @@ main>section,main>div>section{border-bottom:1px solid var(--line)}
 .sm-root{fill:var(--coral)}
 .sm-line{stroke:var(--coral)}
 .free{border-radius:var(--radius);background:var(--coral)}
+
+/* =====================================================================
+   INSIGHTS MAGAZINE 2026-12-20: testata a due colonne, indice laterale,
+   firma autore, FAQ in fondo all'articolo, correlati stile blog.
+   ===================================================================== */
+.mag-hero{padding:calc(var(--header-h) + 56px) 0 56px}
+.mag-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.mag-hero .kicker{margin-bottom:20px}
+.mag-hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);font-weight:400;line-height:1.08;margin-bottom:22px}
+.dek{font-size:1.18rem;line-height:1.6;color:var(--muted);max-width:60ch;margin:0 0 30px}
+.byline{display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid var(--line)}
+.byline>div{display:flex;flex-direction:column;gap:2px;font-size:.88rem;color:var(--muted)}
+.byline-name{font-weight:600;color:var(--ink);text-decoration:none;font-size:.98rem}
+.byline-name:hover{color:var(--coral)}
+.avatar{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--coral);font-family:var(--mono);font-weight:500;font-size:.85rem;letter-spacing:.04em}
+.mag-cover{margin:0;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius)}
+.mag-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mag-layout{display:grid;grid-template-columns:250px minmax(0,720px);gap:72px;justify-content:center;padding:64px 0 90px}
+.mag-aside{position:relative}
+.toc{position:sticky;top:calc(var(--header-h) + 28px)}
+.toc-title{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent;font-size:.9rem;line-height:1.4;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--coral);border-left-color:var(--coral)}
+.aside-cta{position:sticky;top:calc(var(--header-h) + 28px);margin-top:28px;padding:20px;background:var(--sand);border-radius:var(--radius);font-size:.92rem}
+.aside-cta p{margin:0 0 10px}
+.mag-body>p:first-child{font-size:1.2rem;line-height:1.7}
+.mag-body h2{scroll-margin-top:calc(var(--header-h) + 20px)}
+.mag-body a:not(.btn){color:var(--coral);text-decoration-thickness:1px;text-underline-offset:3px}
+.mag-body code{font-family:var(--mono);font-size:.88em;background:var(--sand);padding:1px 5px;border-radius:2px}
+.code-sample{margin:1.6em 0;padding:22px 24px;background:var(--ink);color:#d6e2ff;border-radius:var(--radius);overflow-x:auto;font-size:.82rem;line-height:1.65}
+.code-sample code{background:none;padding:0;color:inherit;font-size:1em}
+.article-faq{margin-top:64px;padding:44px 0 0;border-top:1px solid var(--line);border-bottom:0!important}
+.article-faq h2{margin-top:0}
+.article-faq .faq-item summary{font-size:1.08rem}
+.article-faq .faq-a{font-size:1rem;line-height:1.7}
+.author-box{display:flex;gap:18px;align-items:flex-start;margin-top:48px;padding:26px;border:1px solid var(--line);border-radius:var(--radius)}
+.author-box .avatar{width:58px;height:58px;font-size:1rem}
+.author-box p{margin:0;font-size:.98rem;line-height:1.6;color:var(--muted)}
+.author-label{font-family:var(--mono);font-size:.7rem!important;letter-spacing:.12em;text-transform:uppercase}
+.author-name{font-family:var(--serif);font-size:1.35rem!important;color:var(--ink)!important;margin:2px 0 6px!important}
+.article-cta{margin-top:40px}
+.related{background:var(--sand)}
+.related .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.post-by{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+.post-card .card-img img{width:100%;height:100%;object-fit:cover}
+.featured .card-img picture,.post-card .card-img picture{display:block;height:100%}
+.featured .card-img img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1020px){
+  .mag-layout{grid-template-columns:1fr;gap:0;padding-top:40px}
+  .mag-aside{display:none}
+}
+@media (max-width:860px){
+  .mag-hero{padding-top:calc(var(--header-h) + 36px)}
+  .mag-hero-grid{grid-template-columns:1fr;gap:32px}
+  .mag-cover{order:-1;aspect-ratio:16/10}
+}

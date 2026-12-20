@@ -27,6 +27,9 @@ INDEXABLE = os.environ.get("OCTOSEO_INDEXABLE", "1") == "1"
 EMAIL = "info@octoseo.it"
 SITEMAP = []  # pagine scritte da includere nella sitemap
 WHATSAPP = "+39 366 3216046"
+# Autore degli articoli Insights
+AUTHOR = {"name": "Thomas Campurra", "initials": "TC",
+          "bio": "Responsabile di Octoseo. Si occupa di SEO, GEO e siti web per hotel, resort e strutture ricettive."}
 ASSET = {}  # nome sorgente -> nome con hash (evita la cache di SiteGround)
 
 
@@ -72,15 +75,6 @@ def logo(root):
 PLACEHOLDERS = {
     # nome: (colore1, colore2, etichetta)
     "chi-siamo": ("#2b4a55", "#e7c9a8", "Chi siamo"),
-    "insight-core": ("#1e3442", "#7fb2c4", "Insight"),
-    "insight-geo": ("#352a49", "#e48a6c", "Insight"),
-    "insight-speed": ("#17323a", "#e2603f", "Insight"),
-    "insight-trust": ("#2c3d2f", "#c7b27e", "Insight"),
-    "insight-tech": ("#22313d", "#8aa9c0", "Insight"),
-    "insight-links": ("#3a2a26", "#d9926f", "Insight"),
-    "insight-schema": ("#203a3a", "#9cc9b8", "Insight"),
-    "insight-local": ("#2f4a3a", "#e0b878", "Insight"),
-    "insight-cms": ("#2a2f45", "#a7b6e0", "Insight"),
 }
 
 
@@ -157,7 +151,8 @@ def service_node(name, desc, audience="Hotel, resort e strutture ricettive"):
             "audience": {"@type": "BusinessAudience", "audienceType": audience}}
 
 
-def page(*, title, desc, body, root="", current="", light=True, jsonld=None, crumbs=None, page_type="WebPage"):
+def page(*, title, desc, body, root="", current="", light=True, jsonld=None, crumbs=None, page_type="WebPage",
+         og_type="website", extra_head=""):
     """crumbs: lista di (nome, percorso relativo alla root del sito) dopo la Home; l'ultimo è la pagina stessa."""
     header_cls = "site-header light" if light else "site-header"
     graph = [ORG, WEBSITE, {"@type": page_type, "@id": "{{URL}}#webpage", "url": "{{URL}}", "name": title,
@@ -185,13 +180,13 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None, cru
 {ROBOTS_META}
 <link rel="canonical" href="{{{{URL}}}}">
 <meta name="theme-color" content="#0f1d27">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{{{{URL}}}}">
 <meta property="og:site_name" content="Octoseo">
-<link rel="icon" href="{root}assets/img/favicon-octoseo-blu.svg" type="image/svg+xml">
+{extra_head}<link rel="icon" href="{root}assets/img/favicon-octoseo-blu.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-blu.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon-blu.png">
 <link rel="preload" href="{root}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -262,12 +257,12 @@ def photo(root, name, alt, pos="50% 50%", w=900, h=1350):
 def post_card(a, root):
     href = f"{root}insights/{a['slug']}.html"
     return f'''<article class="card post-card reveal">
-<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{img(root, a["img"], a["title"])}</a>
+<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{photo(root, a["photo"], a["photo_alt"], w=a["w"], h=a["h"])}</a>
 <div class="card-body">
-<div class="meta">{it_date(a["date"])} · {read_time(a["body"])} min</div>
+<div class="meta">{escape(a["category"])} · {read_time(a["body"])} min</div>
 <h3><a href="{href}">{escape(a["title"])}</a></h3>
 <p>{escape(a["excerpt"])}</p>
-<a class="link-arrow" href="{href}">Leggi l'articolo <span>→</span></a>
+<p class="post-by">{AUTHOR["name"]} · <time datetime="{a["date"]}">{it_date(a["date"])}</time></p>
 </div>
 </article>'''
 
@@ -513,9 +508,10 @@ def insights_index():
     f = arts[0]
     href = f"{f['slug']}.html"
     featured = f'''<article class="featured reveal">
-<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{img(r, f["img"], f["title"], eager=True)}</a>
-<div class="card-body post-card"><div class="meta">In evidenza · {it_date(f["date"])}</div>
+<a class="card-img" href="{href}" tabindex="-1" aria-hidden="true">{photo(r, f["photo"], f["photo_alt"], w=f["w"], h=f["h"]).replace('loading="lazy" decoding="async"', 'fetchpriority="high"')}</a>
+<div class="card-body post-card"><div class="meta">In evidenza · {escape(f["category"])}</div>
 <h3><a href="{href}">{escape(f["title"])}</a></h3><p>{escape(f["excerpt"])}</p>
+<p class="post-by">{AUTHOR["name"]} · <time datetime="{f["date"]}">{it_date(f["date"])}</time> · {read_time(f["body"])} min di lettura</p>
 <a class="link-arrow" href="{href}">Leggi l'articolo <span>→</span></a></div>
 </article>'''
     cards = "".join(post_card(a, r).replace(f'href="{r}insights/', 'href="') for a in arts[1:])
@@ -540,50 +536,90 @@ def insights_index():
                 jsonld={"@type": "ItemList", "itemListElement": items})
 
 
-# Title più corti (max ~60 caratteri) per gli articoli con titolo lungo
-SEO_TITLES = {
-    "aggiornamento-algoritmo-core-google": "Core update di Google: come proteggere il sito",
-    "core-web-vitals-guida": "Core Web Vitals: guida pratica",
-    "eeat-autorevolezza-google": "E-E-A-T: costruire autorevolezza per Google",
-    "geo-generative-engine-optimization-guida": "GEO: apparire nelle risposte di ChatGPT e Google",
-    "link-building-strategie": "Link building: le strategie che funzionano",
-    "schema-markup-rich-snippet": "Schema markup: come ottenere i rich snippet",
-    "seo-locale-guida": "SEO locale: farsi trovare nelle ricerche vicine",
-    "seo-tecnica-errori-comuni": "SEO tecnica: 10 errori che frenano il sito",
-}
+def slugify(text):
+    t = re.sub(r"<[^>]+>", "", text).lower()
+    for a, b in (("à", "a"), ("è", "e"), ("é", "e"), ("ì", "i"), ("ò", "o"), ("ù", "u"), ("'", "-"), ("’", "-")):
+        t = t.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
 def article(a):
+    """Articolo in stile magazine: testata a due colonne (testo + foto), corpo con indice laterale, FAQ, correlati."""
     r = "../"
+    toc = []
+
+    def add_id(m):
+        sid = slugify(m.group(1))
+        toc.append((sid, re.sub(r"<[^>]+>", "", m.group(1))))
+        return f'<h2 id="{sid}">{m.group(1)}</h2>'
+    body_html = re.sub(r"<h2>(.*?)</h2>", add_id, a["body"].strip())
+    toc.append(("faq", "Domande frequenti"))
+    toc_html = "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in toc)
+    faq_html = "".join(f'<details class="faq-item"><summary><span>{escape(q)}</span><i aria-hidden="true"></i></summary>'
+                       f'<div class="faq-a"><p>{escape(ans)}</p></div></details>' for q, ans in a["faq"])
     others = [o for o in sorted(ARTICLES, key=lambda x: x["date"], reverse=True) if o["slug"] != a["slug"]][:3]
     rel = "".join(post_card(o, r).replace(f'href="{r}insights/', 'href="') for o in others)
-    body = f'''<section class="article-hero">
-<div class="narrow">
-<nav class="breadcrumb" aria-label="Percorso"><a href="../index.html">Home</a> / <a href="index.html">Insights</a></nav>
+    mins = read_time(a["body"])
+    cover = photo(r, a["photo"], a["photo_alt"], w=a["w"], h=a["h"]).replace('loading="lazy" decoding="async"', 'fetchpriority="high"')
+    byline = f'''<div class="byline"><span class="avatar" aria-hidden="true">{AUTHOR["initials"]}</span>
+<div><a class="byline-name" href="../chi-siamo.html" rel="author">{AUTHOR["name"]}</a>
+<span><time datetime="{a["date"]}">{it_date(a["date"])}</time> · {mins} min di lettura</span></div></div>'''
+    body = f'''<section class="mag-hero">
+<div class="wrap mag-hero-grid">
+<div class="mag-hero-text">
+<nav class="breadcrumb" aria-label="Percorso"><a href="../index.html">Home</a> / <a href="index.html">Insights</a> / <span>{escape(a["category"])}</span></nav>
+<span class="kicker">{escape(a["category"])}</span>
 <h1>{escape(a["title"])}</h1>
-<p class="meta">{it_date(a["date"])} · {read_time(a["body"])} min di lettura · Octoseo</p>
+<p class="dek">{escape(a["dek"])}</p>
+{byline}
+</div>
+<figure class="mag-cover">{cover}</figure>
 </div>
 </section>
-<div class="wrap"><div class="article-cover">{img(r, a["img"], a["title"], eager=True)}</div></div>
-<article class="narrow prose">
-{a["body"].strip()}
+<div class="wrap mag-layout">
+<aside class="mag-aside">
+<nav class="toc" aria-label="Indice dell'articolo"><p class="toc-title">In questo articolo</p><ol>{toc_html}</ol></nav>
+<div class="aside-cta"><p>Vuoi sapere come sta andando il sito della tua struttura?</p><a class="link-arrow" href="../contatti.html">Analisi gratuita <span>→</span></a></div>
+</aside>
+<article class="prose mag-body">
+{body_html}
+<section class="article-faq" id="faq" aria-labelledby="faq-title">
+<h2 id="faq-title">Domande frequenti</h2>
+<div class="faq-list">{faq_html}</div>
+</section>
+<div class="author-box"><span class="avatar" aria-hidden="true">{AUTHOR["initials"]}</span>
+<div><p class="author-label">Scritto da</p><p class="author-name">{AUTHOR["name"]}</p><p>{AUTHOR["bio"]}</p></div></div>
 <div class="article-cta">
 <h3>Vuoi capire come sta andando il tuo sito?</h3>
 <p>Richiedi un'analisi preliminare gratuita: ti diciamo da dove partire.</p>
 <a class="btn" href="../contatti.html">Richiedi l'analisi <span class="arr">→</span></a>
 </div>
 </article>
-<section>
+</div>
+<section class="related">
 <div class="wrap">
-<div class="section-head"><div><span class="kicker">Continua a leggere</span><h2>Altri <em>insights</em></h2></div></div>
+<div class="section-head"><div><span class="kicker">Continua a leggere</span><h2>Altri articoli dal <em>blog</em></h2></div>
+<a class="link-arrow" href="index.html">Tutti gli insights <span>→</span></a></div>
 <div class="cards insights-grid">{rel}</div>
 </div>
 </section>'''
-    ld = {"@type": "BlogPosting", "@id": "{{URL}}#article", "headline": a["title"], "description": a["excerpt"],
-          "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "it-IT",
-          "mainEntityOfPage": {"@id": "{{URL}}#webpage"}, "author": {"@id": "{{BASE}}#org"}, "publisher": {"@id": "{{BASE}}#org"}}
-    return page(title=f"{SEO_TITLES.get(a['slug'], a['title'])} | Octoseo", desc=a["excerpt"], body=body, root=r, current="insights",
-                crumbs=[("Insights", "insights/"), (a["title"], f"insights/{a['slug']}.html")], jsonld=ld)
+    image_url = f"{{{{BASE}}}}assets/img/{a['photo']}.jpg"
+    author = {"@type": "Person", "@id": "{{BASE}}#thomas-campurra", "name": AUTHOR["name"], "url": "{{BASE}}chi-siamo",
+              "jobTitle": "Responsabile Octoseo", "worksFor": {"@id": "{{BASE}}#org"}}
+    ld = [{"@type": "BlogPosting", "@id": "{{URL}}#article", "headline": a["title"], "alternativeHeadline": a["seo_title"],
+           "description": a["desc"], "image": {"@type": "ImageObject", "url": image_url, "width": a["w"], "height": a["h"]},
+           "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "it-IT", "articleSection": a["category"],
+           "wordCount": len(re.sub(r"<[^>]+>", " ", a["body"]).split()),
+           "mainEntityOfPage": {"@id": "{{URL}}#webpage"}, "isPartOf": {"@id": "{{BASE}}#website"},
+           "author": {"@id": "{{BASE}}#thomas-campurra"}, "publisher": {"@id": "{{BASE}}#org"}},
+          author, faq_ld(a["faq"])]
+    extra = (f'<meta property="og:image" content="{image_url}">\n'
+             f'<meta property="article:published_time" content="{a["date"]}">\n'
+             f'<meta property="article:author" content="{AUTHOR["name"]}">\n'
+             f'<meta name="author" content="{AUTHOR["name"]}">\n')
+    return page(title=f"{a['seo_title']} | Octoseo", desc=a["desc"], body=body, root=r, current="insights",
+                crumbs=[("Insights", "insights/"), (a["title"], f"insights/{a['slug']}.html")], jsonld=ld,
+                og_type="article", extra_head=extra)
 
 
 # ---------------------------------------------------------------- FAQ
