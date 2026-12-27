@@ -58,17 +58,19 @@ def read_time(html):
 
 
 # ---------------------------------------------------------------- logo
-LOGO_MARK = (
-    '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
-    '<circle cx="19.5" cy="19.5" r="13" fill="none" stroke="#2557e8" stroke-width="5"/>'
-    '<path d="M29.5 29.5 42 42" stroke="#2557e8" stroke-width="5.5" stroke-linecap="round"/>'
-    '</svg>'
-)
+# Logo vettoriale con lente arancione: versione scura per sfondi chiari, "-chiaro" per sfondi scuri.
+# Per cambiarlo usare nomi file nuovi (cache SiteGround).
+LOGO = "assets/img/logo-octoseo-arancio.svg"
+LOGO_CHIARO = "assets/img/logo-octoseo-arancio-chiaro.svg"
 
 
-def logo(root):
-    return (f'<a class="logo" href="{root}index.html" aria-label="Octoseo, torna alla home">{LOGO_MARK}'
-            '<span class="logo-text">octoseo<small>Visibilità per l’ospitalità</small></span></a>')
+def logo(root, footer=False):
+    def im(src, cls, extra=""):
+        return f'<img class="{cls}" src="{root}{src}" alt="" width="1332" height="234"{extra}>'
+    # Nell'header la versione chiara serve solo a menu mobile aperto (sfondo scuro)
+    imgs = (im(LOGO_CHIARO, "logo-img", ' loading="lazy"') if footer
+            else im(LOGO, "logo-img logo-scuro") + im(LOGO_CHIARO, "logo-img logo-chiaro", ' loading="lazy"'))
+    return f'<a class="logo" href="{root}index.html" aria-label="Octoseo, torna alla home">{imgs}</a>'
 
 
 # ---------------------------------------------------------------- immagini provvisorie
@@ -136,7 +138,7 @@ def nav(root, current):
 
 
 ORG = {"@type": ["Organization", "ProfessionalService"], "@id": "{{BASE}}#org", "name": "Octoseo",
-       "url": "{{BASE}}", "logo": "{{BASE}}assets/img/logo.svg", "email": EMAIL, "telephone": "+39 366 3216046",
+       "url": "{{BASE}}", "logo": "{{BASE}}" + LOGO, "email": EMAIL, "telephone": "+39 366 3216046",
        "founder": {"@type": "Person", "name": "Thomas Campurra"},
        "description": "Consulenza SEO e GEO e siti web per hotel, resort e strutture ricettive.",
        "areaServed": {"@type": "Country", "name": "Italia"},
@@ -186,9 +188,9 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None, cru
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{{{{URL}}}}">
 <meta property="og:site_name" content="Octoseo">
-{extra_head}<link rel="icon" href="{root}assets/img/favicon-octoseo-blu.svg" type="image/svg+xml">
-<link rel="icon" href="{root}favicon-blu.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon-blu.png">
+{extra_head}<link rel="icon" href="{root}assets/img/favicon-octoseo-lente.svg" type="image/svg+xml">
+<link rel="icon" href="{root}favicon-lente.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon-lente.png">
 <link rel="preload" href="{root}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/{ASSET['css']}">
@@ -209,7 +211,7 @@ def page(*, title, desc, body, root="", current="", light=True, jsonld=None, cru
 <div class="wrap">
 <div class="footer-grid">
 <div>
-{logo(root)}
+{logo(root, footer=True)}
 <p>SEO, GEO e siti web veloci per hotel e strutture ricettive: portiamo la tua struttura dove gli ospiti la cercano, su Google e nelle risposte dell'intelligenza artificiale.</p>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p><a href="https://wa.me/{WHATSAPP.replace("+", "").replace(" ", "")}" target="_blank" rel="noopener">WhatsApp {WHATSAPP}</a></p>
@@ -1177,8 +1179,6 @@ def main():
     ASSET["js"] = fingerprint("js/main.js")
     for name, (c1, c2, label) in PLACEHOLDERS.items():
         write(f"assets/img/{name}.svg", placeholder_svg(name, c1, c2, label))
-    write("assets/img/favicon-octoseo-blu.svg",
-          LOGO_MARK.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'))
     write("index.html", home(), sitemap=1.0)
     write("consulenza-seo-geo.html", consulenza(), sitemap=0.9)
     write("analisi-tecnica-seo-geo.html", analisi_tecnica(), sitemap=0.9)
