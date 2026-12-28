@@ -60,10 +60,10 @@ RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
 
-# Le pagine HTML vanno sempre riverificate (le modifiche si vedono subito);
+# Le pagine HTML e la sitemap vanno sempre riverificate (le modifiche si vedono subito);
 # CSS e JS hanno l'hash nel nome e possono restare in cache a lungo.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|php)$">
+  <FilesMatch "\.(html|php|xml)$">
     Header set Cache-Control "no-cache, must-revalidate, max-age=0"
   </FilesMatch>
   <FilesMatch "\.[0-9a-f]{8}\.(css|js)$">
