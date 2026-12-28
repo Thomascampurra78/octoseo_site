@@ -17,6 +17,99 @@
 
 ARTICLES = [
 {
+"slug": "hotel-web-marketing",
+"title": "Hotel web marketing: cos'è e perché conta",
+"dek": "Cosa significa, perché incide sui margini della struttura e come SEO, GEO e un sito ben sviluppato lavorano insieme per portare più prenotazioni dirette.",
+"seo_title": "Hotel web marketing: cos'è e perché conta",
+"desc": "Hotel web marketing: cosa significa, quanto incide sui guadagni, il legame con SEO, GEO e sito ufficiale e perché affidarsi a un consulente specializzato.",
+"date": "2026-12-28",
+"category": "Web marketing",
+"photo": "insight-hotel-web-marketing", "w": 1600, "h": 1200,
+"photo_alt": "Portatile con una dashboard di grafici su vendite e ricavi online",
+"excerpt": "Cosa significa fare web marketing per un hotel, quanto può incidere sui guadagni e perché SEO, GEO e sito ufficiale vanno pensati insieme.",
+"body": """
+<p>Un ospite che prenota una camera ha quasi sempre alle spalle ore di ricerche: ha guardato le mappe, letto recensioni, confrontato prezzi, magari chiesto un consiglio a ChatGPT. L'<strong>hotel web marketing</strong> è il lavoro che permette alla tua struttura di essere presente in quei momenti, con le informazioni giuste, e di portare la prenotazione sul sito ufficiale invece che su un portale.</p>
+<p>In questa guida vediamo che cosa significa in concreto, come si collega a SEO, GEO e sito web, quanto può incidere sui guadagni e quale ruolo ha un consulente.</p>
+
+<h2>Che cosa significa hotel web marketing</h2>
+<p>Con hotel web marketing si intende l'insieme delle attività online che servono a far conoscere una struttura ricettiva, a farla scegliere e a farla prenotare. Non coincide con la pubblicità su Google, né con i post su Instagram: questi sono strumenti. Il web marketing è la strategia che decide quali usare, in che ordine e con quale obiettivo.</p>
+<p>Gli strumenti principali sono:</p>
+<ul>
+<li><strong>il sito ufficiale</strong>, con il booking engine, dove si conclude la prenotazione diretta;</li>
+<li><strong>la SEO</strong>, per comparire su Google quando qualcuno cerca un hotel nella tua destinazione;</li>
+<li><strong>la GEO</strong>, per essere citati nelle risposte degli assistenti di intelligenza artificiale;</li>
+<li><strong>la scheda Google Business e le recensioni</strong>, che pesano molto nella scelta finale;</li>
+<li><strong>le campagne a pagamento</strong>, utili per periodi, mercati o offerte specifiche;</li>
+<li><strong>email e social</strong>, per restare in contatto con chi ha già soggiornato e farlo tornare.</li>
+</ul>
+<p>Anche le OTA, come Booking.com o Expedia, fanno parte del quadro. Portano visibilità e riempiono camere che altrimenti resterebbero vuote. Il problema nasce quando diventano l'unico canale: in quel caso è il portale a decidere quanto sei visibile e quanto ti costa ogni ospite.</p>
+
+<h2>Perché il web marketing è importante per un hotel</h2>
+<p>Una camera non venduta stasera non si può vendere domani. È la differenza principale tra un hotel e un negozio, e rende la visibilità continua molto più preziosa della visibilità occasionale. Un buon lavoro di marketing online aiuta su tre fronti.</p>
+<h3>Intercetta l'ospite mentre sta scegliendo</h3>
+<p>Chi cerca "hotel con parcheggio vicino alla stazione di Bologna" ha un bisogno preciso e spesso una data in mente. Comparire in quel momento vale più di mille impressioni mostrate a chi non ha in programma alcun viaggio.</p>
+<h3>Distribuisce la domanda durante l'anno</h3>
+<p>Contenuti e offerte su eventi, fiere, ponti e bassa stagione portano richieste nei periodi in cui il telefono suona meno. Serve anticipo: una pagina su un evento di maggio va pubblicata mesi prima, perché Google abbia il tempo di trovarla e chi viaggia quello di organizzarsi.</p>
+<h3>Ti restituisce il rapporto con l'ospite</h3>
+<p>Con una prenotazione diretta hai i contatti dell'ospite, conosci le sue richieste e puoi scrivergli, con il suo consenso, per invitarlo a tornare. Con una prenotazione da portale gran parte di questa relazione resta nelle mani dell'intermediario.</p>
+
+<h2>SEO, GEO e sito web: tre parti dello stesso lavoro</h2>
+<p>Molte strutture trattano questi tre elementi come progetti separati, affidati a fornitori che non si parlano. In realtà ognuno dipende dagli altri.</p>
+<p>La <strong>SEO</strong> porta sul sito persone che stanno già cercando una struttura come la tua. A differenza della pubblicità, non si paga a ogni clic e i suoi effetti continuano nel tempo, anche se richiede costanza e qualche mese per dare risultati.</p>
+<p>La <strong>GEO</strong> (Generative Engine Optimization) lavora sulle risposte di ChatGPT, Gemini, Perplexity e delle AI Overview di Google. Quando un viaggiatore chiede "dove dormire a Lecce con bambini", l'assistente propone poche strutture. Per entrare in quell'elenco servono informazioni chiare, coerenti e confermate da più fonti. Una <a href="../consulenza-seo-geo.html">strategia SEO e GEO per hotel</a> parte dalle stesse basi e le sviluppa in entrambe le direzioni.</p>
+<p>Il <strong>sito</strong> è il punto in cui tutto converge. Se è lento, confuso o difficile da usare con il telefono, le visite conquistate altrove si perdono prima della prenotazione. Un <a href="../sviluppo-siti-web.html">sito per hotel sviluppato bene</a> ha pagine dedicate a camere e servizi, tempi di caricamento brevi, dati strutturati e un percorso di prenotazione senza passaggi inutili.</p>
+<p>C'è infine un effetto che va oltre il traffico. Quando Google, le recensioni, gli assistenti AI e il sito raccontano la stessa struttura, l'ospite si fida di più. Ne parliamo in modo approfondito nell'articolo sulla <a href="sito-hotel-brand-reputation.html">reputazione del brand e il sito ufficiale</a>.</p>
+<blockquote>La SEO e la GEO portano l'ospite alla porta. Il sito deve farlo entrare.</blockquote>
+
+<h2>Quanto può far guadagnare il marketing online</h2>
+<p>Il modo più semplice per capirlo è guardare le commissioni. Facciamo un esempio con numeri ipotetici, da sostituire con i tuoi.</p>
+<p>Un hotel vende 6.000 notti all'anno a un prezzo medio di 110 euro: sono 660.000 euro di ricavi camere. Il 70% arriva dalle OTA, con una commissione media ipotizzata del 18%.</p>
+<ul>
+<li>Ricavi dalle OTA: 462.000 euro.</li>
+<li>Commissioni pagate in un anno: 83.160 euro.</li>
+<li>Se la quota delle OTA scende dal 70% al 60%, le commissioni diventano 71.280 euro.</li>
+</ul>
+<p>La differenza è di <strong>11.880 euro all'anno</strong>, senza vendere una sola notte in più. Da questa cifra vanno tolti i costi del canale diretto: il web marketing, il booking engine, i pagamenti online. Il conto va fatto su più stagioni, perché un sito e dei contenuti ben posizionati continuano a lavorare anche dopo il primo anno.</p>
+<p>Al risparmio si aggiungono i ricavi nuovi: notti vendute in bassa stagione, soggiorni più lunghi, servizi come cena, spa o parcheggio proposti direttamente sul sito, ospiti che ritornano senza passare da un intermediario.</p>
+<h3>I numeri da tenere sotto controllo</h3>
+<p>Per sapere se il marketing sta rendendo, bastano pochi indicatori letti con regolarità:</p>
+<ol>
+<li>la quota di prenotazioni dirette sul totale;</li>
+<li>il costo per acquisire una prenotazione, canale per canale;</li>
+<li>il tasso di conversione del sito, cioè quante visite diventano prenotazioni;</li>
+<li>le ricerche su Google con il nome della struttura, che indicano quanto il brand è conosciuto.</li>
+</ol>
+<p>Like e visualizzazioni possono essere un segnale utile, ma da soli non dicono se le camere si stanno riempiendo.</p>
+
+<h2>Perché il consulente è fondamentale</h2>
+<p>Chi gestisce un hotel ha già molto da fare: ospiti, personale, fornitori, tariffe. Seguire anche gli aggiornamenti di Google, la velocità del sito e le risposte dell'AI richiede tempo e competenze specifiche. Un consulente di hotel web marketing serve soprattutto a <strong>scegliere le priorità</strong> e a evitare spese che non portano prenotazioni.</p>
+<p>In pratica, un buon consulente:</p>
+<ul>
+<li>analizza il punto di partenza: sito, posizionamento, recensioni, concorrenti e quota di prenotazioni dirette;</li>
+<li>definisce obiettivi misurabili, adatti alla stagionalità e al budget della struttura;</li>
+<li>coordina chi si occupa di sito, booking engine, contenuti e campagne, così che tutti lavorino nella stessa direzione;</li>
+<li>legge i dati e corregge il piano quando qualcosa non funziona.</li>
+</ul>
+<p>La conoscenza del settore fa la differenza. Chi lavora con gli hotel sa come funzionano parità tariffaria, finestre di prenotazione, mercati esteri e stagionalità, e non propone a un agriturismo la strategia di un hotel congressuale. Diffida invece di chi garantisce la prima posizione su Google: nessuno può prometterla, perché la decisione spetta al motore di ricerca.</p>
+
+<h2>Da dove iniziare</h2>
+<p>Non serve fare tutto subito. Una sequenza ragionevole è questa: sistemare il sito e i problemi tecnici, completare la scheda Google, creare pagine complete per camere, servizi e destinazione, poi ampliare con contenuti, GEO e campagne mirate. Ogni passo rende più efficace quello successivo.</p>
+<p>Prima ancora, fai una prova di cinque minuti. Cerca il nome della tua struttura su Google e guarda se il sito ufficiale compare sopra i portali. Poi chiedi a un assistente AI dove dormire nella tua zona. Le risposte ti diranno già molto su quanto lavoro c'è da fare e su quante prenotazioni potresti recuperare.</p>
+""",
+"faq": [
+    ("Che cosa si intende per hotel web marketing?",
+     "È l'insieme delle attività online che aiutano una struttura ricettiva a farsi trovare, scegliere e prenotare. Comprende sito ufficiale, SEO, GEO, scheda Google Business, recensioni, campagne a pagamento, email e social, coordinati da un'unica strategia."),
+    ("Qual è la differenza tra hotel web marketing e SEO?",
+     "La SEO è una parte del web marketing e si occupa della visibilità nei risultati dei motori di ricerca. Il web marketing è più ampio: include anche sito, GEO, pubblicità, reputazione online e fidelizzazione degli ospiti."),
+    ("Il web marketing può sostituire le OTA?",
+     "Di solito non conviene eliminarle, perché i portali portano visibilità e nuovi ospiti. L'obiettivo è riequilibrare i canali: aumentare la quota di prenotazioni dirette e dipendere meno dalle commissioni."),
+    ("Quanto tempo serve per vedere i primi risultati?",
+     "Le campagne a pagamento possono portare visite in pochi giorni. Per la SEO i primi miglioramenti arrivano di solito in 2-3 mesi, mentre per le ricerche più competitive servono in genere dai 6 ai 12 mesi di lavoro costante."),
+    ("Anche un piccolo hotel ha bisogno di un consulente?",
+     "Può essere molto utile, perché con un budget limitato è ancora più importante scegliere le priorità giuste. Spesso si parte da un'analisi iniziale e da pochi interventi mirati su sito, scheda Google e contenuti."),
+],
+},
+{
 "slug": "sito-hotel-brand-reputation",
 "title": "Sito per hotel ben fatto: la forza del brand",
 "dek": "Non solo per la ricerca online, ma soprattutto per il brand: perché la reputazione della struttura, oggi anche agli occhi dell'intelligenza artificiale, parte dal sito ufficiale.",
@@ -50,7 +143,7 @@ ARTICLES = [
 <p>Le ricerche di brand ("nome hotel + città") sono anche un segnale: indicano che le persone ti conoscono e ti cercano. Quando crescono, di solito crescono anche le prenotazioni dirette, perché chi cerca il tuo nome è già a metà strada dalla scelta.</p>
 
 <h2>Una strategia vincente parte dal sito ufficiale</h2>
-<p>Molti hotel investono budget importanti in campagne, OTA e social, ma lasciano il sito com'è: lento, poco curato, con testi generici uguali a quelli di mille altre strutture. È come arredare la hall con cura e lasciare la porta d'ingresso rotta. Tutto il traffico generato altrove, prima o poi, passa dal sito: l'ospite che ti ha visto su Instagram o su un portale va a controllare chi sei davvero.</p>
+<p>Molti hotel investono budget importanti in campagne, OTA e social, ma lasciano il sito com'è: lento, poco curato, con testi generici uguali a quelli di mille altre strutture. Eppure in ogni piano di <a href="hotel-web-marketing.html">web marketing per hotel</a> il sito è il punto in cui si concretizza la prenotazione. È come arredare la hall con cura e lasciare la porta d'ingresso rotta. Tutto il traffico generato altrove, prima o poi, passa dal sito: l'ospite che ti ha visto su Instagram o su un portale va a controllare chi sei davvero.</p>
 <h3>Cosa significa "ben fatto"</h3>
 <p>Un sito per hotel ben fatto mette insieme quattro aspetti, che lavorano tutti a favore del brand:</p>
 <ol>

@@ -808,7 +808,7 @@ def consulenza():
 <div class="reveal">
 <p class="lead">Prima di prenotare, un ospite cerca su Google, confronta su Maps e sempre più spesso chiede consiglio a un assistente come ChatGPT o Gemini.</p>
 <p>Se in quel momento la tua struttura non compare, la prenotazione va a un concorrente o passa da un portale che trattiene una commissione. La <strong>SEO</strong> lavora perché il tuo sito compaia tra i primi risultati per le ricerche che contano: il nome dell'hotel, la destinazione, il tipo di vacanza. La <strong>GEO</strong> (Generative Engine Optimization) fa in modo che il tuo brand venga citato e consigliato nelle risposte dell'intelligenza artificiale.</p>
-<p>Il risultato è un flusso costante di visite qualificate che non paghi a clic, e una maggiore quota di prenotazioni dirette.</p>
+<p>Il risultato è un flusso costante di visite qualificate che non paghi a clic, e una maggiore quota di prenotazioni dirette. Per questo SEO e GEO sono il cuore di ogni strategia di <a href="insights/hotel-web-marketing.html">hotel web marketing</a>.</p>
 </div>
 </div>
 </section>
@@ -990,7 +990,8 @@ def sviluppo():
         "Progettiamo e sviluppiamo siti web per hotel, resort e strutture ricettive, ottimizzati per Google e per le prenotazioni dirette.",
         "Il sito è la tua <em>reception</em> online.",
         '''<p class="lead">Per molti ospiti il sito ufficiale è il primo contatto con la struttura: deve trasmettere atmosfera, rispondere alle domande e rendere la prenotazione semplice.</p>
-<p>Realizziamo siti su misura, leggeri e sicuri, con la SEO tecnica integrata fin dal primo giorno. Ci occupiamo di design, contenuti, collegamento al booking engine, versioni in lingua e messa online, così come della manutenzione nel tempo.</p>''',
+<p>Realizziamo siti su misura, leggeri e sicuri, con la SEO tecnica integrata fin dal primo giorno. Ci occupiamo di design, contenuti, collegamento al booking engine, versioni in lingua e messa online, così come della manutenzione nel tempo.</p>
+<p>Un bel sito, da solo, non basta: rende davvero quando fa parte di un <a href="insights/hotel-web-marketing.html">piano di marketing online per l'hotel</a>, insieme a SEO, GEO e reputazione.</p>''',
         [("Design su misura", "Un'immagine coerente con la tua struttura, con foto protagoniste e una navigazione chiara da smartphone."),
          ("Velocità e prestazioni", "Pagine che si caricano in un istante e superano i Core Web Vitals di Google."),
          ("Prenotazioni dirette", "Integrazione con il booking engine e chiamate all'azione pensate per ridurre gli abbandoni."),
@@ -1021,7 +1022,7 @@ AUDIENCE = [
         "intro_h": "Ogni notte venduta dal sito è una <em>commissione</em> in meno.",
         "intro": """<p class="lead">Per un hotel la concorrenza non è solo la struttura accanto: sono soprattutto i grandi portali, che si posizionano sopra il sito ufficiale anche per il nome dell'hotel.</p>
 <p>Chi viaggia per lavoro cerca vicinanza a centri congressi, stazioni e aziende; chi viaggia per piacere cerca posizione, servizi e atmosfera. Lavoriamo su entrambe le ricerche, su Google, su Google Maps e nelle risposte degli assistenti AI, perché il tuo sito sia la prima scelta e la prenotazione arrivi direttamente a te.</p>
-<p>Il risultato è una quota maggiore di prenotazioni dirette, un rapporto più diretto con l'ospite e meno dipendenza dalle commissioni.</p>""",
+<p>Il risultato è una quota maggiore di prenotazioni dirette, un rapporto più diretto con l'ospite e meno dipendenza dalle commissioni. Se vuoi farti un'idea delle cifre in gioco, abbiamo raccolto un esempio pratico su <a href="insights/hotel-web-marketing.html#quanto-puo-far-guadagnare-il-marketing-online">quanto può rendere il marketing online di un hotel</a>.</p>""",
         "check_q": "Cosa valutare per il tuo <em>hotel</em>",
         "check_intro": "I punti che più incidono sulla visibilità di un hotel. Spunta quelli già curati e scopri dove intervenire.",
         "items": [
