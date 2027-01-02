@@ -606,3 +606,10 @@ main>section,main>div>section{border-bottom:1px solid var(--line)}
   .mag-hero-grid{grid-template-columns:1fr;gap:32px}
   .mag-cover{order:-1;aspect-ratio:16/10}
 }
+
+/* WEB REPUTATION 2027-01-02: schema e liste della landing */
+.chart svg text.rep-t{font-size:20px}
+.prose-sm ol{padding-left:1.3em;color:var(--muted)}
+.chart-section .prose-sm ul{padding-left:0;list-style:none}
+.chart-section .prose-sm ul li{padding:16px 0;border-bottom:1px solid var(--line);margin:0}
+.chart-section .prose-sm ul li strong{color:var(--ink)}

@@ -118,6 +118,7 @@ SERVIZI = [
     ("analisi-tecnica-seo-geo", "Analisi tecnica SEO/GEO"),
     ("risoluzione-problemi-visibilita", "Risoluzione problemi di visibilità"),
     ("sviluppo-siti-web", "Sviluppo e realizzazione siti web"),
+    ("web-reputation-hotel", "Web reputation per hotel"),
 ]
 
 # ---------------------------------------------------------------- layout
@@ -142,7 +143,7 @@ ORG = {"@type": ["Organization", "ProfessionalService"], "@id": "{{BASE}}#org", 
        "founder": {"@type": "Person", "name": "Thomas Campurra"},
        "description": "Consulenza SEO e GEO e siti web per hotel, resort e strutture ricettive.",
        "areaServed": {"@type": "Country", "name": "Italia"},
-       "knowsAbout": ["SEO", "Generative Engine Optimization", "SEO per hotel", "Prenotazioni dirette", "Sviluppo siti web"]}
+       "knowsAbout": ["SEO", "Generative Engine Optimization", "SEO per hotel", "Web reputation per hotel", "Prenotazioni dirette", "Sviluppo siti web"]}
 WEBSITE = {"@type": "WebSite", "@id": "{{BASE}}#website", "url": "{{BASE}}", "name": "Octoseo",
            "inLanguage": "it-IT", "publisher": {"@id": "{{BASE}}#org"}}
 
@@ -154,15 +155,16 @@ def service_node(name, desc, audience="Hotel, resort e strutture ricettive"):
 
 
 def page(*, title, desc, body, root="", current="", light=True, jsonld=None, crumbs=None, page_type="WebPage",
-         og_type="website", extra_head=""):
+         og_type="website", extra_head="", page_extra=None):
     """crumbs: lista di (nome, percorso relativo alla root del sito) dopo la Home; l'ultimo è la pagina stessa."""
     header_cls = "site-header light" if light else "site-header"
     graph = [ORG, WEBSITE, {"@type": page_type, "@id": "{{URL}}#webpage", "url": "{{URL}}", "name": title,
                            "description": desc, "inLanguage": "it-IT", "isPartOf": {"@id": "{{BASE}}#website"},
                            "publisher": {"@id": "{{BASE}}#org"}}]
+    graph[2].update(page_extra or {})
     if crumbs:
         items = [("Home", "")] + crumbs
-        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+        graph.append({"@type": "BreadcrumbList", "@id": "{{URL}}#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": "{{BASE}}" + u} for i, (n, u) in enumerate(items, 1)]})
     if jsonld:
         graph += jsonld if isinstance(jsonld, list) else [jsonld]
@@ -435,7 +437,7 @@ def chi_siamo():
         ("Sito ufficiale in primo piano", "Il tuo sito deve comparire prima dei portali quando l'ospite cerca il nome della struttura."),
         ("Booking engine senza ostacoli", "Un percorso di prenotazione semplice, veloce da smartphone e misurato in ogni passaggio."),
         ("Contenuti che convincono", "Camere, servizi e destinazione raccontati in modo da rispondere ai dubbi prima della prenotazione."),
-        ("Fiducia e reputazione", "Recensioni, scheda Google e informazioni coerenti che rassicurano l'ospite a scegliere te."),
+        ("Fiducia e reputazione", "Recensioni, scheda Google e informazioni coerenti: curiamo la <a href=\"web-reputation-hotel.html\">web reputation</a> che rassicura l'ospite a scegliere te."),
     ]
     direct_html = "".join(f'<div class="step reveal"><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(direct, 1))
     body = f'''<section class="page-hero">
@@ -1000,6 +1002,156 @@ def sviluppo():
         "Siti web per hotel, resort e strutture ricettive: veloci, eleganti, ottimizzati per Google e collegati al booking engine.")
 
 
+FAQ_REPUTATION = [
+    ("Che differenza c'è tra web reputation e brand reputation di un hotel?",
+     "La web reputation riguarda ciò che si trova online sulla struttura. La brand reputation è la percezione complessiva del nome dell'hotel, dentro e fuori dal web."),
+    ("Si può cancellare una recensione negativa?",
+     "Non perché è negativa. Si può segnalare alla piattaforma se viola le regole o la legge, per esempio perché è falsa. Negli altri casi conviene rispondere bene."),
+    ("Posso offrire uno sconto in cambio di una recensione?",
+     "È meglio evitarlo. La legge 34/2026 richiede recensioni spontanee, non legate a sconti o altri vantaggi. Puoi invece invitare tutti gli ospiti a lasciare un parere sincero."),
+    ("Le recensioni incidono sulla posizione su Google?",
+     "Per i risultati locali e su Maps Google indica anche numero e punteggio delle recensioni tra i fattori che possono contare, insieme a pertinenza e distanza."),
+    ("Quanto tempo serve per migliorare la reputazione online?",
+     "Scheda Google e informazioni sul sito si possono sistemare subito. Voto medio e percezione cambiano più lentamente, perché dipendono dalle nuove recensioni."),
+    ("La reputazione conta anche per ChatGPT e Gemini?",
+     "Sì, può contare. Gli assistenti si basano su ciò che trovano online, quindi informazioni chiare e coerenti li aiutano a descrivere bene la struttura."),
+]
+
+
+def reputation_chart():
+    """Schema: le fonti online formano la reputazione, che porta alla scelta dell'ospite."""
+    boxes = [(10, 10, "Google e Maps"), (250, 10, "Portali"), (10, 88, "Sito ufficiale"), (250, 88, "Assistenti AI")]
+    out = ['<path d="M240 38 V200" class="sm-line"/>', '<path d="M240 264 V318" class="sm-line"/>']
+    for x, y, t in boxes:
+        x2 = 230 if x < 200 else 250
+        out.append(f'<path d="M{x2} {y + 28} H240" class="sm-line"/>')
+        out.append(f'<rect x="{x}" y="{y}" width="220" height="56" rx="6" class="sm-leaf"/><text x="{x + 110}" y="{y + 35}" class="sm-lt rep-t">{t}</text>')
+    out.append('<rect x="70" y="200" width="340" height="64" rx="6" class="sm-root"/><text x="240" y="239" class="sm-root-t rep-t">La reputazione dell\'hotel</text>')
+    out.append('<path d="M230 308 L240 320 L250 308" class="sm-line" style="stroke-dasharray:none"/>')
+    out.append('<rect x="70" y="324" width="340" height="56" rx="6" class="sm-node"/><text x="240" y="359" class="sm-t rep-t">La scelta dell\'ospite</text>')
+    return f'''<figure class="chart reveal">
+<svg viewBox="0 0 480 390" role="img" aria-label="Schema: Google e Maps, portali, sito ufficiale e assistenti AI formano insieme la reputazione dell'hotel, che orienta la scelta dell'ospite.">
+{"".join(out)}
+</svg>
+<figcaption>Quattro fonti, una sola impressione: l'ospite le confronta prima di scegliere dove prenotare.</figcaption>
+</figure>'''
+
+
+def web_reputation():
+    title = "Web reputation per hotel: servizi e consulenza | Octoseo"
+    desc = "Web reputation per hotel: analisi, recensioni, scheda Google e sito ufficiale per rafforzare la brand reputation e le prenotazioni dirette."
+    servizi = [
+        ("Analisi della reputazione", "Leggiamo recensioni, schede e risultati di ricerca sul nome della struttura per trovare i temi che tornano più spesso."),
+        ("Scheda Google", "Controlliamo categorie, foto, servizi e informazioni, e la teniamo coerente con il sito."),
+        ("Sito ufficiale", 'Portiamo nelle pagine i punti di forza che gli ospiti citano davvero. Se serve, partiamo da un <a href="sviluppo-siti-web.html">nuovo sito per l\'hotel</a>.'),
+        ("Presenza nelle risposte AI", 'Verifichiamo come gli assistenti descrivono la struttura e lavoriamo sulle fonti con una <a href="consulenza-seo-geo.html">consulenza SEO e GEO</a>.'),
+    ]
+    cards = "".join(f'<div class="value reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in servizi)
+    steps = [
+        ("Analisi", "Guardiamo insieme come appare oggi la tua struttura."),
+        ("Priorità", "Scegliamo i pochi interventi che contano di più."),
+        ("Interventi", "Lavoriamo su scheda Google, sito e contenuti."),
+        ("Verifica", "Controlliamo nel tempo voti, temi ricorrenti e ricerche sul nome dell'hotel."),
+    ]
+    body = f'''<section class="page-hero photo-hero">
+<picture><source type="image/webp" srcset="assets/img/hero-strutture-cameriere.webp"><img class="hero-bg" src="assets/img/hero-strutture-cameriere.jpg" alt="Cameriere con guanti bianchi che serve la colazione in hotel" width="1920" height="1080" fetchpriority="high"></picture>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Percorso"><a href="index.html">Home</a> / Servizi</nav>
+<span class="kicker">Web reputation per hotel</span>
+<h1>Web reputation per hotel: dalla fiducia alla <em>prenotazione</em>.</h1>
+<p class="lead">Prima di prenotare, un ospite legge cosa dicono gli altri. Ti aiutiamo a capire come viene percepita la tua struttura online e a migliorare ciò che Google, i portali e gli assistenti AI raccontano di te.</p>
+<p><a class="btn" href="#contatti">Richiedi un'analisi gratuita <span class="arr">→</span></a></p>
+</div>
+</section>
+<section>
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">La definizione</span><h2>Che cos'è la web reputation di un <em>hotel</em>.</h2></div>
+<div class="reveal">
+<p class="lead">La <strong>web reputation per hotel</strong> è l'immagine che una persona si fa della tua struttura leggendo ciò che trova online: recensioni, foto, risposte della direzione, scheda Google, portali, social e sito ufficiale.</p>
+<p>La <strong>brand reputation</strong> è più ampia e comprende anche il passaparola e l'esperienza vissuta in hotel. Le due cose si alimentano a vicenda: un buon soggiorno genera buone recensioni, e buone recensioni portano nuovi ospiti. Ne parliamo nell'approfondimento su <a href="insights/sito-hotel-brand-reputation.html">sito ufficiale e forza del brand</a>.</p>
+</div>
+</div>
+</section>
+<section class="chart-section">
+<div class="wrap">
+<div class="section-head reveal"><div><span class="kicker">Le fonti</span><h2>Dove si forma la reputazione della tua <em>struttura</em>.</h2></div></div>
+<div class="example">
+<div class="reveal prose-sm">
+<ul>
+<li><strong>Google e Maps:</strong> voto, recensioni e foto compaiono spesso già cercando il nome dell'hotel.</li>
+<li><strong>Booking.com, TripAdvisor e gli altri portali:</strong> qui l'ospite ti confronta con le strutture vicine.</li>
+<li><strong>Sito ufficiale:</strong> è l'unico spazio che controlli tu, e deve confermare ciò che di buono si legge altrove.</li>
+<li><strong>Assistenti AI:</strong> ChatGPT, Gemini e le AI Overview riassumono in poche righe quello che il web dice di te.</li>
+</ul>
+</div>
+<div class="example-visual">{reputation_chart()}</div>
+</div>
+</div>
+</section>
+<section id="servizi">
+<div class="wrap">
+<div class="section-head reveal"><div><span class="kicker">Il servizio</span><h2>Cosa facciamo per la reputazione del tuo <em>hotel</em>.</h2></div></div>
+<div class="values">{cards}</div>
+</div>
+</section>
+<section>
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">In pratica</span><h2>Come rispondere a una recensione <em>negativa</em>.</h2></div>
+<div class="reveal prose-sm">
+<p class="lead">Una risposta non serve solo a chi ha scritto: la leggono soprattutto gli ospiti che stanno ancora scegliendo.</p>
+<ol>
+<li>Ringrazia e riconosci il problema concreto, senza formule copiate.</li>
+<li>Spiega che cosa è successo o che cosa hai cambiato, in poche righe.</li>
+<li>Proponi un contatto diretto per i dettagli, senza pubblicare dati dell'ospite.</li>
+<li>Segnala il tema a chi può risolverlo: se torna tre volte, non è più un caso.</li>
+</ol>
+</div>
+</div>
+</section>
+<section class="chart-section">
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">Trasparenza</span><h2>Recensioni: cosa non <em>facciamo</em>.</h2></div>
+<div class="reveal">
+<p class="lead">Non compriamo recensioni, non le scriviamo al posto degli ospiti e non promettiamo di cancellare quelle negative.</p>
+<p>In Italia la legge 34/2026 considera lecite le recensioni spontanee, scritte da chi ha usato davvero il servizio ed entro 30 giorni dall'esperienza. Il modo più solido per averne di buone è chiederle a tutti gli ospiti, al momento giusto.</p>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap split-text">
+<div class="reveal"><span class="kicker">Una sola strategia</span><h2>Reputation e web marketing per hotel lavorano <em>insieme</em>.</h2></div>
+<div class="reveal">
+<p class="lead">Puoi investire in campagne, SEO e social, ma se chi arriva trova recensioni senza risposta e un sito trascurato, una parte di quel lavoro si perde.</p>
+<p>Per questo la reputazione va inserita in un piano di <a href="insights/hotel-web-marketing.html">web marketing per hotel</a>, insieme a visibilità e prenotazioni dirette.</p>
+<p>Le priorità cambiano con la struttura: un <a href="per-hotel.html">hotel di città</a> viene scelto spesso per posizione e servizi, un resort per l'esperienza.</p>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="section-head reveal"><div><span class="kicker">Come procediamo</span><h2>Da dove si <em>parte</em>.</h2></div></div>
+<div class="steps">{steps_block(steps)}</div>
+</div>
+</section>
+{faq_block(FAQ_REPUTATION)}
+{contact_section("", heading=False).replace('Raccontaci il tuo <em>progetto</em>.', 'Scopri cosa si dice online del tuo <em>hotel</em>.')}'''
+    service = service_node("Web reputation per hotel", desc)
+    service.update({
+        "alternateName": "Gestione della brand reputation per hotel",
+        "url": "{{URL}}", "mainEntityOfPage": {"@id": "{{URL}}#webpage"},
+        "image": "{{BASE}}assets/img/hero-strutture-cameriere.jpg",
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servizi di web reputation per hotel", "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": re.sub(r"<[^>]+>", "", d)}}
+            for t, d in servizi]}})
+    return page(title=title, desc=desc, body=body, current="web-reputation-hotel",
+                crumbs=[("Web reputation per hotel", "web-reputation-hotel.html")],
+                extra_head='<meta property="og:image" content="{{BASE}}assets/img/hero-strutture-cameriere.jpg">\n',
+                page_extra={"mainEntity": {"@id": "{{URL}}#service"},
+                            "breadcrumb": {"@id": "{{URL}}#breadcrumb"},
+                            "primaryImageOfPage": {"@type": "ImageObject", "url": "{{BASE}}assets/img/hero-strutture-cameriere.jpg", "width": 1920, "height": 1080}},
+                jsonld=[service, faq_ld(FAQ_REPUTATION)])
+
+
 def servizi_redirect():
     return '''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
@@ -1022,6 +1174,7 @@ AUDIENCE = [
         "intro_h": "Ogni notte venduta dal sito è una <em>commissione</em> in meno.",
         "intro": """<p class="lead">Per un hotel la concorrenza non è solo la struttura accanto: sono soprattutto i grandi portali, che si posizionano sopra il sito ufficiale anche per il nome dell'hotel.</p>
 <p>Chi viaggia per lavoro cerca vicinanza a centri congressi, stazioni e aziende; chi viaggia per piacere cerca posizione, servizi e atmosfera. Lavoriamo su entrambe le ricerche, su Google, su Google Maps e nelle risposte degli assistenti AI, perché il tuo sito sia la prima scelta e la prenotazione arrivi direttamente a te.</p>
+<p>Essere trovati però non basta: prima di prenotare l'ospite legge le recensioni. Per questo conviene anche <a href="web-reputation-hotel.html">gestire la reputazione online</a> della struttura.</p>
 <p>Il risultato è una quota maggiore di prenotazioni dirette, un rapporto più diretto con l'ospite e meno dipendenza dalle commissioni. Se vuoi farti un'idea delle cifre in gioco, abbiamo raccolto un esempio pratico su <a href="insights/hotel-web-marketing.html#quanto-puo-far-guadagnare-il-marketing-online">quanto può rendere il marketing online di un hotel</a>.</p>""",
         "check_q": "Cosa valutare per il tuo <em>hotel</em>",
         "check_intro": "I punti che più incidono sulla visibilità di un hotel. Spunta quelli già curati e scopri dove intervenire.",
@@ -1185,6 +1338,7 @@ def main():
     write("analisi-tecnica-seo-geo.html", analisi_tecnica(), sitemap=0.9)
     write("risoluzione-problemi-visibilita.html", risoluzione(), sitemap=0.8)
     write("sviluppo-siti-web.html", sviluppo(), sitemap=0.8)
+    write("web-reputation-hotel.html", web_reputation(), sitemap=0.9)
     for a in AUDIENCE:
         write(f"{a['slug']}.html", audience_page(a), sitemap=0.8)
     write("chi-siamo.html", chi_siamo(), sitemap=0.6)
