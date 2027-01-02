@@ -38,7 +38,7 @@ ARTICLES = [
 <li><strong>il sito ufficiale</strong>, con il booking engine, dove si conclude la prenotazione diretta;</li>
 <li><strong>la SEO</strong>, per comparire su Google quando qualcuno cerca un hotel nella tua destinazione;</li>
 <li><strong>la GEO</strong>, per essere citati nelle risposte degli assistenti di intelligenza artificiale;</li>
-<li><strong>la scheda Google Business e le recensioni</strong>, che pesano molto nella scelta finale;</li>
+<li><strong>la scheda Google Business e le recensioni</strong>, cioè la <a href="../web-reputation-hotel.html">reputazione online dell'hotel</a>, che pesano molto nella scelta finale;</li>
 <li><strong>le campagne a pagamento</strong>, utili per periodi, mercati o offerte specifiche;</li>
 <li><strong>email e social</strong>, per restare in contatto con chi ha già soggiornato e farlo tornare.</li>
 </ul>
@@ -129,7 +129,7 @@ ARTICLES = [
 <h3>La reputazione vista dall'intelligenza artificiale</h3>
 <p>Sempre più viaggiatori chiedono a ChatGPT, Gemini, Perplexity o alle AI Overview di Google "un hotel tranquillo con spa sul lago" o "un resort per famiglie con piscina vicino al mare". Questi sistemi non mostrano dieci link: sintetizzano una risposta e citano pochi nomi. Per sceglierli si basano su ciò che il web dice di una struttura: contenuti del sito ufficiale, recensioni, menzioni su fonti terze, coerenza delle informazioni.</p>
 <p>Se il tuo brand è descritto in modo chiaro e coerente ovunque, l'AI ha elementi solidi per considerarti una risposta affidabile. Se invece le informazioni sono frammentate, contraddittorie o assenti dal sito, il modello tende a preferire chi è più facile da "capire". È il terreno della <a href="../consulenza-seo-geo.html">GEO, la Generative Engine Optimization</a>, che affianca la SEO tradizionale.</p>
-<p>Anche le recensioni giocano un ruolo decisivo. Non conta solo il voto medio, ma ciò che gli ospiti raccontano: "colazione eccellente", "staff gentilissimo", "a due passi dal centro". Queste frasi ricorrenti diventano, per l'AI, la descrizione sintetica della struttura. Rispondere con cura, valorizzare sul sito i punti di forza che emergono dalle recensioni e correggere ciò che non funziona significa lavorare direttamente sulla reputazione che gli algoritmi leggeranno.</p>
+<p>Anche le recensioni giocano un ruolo decisivo. Non conta solo il voto medio, ma ciò che gli ospiti raccontano: "colazione eccellente", "staff gentilissimo", "a due passi dal centro". Queste frasi ricorrenti diventano, per l'AI, la descrizione sintetica della struttura. Rispondere con cura, valorizzare sul sito i punti di forza che emergono dalle recensioni e correggere ciò che non funziona significa lavorare direttamente sulla reputazione che gli algoritmi leggeranno. È il lavoro che facciamo con il servizio di <a href="../web-reputation-hotel.html">web reputation per hotel</a>.</p>
 
 <h2>Il brand rafforza la ricerca sulle caratteristiche dell'hotel</h2>
 <p>C'è un effetto meno evidente, ma molto concreto: un brand forte aiuta il sito anche nelle ricerche che non contengono il nome dell'hotel. Pensiamo a query come "hotel con parcheggio in centro a Verona", "hotel pet friendly Dolomiti" o "resort con spa in Toscana". Google e i motori AI ragionano per <strong>entità</strong> e associazioni: se il nome della tua struttura compare spesso, sul sito e fuori, insieme a certe caratteristiche, quel legame si consolida.</p>
